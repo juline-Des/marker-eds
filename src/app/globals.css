@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../styles/eds-tokens.css";
+
+@theme inline {
+  --font-sans: var(--eds-font-family);
+}
+
+html {
+  color-scheme: light;
+}
+
+html[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--eds-page);
+  color: var(--text-primary);
+  font-family: var(--eds-font-family);
+  text-rendering: geometricPrecision;
+}
