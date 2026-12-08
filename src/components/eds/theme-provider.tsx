@@ -33,7 +33,7 @@ function readStored(): Stored {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { theme: "cregis", mode: "light" };
-    const parsed = JSON.parse(raw) as Partial<Stored>;
+    const parsed = JSON.parse(raw) as { theme?: unknown; mode?: unknown };
     return {
       theme: "cregis",
       mode: parsed.mode === "dark" ? "dark" : "light",

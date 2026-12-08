@@ -1,4 +1,4 @@
-/* Marker / EDS design tokens — Cregis & UDun themes (from Figma Marker System Desktop) */
+/* Marker / EDS design tokens — Cregis light/dark (from Figma Marker System Desktop) */
 
 :root {
   --eds-font-family: "PingFang SC", "Source Han Sans SC", "Noto Sans SC",
@@ -251,65 +251,6 @@
   --text-same-white-primary: var(--eds-same-white);
   --text-face-primary: var(--eds-face);
   --event-focus-brand: var(--eds-brand);
-}
-
-[data-theme="udun"][data-mode="light"] {
-  --eds-brand: #0066ff;
-  --eds-match: #003a6d;
-  --eds-decor: #012d0d;
-  --eds-success: #1fc35a;
-  --eds-danger: #d7462d;
-  --eds-warning: #eb9114;
-  --eds-base: #020304;
-  --eds-face: #ffffff;
-  --eds-same-black: #020304;
-  --eds-same-white: #ffffff;
-  --eds-container: #e6e7e8;
-  --eds-menu: #fafcfd;
-  --eds-page: #ffffff;
-  --eds-popup: #ffffff;
-  --eds-flotation: #ffffff;
-  --eds-inner-glow: #282828;
-  --eds-vulvar-glow: #dcdcdc;
-  --eds-data-table: #f4f5f6;
-  --eds-module-stroke: #ebebeb;
-
-  --text-primary: color-mix(in srgb, var(--eds-base) 100%, transparent);
-  --text-secondary: color-mix(in srgb, var(--eds-base) 60%, transparent);
-  --text-tertiary: color-mix(in srgb, var(--eds-base) 40%, transparent);
-  --text-inverse: var(--eds-face);
-  --text-brand: var(--eds-brand);
-  --text-danger: var(--eds-danger);
-  --text-disabled: color-mix(in srgb, var(--eds-base) 20%, transparent);
-
-  --box-fill-subtle: #eceef4;
-  --box-fill-disabled: #e9ebf1;
-  --box-fill-page: #f6f8fe;
-  --box-fill-input: #f5f5f5;
-
-  --event-hover: color-mix(in srgb, var(--eds-base) 5%, transparent);
-  --stroke-outline-brand: var(--eds-brand);
-  --stroke-outline: color-mix(in srgb, var(--eds-base) 12%, transparent);
-  --status-success-weak: color-mix(in srgb, var(--eds-success) 10%, transparent);
-  --status-danger-weak: color-mix(in srgb, var(--eds-danger) 10%, transparent);
-  --status-warning-weak: color-mix(in srgb, var(--eds-warning) 10%, transparent);
-}
-
-[data-theme="udun"][data-mode="dark"] {
-  --eds-brand: #287dff;
-  --eds-base: #ffffff;
-  --eds-face: #020304;
-  --eds-page: #1e2123;
-  --eds-menu: #25282a;
-  --box-fill-subtle: #2a2d34;
-  --box-fill-disabled: #2e3138;
-  --box-fill-page: #15171a;
-  --box-fill-input: #25282c;
-  --text-primary: #ffffff;
-  --text-secondary: color-mix(in srgb, #fff 60%, transparent);
-  --text-brand: var(--eds-brand);
-  --text-disabled: color-mix(in srgb, #fff 20%, transparent);
-  --stroke-outline-brand: var(--eds-brand);
 }
 
 .eds-shadow-light {
