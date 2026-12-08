@@ -15,27 +15,27 @@ function isHexColor(value: string | undefined) {
 }
 
 function Swatch({ value }: { value?: string }) {
-  if (!value) return <span className="text-[#999]">—</span>;
+  if (!value) {
+    return <span className="tokens-showcase__token-value">—</span>;
+  }
   if (isHexColor(value)) {
     return (
-      <span className="inline-flex items-center gap-2">
+      <span className="tokens-showcase__swatch">
         <span
-          className="inline-block size-4 shrink-0 rounded border border-black/10"
+          className="tokens-showcase__swatch-chip"
           style={{ background: value }}
         />
-        <span className="break-all font-mono text-[12px] text-[#5c5c5c]">{value}</span>
+        <span className="tokens-showcase__token-value">{value}</span>
       </span>
     );
   }
-  return (
-    <span className="break-all font-mono text-[12px] text-[#5c5c5c]">{value}</span>
-  );
+  return <span className="tokens-showcase__token-value">{value}</span>;
 }
 
 export function TokenThemeRows({ rows }: { rows: ThemeTokenRow[] }) {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="hidden grid-cols-[minmax(160px,240px)_repeat(4,minmax(0,1fr))] gap-4 border-b border-[#ebebeb] pb-2 text-[11px] font-medium uppercase tracking-wide text-[#888] lg:grid">
+    <div className="tokens-showcase__token-list">
+      <div className="tokens-showcase__theme-head max-[1100px]:hidden">
         <span>Token</span>
         {themeColumnLabels.map((col) => (
           <span key={col.key}>{col.label}</span>
@@ -44,9 +44,11 @@ export function TokenThemeRows({ rows }: { rows: ThemeTokenRow[] }) {
       {rows.map((row) => (
         <div
           key={row.name}
-          className="grid grid-cols-1 gap-3 border-b border-[#ebebeb] py-3 last:border-0 lg:grid-cols-[minmax(160px,240px)_repeat(4,minmax(0,1fr))] lg:gap-4"
+          className="tokens-showcase__theme-row tokens-showcase__token-row-hover"
         >
-          <span className="font-mono text-[13px] text-[#1a1a1a]">{row.name}</span>
+          <span className="tokens-showcase__token-name tokens-showcase__token-name--mono">
+            {row.name}
+          </span>
           {themeColumnLabels.map((col) => (
             <ThemeCell key={col.key} label={col.label}>
               <Swatch value={row[col.key]} />
@@ -66,8 +68,8 @@ function ThemeCell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="lg:contents">
-      <span className="mb-1 block text-[11px] font-medium text-[#888] lg:hidden">
+    <div className="min-[1100px]:contents">
+      <span className="mb-1 block min-[1100px]:hidden tokens-showcase__token-name text-[var(--text-tertiary)]">
         {label}
       </span>
       <div>{children}</div>
