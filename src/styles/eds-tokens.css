@@ -5,6 +5,26 @@
     system-ui, -apple-system, "Segoe UI", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
 
+  /* Layout@Cregis — Figma Scale System aliases */
+  --blur-shallow: 80px;
+  --blur-deep: 48px;
+  --spacing-0: var(--scale-0);
+  --spacing-025: var(--scale-025);
+  --spacing-1: var(--scale-1);
+  --spacing-2: var(--scale-2);
+  --spacing-3: var(--scale-3);
+  --spacing-4: var(--scale-4);
+  --spacing-5: var(--scale-5);
+  --spacing-6: var(--scale-6);
+  --bar-size: 11px;
+  --bar-line-height: 14px;
+  --body-size-medium: 15px;
+  --body-line-height-medium: 22px;
+  --body-size-large: 17px;
+  --body-line-height-large: 24px;
+  --footnote-size: 12px;
+  --footnote-line-height: 16px;
+
   /* Scale (4px grid, aligned with radius steps in Figma) */
   --scale-0: 0px;
   --scale-025: 1px;
@@ -107,6 +127,18 @@
   --shadow-vulvar: color-mix(in srgb, var(--eds-base) 12%, transparent);
   --shadow-vulvar-glow: var(--eds-vulvar-glow);
   --shadow-inner-glow: var(--eds-inner-glow);
+
+  --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
+  --box-page: var(--eds-page);
+  --material-hide: transparent;
+  --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
+  --material-decor-primary: var(--eds-same-white);
+  --text-base-primary: var(--text-primary);
+  --text-base-secondary: var(--text-secondary);
+  --text-same-white-primary: var(--eds-same-white);
+  --text-face-primary: var(--eds-face);
+  --event-focus-brand: var(--eds-brand);
 }
 
 [data-theme="cregis"][data-mode="dark"] {
@@ -153,6 +185,18 @@
   --shadow-vulvar: color-mix(in srgb, #000 40%, transparent);
   --shadow-vulvar-glow: var(--eds-vulvar-glow);
   --shadow-inner-glow: var(--eds-inner-glow);
+
+  --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
+  --box-page: var(--eds-page);
+  --material-hide: transparent;
+  --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
+  --material-decor-primary: var(--eds-same-white);
+  --text-base-primary: var(--text-primary);
+  --text-base-secondary: var(--text-secondary);
+  --text-same-white-primary: var(--eds-same-white);
+  --text-face-primary: var(--eds-face);
+  --event-focus-brand: var(--eds-brand);
 }
 
 [data-theme="udun"][data-mode="light"] {

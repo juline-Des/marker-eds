@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="eds-application-22" clip-path="url(#clip0_0_580)">
+<path id="&#232;&#183;&#175;&#229;&#190;&#132;" d="M5.62962 0H22.4193C25.4811 0 28 2.51801 28 5.57997V22.3702C28 25.4815 25.4811 28 22.4193 28H5.62962C2.5184 28 0 25.4815 0 22.3702V5.57997C0 2.51801 2.5184 0 5.62962 0" fill="url(#paint0_radial_0_580)"/>
+<path id="Vector" d="M24.6788 13.7961C18.8906 13.7961 14.2032 9.08565 14.2032 3.27949H13.7969V13.7961H3.32121V14.2039C9.1095 14.2039 13.7969 18.9143 13.7969 24.7205H14.2032V14.2039H24.6788V13.7961Z" fill="white"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_580" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14 14) rotate(90) scale(14)">
+<stop stop-color="#FC74FE"/>
+<stop offset="1" stop-color="#F50DB4"/>
+</radialGradient>
+<clipPath id="clip0_0_580">
+<rect width="28" height="28" fill="white"/>
+</clipPath>
+</defs>
+</svg>
