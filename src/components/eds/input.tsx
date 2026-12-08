@@ -8,7 +8,7 @@ import {
 import { cn } from "@/lib/cn";
 
 const fieldShell = cva(
-  "flex w-full items-center gap-2 rounded-[var(--radius-sm)] border bg-[var(--box-fill-input)] font-[family-name:var(--eds-font-family)] text-[var(--text-primary)] transition-[border-color,box-shadow,background] duration-150",
+  "motion-ease is-paint flex w-full items-center gap-2 rounded-[var(--radius-sm)] border bg-[var(--box-fill-input)] font-[family-name:var(--eds-font-family)] text-[var(--text-primary)]",
   {
     variants: {
       size: {

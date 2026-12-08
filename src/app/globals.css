@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "../styles/eds-tokens.css";
+@import "../styles/eds-motion.css";
+@import "../styles/cregis-shell.css";
+@import "../styles/wallet-assets.css";
+@import "../styles/navbar-cregis.css";
 
 @theme inline {
   --font-sans: var(--eds-font-family);

@@ -4,7 +4,7 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-[var(--scale-1)] rounded-full border font-[family-name:var(--eds-font-family)] transition-[background,color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--eds-brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--eds-page)] disabled:pointer-events-none",
+  "motion-ease is-paint inline-flex shrink-0 items-center justify-center gap-[var(--scale-1)] rounded-full border font-[family-name:var(--eds-font-family)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--eds-brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--eds-page)] disabled:pointer-events-none",
   {
     variants: {
       tone: {
