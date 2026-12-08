@@ -1,0 +1,131 @@
+/**
+ * EDS Motion — minimal subset (fade / hover / ease semantic).
+ * Source: EDS-UED/eds-desktop packages/tokens/spec/motion/{base,recipe,semantic}.json
+ */
+
+/* --- base primitives --- */
+:root {
+  /* Duration（时长阶梯 · --eds-motion-N） */
+  --eds-motion-0: 0ms;
+  --eds-motion-1: 100ms;
+  --eds-motion-2: 150ms;
+  --eds-motion-3: 200ms;
+  --eds-motion-4: 300ms;
+  --eds-motion-5: 600ms;
+  --eds-motion-6: 500ms;
+
+  /* Easing（缓动曲线 · --eds-motion-ease-N） */
+  --eds-motion-ease-1: ease-in-out;
+  --eds-motion-ease-2: cubic-bezier(0.2, 0, 0, 1);
+  --eds-motion-ease-3: cubic-bezier(0.4, 0, 1, 1);
+  --eds-motion-ease-4: cubic-bezier(0.4, 0, 0.2, 1);
+  --eds-motion-ease-5: linear;
+  --eds-motion-ease-8: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Primitive state */
+  --motion-opacity-hidden: 0;
+  --motion-opacity-visible: 1;
+}
+
+/* --- recipe roles + bundles --- */
+:root {
+  --motion-duration-instant: var(--eds-motion-0);
+  --motion-duration-micro: var(--eds-motion-1);
+  --motion-duration-fade: var(--eds-motion-2);
+  --motion-duration-enter: var(--eds-motion-3);
+  --motion-duration-float: var(--eds-motion-4);
+  --motion-duration-hover: var(--eds-motion-4);
+  --motion-duration-hover-asym: var(--eds-motion-5);
+  --motion-duration-scroll-fade: var(--eds-motion-6);
+
+  --motion-easing-standard: var(--eds-motion-ease-1);
+  --motion-easing-enter: var(--eds-motion-ease-2);
+  --motion-easing-exit: var(--eds-motion-ease-3);
+  --motion-easing-product: var(--eds-motion-ease-4);
+  --motion-easing-decelerate: var(--eds-motion-ease-8);
+
+  --motion-recipe-fade: opacity var(--motion-duration-fade) var(--motion-easing-standard);
+  --motion-recipe-hover: background-color var(--motion-duration-hover) var(--motion-easing-standard),
+    color var(--motion-duration-hover) var(--motion-easing-standard),
+    border-color var(--motion-duration-hover) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-hover) var(--motion-easing-standard),
+    opacity var(--motion-duration-hover) var(--motion-easing-standard),
+    outline-color var(--motion-duration-hover) var(--motion-easing-standard),
+    outline-offset var(--motion-duration-hover) var(--motion-easing-standard);
+  --motion-recipe-hover-asym: background-color var(--motion-duration-hover-asym) var(--motion-easing-exit),
+    color var(--motion-duration-hover-asym) var(--motion-easing-exit),
+    border-color var(--motion-duration-hover-asym) var(--motion-easing-exit),
+    box-shadow var(--motion-duration-hover-asym) var(--motion-easing-exit),
+    opacity var(--motion-duration-hover-asym) var(--motion-easing-exit),
+    outline-color var(--motion-duration-hover-asym) var(--motion-easing-exit),
+    outline-offset var(--motion-duration-hover-asym) var(--motion-easing-exit),
+    fill var(--motion-duration-hover-asym) var(--motion-easing-exit);
+  --motion-recipe-scroll-fade: opacity var(--motion-duration-scroll-fade) var(--motion-easing-decelerate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-micro: var(--eds-motion-0);
+    --motion-duration-fade: var(--eds-motion-0);
+    --motion-duration-enter: var(--eds-motion-0);
+    --motion-duration-float: var(--eds-motion-0);
+    --motion-duration-hover: var(--eds-motion-0);
+    --motion-duration-hover-asym: var(--eds-motion-0);
+    --motion-duration-scroll-fade: var(--eds-motion-0);
+  }
+}
+
+/* --- semantic ease --- */
+.motion-ease {
+}
+
+/* a · paint + fade 对称入出 */
+.motion-ease.is-paint-fade {
+  transition: var(--motion-recipe-hover), var(--motion-recipe-fade);
+}
+
+/* b · paint 对称入出 */
+.motion-ease.is-paint {
+  transition: var(--motion-recipe-hover);
+}
+
+/* c · 仅入场 */
+.motion-ease.is-enter-only {
+  transition: var(--motion-recipe-hover-asym);
+  transition-duration: 0ms;
+}
+
+.motion-ease.is-enter-only:focus,
+.motion-ease.is-enter-only:focus-visible,
+.motion-ease.is-enter-only:active {
+  transition: none;
+}
+
+.motion-ease.is-enter-only:hover:not(:active):not(:focus-visible) {
+  transition-duration: var(--motion-duration-hover-asym);
+  transition-timing-function: var(--motion-easing-enter);
+}
+
+/* d · 悬浮入场（非对称 enter/exit） */
+.motion-ease.is-asym {
+  transition: var(--motion-recipe-hover-asym);
+}
+
+.motion-ease.is-asym:hover,
+.motion-ease.is-asym:focus-visible,
+.motion-ease.is-asym:active {
+  transition-timing-function: var(--motion-easing-enter);
+}
+
+.motion-none {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ease.is-paint-fade,
+  .motion-ease.is-paint,
+  .motion-ease.is-enter-only,
+  .motion-ease.is-asym {
+    transition: none !important;
+  }
+}

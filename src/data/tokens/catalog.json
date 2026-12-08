@@ -72,8 +72,16 @@
       "value": "56px"
     },
     {
+      "name": "--scale-15",
+      "value": "60px"
+    },
+    {
       "name": "--scale-16",
       "value": "64px"
+    },
+    {
+      "name": "--scale-17",
+      "value": "17px"
     },
     {
       "name": "--scale-18",
@@ -127,8 +135,16 @@
         "value": "56px"
       },
       {
+        "name": "--scale-15",
+        "value": "60px"
+      },
+      {
         "name": "--scale-16",
         "value": "64px"
+      },
+      {
+        "name": "--scale-17",
+        "value": "17px"
       },
       {
         "name": "--scale-18",
@@ -456,11 +472,32 @@
       "label": "Text",
       "rows": [
         {
+          "name": "--text-base-primary",
+          "cregis-light": "var(--text-primary)",
+          "cregis-dark": "var(--text-primary)",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
+          "name": "--text-base-secondary",
+          "cregis-light": "var(--text-secondary)",
+          "cregis-dark": "var(--text-secondary)",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
           "name": "--text-brand",
           "cregis-light": "var(--eds-brand)",
           "cregis-dark": "var(--eds-brand)",
           "udun-light": "var(--eds-brand)",
           "udun-dark": "var(--eds-brand)"
+        },
+        {
+          "name": "--text-brand-primary",
+          "cregis-light": "var(--text-brand)",
+          "cregis-dark": "",
+          "udun-light": "",
+          "udun-dark": ""
         },
         {
           "name": "--text-danger",
@@ -477,6 +514,20 @@
           "udun-dark": "color-mix(in srgb, #fff 20%, transparent)"
         },
         {
+          "name": "--text-face-primary",
+          "cregis-light": "var(--eds-face)",
+          "cregis-dark": "var(--eds-face)",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
+          "name": "--text-face-secondary",
+          "cregis-light": "color-mix(in srgb, var(--eds-face) 60%, transparent)",
+          "cregis-dark": "",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
           "name": "--text-inverse",
           "cregis-light": "var(--eds-face)",
           "cregis-dark": "var(--eds-face)",
@@ -489,6 +540,13 @@
           "cregis-dark": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-primary) * 100%), transparent)",
           "udun-light": "color-mix(in srgb, var(--eds-base) 100%, transparent)",
           "udun-dark": "#ffffff"
+        },
+        {
+          "name": "--text-same-white-primary",
+          "cregis-light": "var(--eds-same-white)",
+          "cregis-dark": "var(--eds-same-white)",
+          "udun-light": "",
+          "udun-dark": ""
         },
         {
           "name": "--text-secondary",
@@ -552,6 +610,20 @@
           "udun-dark": ""
         },
         {
+          "name": "--event-focus",
+          "cregis-light": "color-mix(in srgb, var(--eds-base) 8%, transparent)",
+          "cregis-dark": "",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
+          "name": "--event-focus-brand",
+          "cregis-light": "var(--eds-brand)",
+          "cregis-dark": "var(--eds-brand)",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
           "name": "--event-hover",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 5%, transparent)",
           "cregis-dark": "color-mix(in srgb, var(--eds-base) 7%, transparent)",
@@ -592,6 +664,13 @@
       "label": "Status",
       "rows": [
         {
+          "name": "--status-danger",
+          "cregis-light": "var(--eds-danger)",
+          "cregis-dark": "",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
           "name": "--status-danger-weak",
           "cregis-light": "color-mix(in srgb, var(--eds-danger) 10%, transparent)",
           "cregis-dark": "",
@@ -599,10 +678,24 @@
           "udun-dark": ""
         },
         {
+          "name": "--status-success",
+          "cregis-light": "var(--eds-success)",
+          "cregis-dark": "",
+          "udun-light": "",
+          "udun-dark": ""
+        },
+        {
           "name": "--status-success-weak",
           "cregis-light": "color-mix(in srgb, var(--eds-success) 10%, transparent)",
           "cregis-dark": "",
           "udun-light": "color-mix(in srgb, var(--eds-success) 10%, transparent)",
+          "udun-dark": ""
+        },
+        {
+          "name": "--status-warning",
+          "cregis-light": "var(--eds-warning)",
+          "cregis-dark": "",
+          "udun-light": "",
           "udun-dark": ""
         },
         {

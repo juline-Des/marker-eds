@@ -5,6 +5,61 @@
     system-ui, -apple-system, "Segoe UI", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
 
+  /* Layout@Cregis — Figma Scale System aliases */
+  --blur-shallow: 80px;
+  --blur-deep: 48px;
+  --spacing-0: var(--scale-0);
+  --spacing-025: var(--scale-025);
+  --spacing-1: var(--scale-1);
+  --spacing-2: var(--scale-2);
+  --spacing-3: var(--scale-3);
+  --spacing-4: var(--scale-4);
+  --spacing-5: var(--scale-5);
+  --spacing-05: var(--scale-05);
+  --spacing-1-5: var(--scale-1-5);
+  --spacing-2-5: var(--scale-2-5);
+  --spacing-6: var(--scale-6);
+
+  --icon-sm: var(--scale-3);
+  --icon-md: var(--scale-4);
+  --icon-lg: var(--scale-5);
+  --icon-xl: var(--scale-6);
+
+  --scale-17: 17px;
+
+  --avatar-lg: var(--scale-8);
+
+  --avatar-xs: var(--scale-4);
+  --avatar-xl: var(--scale-9);
+  --avatar-2xl: var(--scale-10);
+
+  --eds-display-size: 40px;
+  --eds-display-weight: 700;
+  --eds-display-line-height: 48px;
+
+  --eds-body-small-size: 13px;
+  --eds-body-small-weight: 400;
+  --eds-body-small-line-height: 18px;
+  --eds-body-small-strong-size: 13px;
+  --eds-body-small-strong-weight: 500;
+  --eds-body-small-strong-line-height: 18px;
+
+  --eds-body-medium-weight: 400;
+  --eds-footnote-weight: 400;
+  --eds-footnote-strong-size: 12px;
+  --eds-footnote-strong-weight: 500;
+  --eds-footnote-strong-line-height: 16px;
+
+  --scale-7: 28px;
+  --bar-size: 11px;
+  --bar-line-height: 14px;
+  --body-size-medium: 15px;
+  --body-line-height-medium: 22px;
+  --body-size-large: 17px;
+  --body-line-height-large: 24px;
+  --footnote-size: 12px;
+  --footnote-line-height: 16px;
+
   /* Scale (4px grid, aligned with radius steps in Figma) */
   --scale-0: 0px;
   --scale-025: 1px;
@@ -23,7 +78,9 @@
   --scale-10: 40px;
   --scale-12: 48px;
   --scale-14: 56px;
+  --scale-15: 60px;
   --scale-16: 64px;
+  --graphic-sm: var(--scale-14);
   --scale-18: 72px;
   --scale-20: 80px;
   --scale-full: 9999px;
@@ -95,6 +152,17 @@
 
   --event-hover: color-mix(in srgb, var(--eds-base) 5%, transparent);
   --event-active: color-mix(in srgb, var(--eds-base) 60%, transparent);
+  --event-focus: color-mix(in srgb, var(--eds-base) 8%, transparent);
+
+  --status-danger: var(--eds-danger);
+  --status-warning: var(--eds-warning);
+  --status-success: var(--eds-success);
+
+  --stroke-base-primary: color-mix(in srgb, var(--eds-base) 100%, transparent);
+  --stroke-base-secondary: color-mix(in srgb, var(--eds-base) 60%, transparent);
+
+  --material-brand-primary: var(--eds-brand);
+  --text-brand-primary: var(--text-brand);
 
   --stroke-outline: color-mix(in srgb, var(--eds-base) 12%, transparent);
   --stroke-outline-brand: var(--eds-brand);
@@ -107,6 +175,22 @@
   --shadow-vulvar: color-mix(in srgb, var(--eds-base) 12%, transparent);
   --shadow-vulvar-glow: var(--eds-vulvar-glow);
   --shadow-inner-glow: var(--eds-inner-glow);
+
+  --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
+  --box-page: var(--eds-page);
+  --box-menu: var(--eds-menu);
+  --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
+  --material-hide: transparent;
+  --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
+  --material-decor-primary: var(--eds-decor);
+  --material-brand-quaternary: color-mix(in srgb, var(--eds-brand) 20%, transparent);
+  --text-base-primary: var(--text-primary);
+  --text-base-secondary: var(--text-secondary);
+  --text-same-white-primary: var(--eds-same-white);
+  --text-face-primary: var(--eds-face);
+  --text-face-secondary: color-mix(in srgb, var(--eds-face) 60%, transparent);
+  --event-focus-brand: var(--eds-brand);
 }
 
 [data-theme="cregis"][data-mode="dark"] {
@@ -153,6 +237,20 @@
   --shadow-vulvar: color-mix(in srgb, #000 40%, transparent);
   --shadow-vulvar-glow: var(--eds-vulvar-glow);
   --shadow-inner-glow: var(--eds-inner-glow);
+
+  --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
+  --box-page: var(--eds-page);
+  --box-menu: var(--eds-menu);
+  --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
+  --material-hide: transparent;
+  --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
+  --material-decor-primary: var(--eds-same-white);
+  --text-base-primary: var(--text-primary);
+  --text-base-secondary: var(--text-secondary);
+  --text-same-white-primary: var(--eds-same-white);
+  --text-face-primary: var(--eds-face);
+  --event-focus-brand: var(--eds-brand);
 }
 
 [data-theme="udun"][data-mode="light"] {

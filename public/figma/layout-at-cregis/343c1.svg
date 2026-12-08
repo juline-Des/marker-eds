@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="eds-interface-lock" clip-path="url(#clip0_0_960)">
+<path id="Vector" d="M11.85 6.38462V4.76923C11.85 3.76957 11.4444 2.81085 10.7224 2.10399C10.0003 1.39711 9.02109 1 8 1C6.97891 1 5.99965 1.39711 5.27764 2.10399C4.55563 2.81085 4.15 3.76957 4.15 4.76923V6.38462M12.8 6.5H3.2C2.53726 6.5 2 6.9757 2 7.5625V13.9375C2 14.5243 2.53726 15 3.2 15H12.8C13.4628 15 14 14.5243 14 13.9375V7.5625C14 6.9757 13.4628 6.5 12.8 6.5Z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.6"/>
+<g id="container">
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_960">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

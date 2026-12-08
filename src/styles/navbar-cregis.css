@@ -1,0 +1,382 @@
+/* EgCregisNavBar / EgNavBar — compact column, from @eds/desktop-components NavBar.module.css */
+
+@media (hover: hover) {
+  .cregis-module-menu-item:not(.cregis-module-menu-item--active):hover {
+    background-color: var(--event-hover);
+  }
+}
+
+.cregis-nav-shell {
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.cregis-nav-root {
+  --eds-nav-bar-width: 72px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--eds-nav-bar-width);
+  min-width: var(--eds-nav-bar-width);
+  max-width: var(--eds-nav-bar-width);
+  height: 100%;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: var(--box-menu);
+}
+
+.cregis-nav-root::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--stroke-divider-page);
+  pointer-events: none;
+}
+
+.cregis-nav-corporation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  width: 100%;
+  padding: var(--spacing-3) 0;
+  flex-shrink: 0;
+}
+
+.cregis-nav-system-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1-5);
+  width: var(--eds-nav-bar-width);
+  padding: 0 var(--spacing-3);
+}
+
+.cregis-nav-traffic-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  min-width: var(--icon-sm);
+  min-height: var(--icon-sm);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.cregis-nav-traffic-close {
+  background: var(--status-danger);
+}
+.cregis-nav-traffic-minimize {
+  background: var(--status-warning);
+}
+.cregis-nav-traffic-expand {
+  background: var(--status-success);
+}
+
+.cregis-nav-traffic-glyph {
+  display: inline-flex;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  opacity: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .cregis-nav-traffic-dot:hover .cregis-nav-traffic-glyph {
+    opacity: 1;
+  }
+}
+
+.cregis-nav-corporation-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--scale-10);
+  height: var(--scale-10);
+  border: var(--stroke-xl) solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--material-same-white-tertiary);
+  color: var(--text-base-primary);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: var(--scale-10);
+  text-align: center;
+}
+
+.cregis-nav-module-region {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  padding: var(--spacing-2) var(--spacing-1) var(--spacing-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.cregis-nav-module-region::-webkit-scrollbar {
+  display: none;
+}
+
+.cregis-nav-module-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+  width: 100%;
+}
+
+.cregis-nav-module-region-divider {
+  flex-shrink: 0;
+  align-self: center;
+  width: 100%;
+  max-width: var(--scale-6);
+  height: var(--stroke-xs);
+  background: var(--stroke-divider-page);
+}
+
+.cregis-nav-module-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: var(--scale-17);
+  overflow: visible;
+}
+
+.cregis-nav-module-icon-host {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.cregis-nav-module-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--scale-1) + var(--scale-025)) calc(var(--scale-2) + var(--scale-025));
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--material-hide);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .cregis-nav-module-icon-button:hover:not(.cregis-nav-module-icon-button--focused) {
+    background-color: var(--event-hover);
+  }
+
+  .cregis-nav-module-icon-button:hover:not(.cregis-nav-module-icon-button--focused)
+    .cregis-nav-module-icon-glyph:not(.cregis-nav-module-icon-glyph--app) {
+    color: var(--stroke-base-primary);
+  }
+}
+
+.cregis-nav-module-icon-button--focused {
+  background-color: var(--event-focus);
+}
+
+.cregis-nav-module-icon-glyph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  line-height: 0;
+  color: var(--stroke-base-secondary);
+}
+
+.cregis-nav-module-icon-button--focused .cregis-nav-module-icon-glyph:not(.cregis-nav-module-icon-glyph--app) {
+  color: var(--material-brand-primary);
+}
+
+.cregis-nav-module-icon-glyph--app {
+  color: unset;
+}
+
+.cregis-nav-module-icon-default,
+.cregis-nav-module-icon-focus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.cregis-nav-module-icon-focus {
+  display: none;
+}
+
+.cregis-nav-module-icon-button--focused .cregis-nav-module-icon-glyph--swap .cregis-nav-module-icon-default {
+  display: none;
+}
+
+.cregis-nav-module-icon-button--focused .cregis-nav-module-icon-glyph--swap .cregis-nav-module-icon-focus {
+  display: inline-flex;
+}
+
+.cregis-nav-module-label-text {
+  align-self: stretch;
+  max-width: 64px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: var(--bar-size);
+  font-weight: 500;
+  line-height: var(--bar-line-height);
+  color: var(--text-base-secondary);
+  word-break: keep-all;
+}
+
+.cregis-nav-module-label-text--active {
+  color: var(--text-base-primary);
+}
+
+.cregis-nav-individuals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-3);
+  width: 100%;
+  flex-shrink: 0;
+  padding: var(--spacing-2) 0 var(--spacing-4);
+}
+
+.cregis-nav-individuals-divider {
+  flex-shrink: 0;
+  width: 100%;
+  height: var(--stroke-xs);
+  max-width: none;
+  background: var(--stroke-divider-page);
+}
+
+.cregis-nav-bottom-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.cregis-nav-bottom-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2);
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--material-hide);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .cregis-nav-bottom-icon:hover {
+    background-color: var(--event-hover);
+  }
+
+  .cregis-nav-bottom-icon:hover .cregis-nav-bottom-icon-glyph {
+    color: var(--stroke-base-primary);
+  }
+}
+
+.cregis-nav-bottom-icon-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--stroke-base-secondary);
+}
+
+.cregis-nav-bottom-icon-default,
+.cregis-nav-bottom-icon-focus {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.cregis-nav-bottom-icon-focus {
+  display: none;
+}
+
+.cregis-nav-avatar-host {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--spacing-025);
+  border: var(--stroke-xl) solid transparent;
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: default;
+}
+
+.cregis-nav-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-lg);
+  height: var(--avatar-lg);
+  border-radius: var(--radius-full);
+  background: #1c58b1;
+  color: var(--text-same-white-primary);
+  font-size: var(--bar-size);
+  font-weight: 500;
+  line-height: var(--bar-line-height);
+}
+
+/* EdsNavIcon token strokes/fills */
+.eds-nav-icon {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+  color: inherit;
+}
+
+.eds-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.eds-nav-icon--sm {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.eds-nav-icon--md {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+.eds-nav-icon--lg {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+}
+
+.eds-nav-icon--token {
+  --eds-icon-stroke-screen: var(--stroke-lg);
+}
+
+.eds-nav-icon--token .eds-i-s {
+  stroke: currentColor;
+  stroke-width: calc(var(--eds-icon-stroke-screen) * 32 / var(--eds-icon-display-px, 20));
+}
+
+.eds-nav-icon--token .eds-i-f {
+  fill: currentColor;
+}
