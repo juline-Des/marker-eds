@@ -1,5 +1,11 @@
 /* EgCregisNavBar / EgNavBar — compact column, from @eds/desktop-components NavBar.module.css */
 
+@media (hover: hover) {
+  .cregis-module-menu-item:not(.cregis-module-menu-item--active):hover {
+    background-color: var(--event-hover);
+  }
+}
+
 .cregis-nav-shell {
   flex-shrink: 0;
   height: 100%;
@@ -85,6 +91,12 @@
   pointer-events: none;
 }
 
+@media (hover: hover) {
+  .cregis-nav-traffic-dot:hover .cregis-nav-traffic-glyph {
+    opacity: 1;
+  }
+}
+
 .cregis-nav-corporation-mark {
   display: flex;
   align-items: center;
@@ -160,6 +172,17 @@
   border-radius: var(--radius-sm);
   background: var(--material-hide);
   cursor: default;
+}
+
+@media (hover: hover) {
+  .cregis-nav-module-icon-button:hover:not(.cregis-nav-module-icon-button--focused) {
+    background-color: var(--event-hover);
+  }
+
+  .cregis-nav-module-icon-button:hover:not(.cregis-nav-module-icon-button--focused)
+    .cregis-nav-module-icon-glyph:not(.cregis-nav-module-icon-glyph--app) {
+    color: var(--stroke-base-primary);
+  }
 }
 
 .cregis-nav-module-icon-button--focused {
@@ -258,6 +281,16 @@
   border-radius: var(--radius-full);
   background: var(--material-hide);
   cursor: default;
+}
+
+@media (hover: hover) {
+  .cregis-nav-bottom-icon:hover {
+    background-color: var(--event-hover);
+  }
+
+  .cregis-nav-bottom-icon:hover .cregis-nav-bottom-icon-glyph {
+    color: var(--stroke-base-primary);
+  }
 }
 
 .cregis-nav-bottom-icon-glyph {

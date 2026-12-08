@@ -49,8 +49,8 @@ function ModuleMenuItem({ item }: { item: MenuLeaf }) {
   const active = item.active;
   return (
     <div
-      className={`flex w-[184px] shrink-0 items-center gap-[var(--spacing-2)] overflow-hidden rounded-[var(--radius-sm)] p-[var(--spacing-2)] ${
-        active ? "bg-[var(--event-focus-brand)]" : "bg-[var(--material-hide)]"
+      className={`cregis-module-menu-item motion-ease is-paint flex w-[184px] shrink-0 items-center gap-[var(--spacing-2)] overflow-hidden rounded-[var(--radius-sm)] p-[var(--spacing-2)] ${
+        active ? "cregis-module-menu-item--active motion-none bg-[var(--event-focus-brand)]" : "bg-[var(--material-hide)]"
       } ${item.branch ? "justify-between" : ""} ${!active && !item.branch ? "h-[38px]" : ""}`}
       data-name="Module Menu-Item"
     >
