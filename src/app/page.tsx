@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ButtonShowcase } from "@/components/gallery/button-showcase";
 import { DemoCard, DocShell, Section } from "@/components/gallery/doc-shell";
 import { InputShowcase } from "@/components/gallery/input-showcase";
@@ -47,7 +48,13 @@ export default function Home() {
                 对齐 Figma 中的 Tone、Variant、Size 命名。
               </Text>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/tokens"
+                className="rounded-[var(--radius-sm)] border border-[var(--stroke-outline)] px-4 py-2 text-[13px] font-medium text-[var(--text-brand)] hover:bg-[var(--event-hover)]"
+              >
+                设计令牌 /tokens
+              </Link>
               <Button tone="brand" variant="solid" size="lg">
                 主要操作
               </Button>

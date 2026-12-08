@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3847",
-    "build": "next build",
+    "generate:tokens": "node scripts/generate-token-catalog.mjs",
+    "build": "npm run generate:tokens && next build",
     "start": "next start",
     "lint": "eslint"
   },

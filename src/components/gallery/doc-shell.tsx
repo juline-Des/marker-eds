@@ -4,8 +4,12 @@ import Link from "next/link";
 import { useEdsTheme } from "@/components/eds/theme-provider";
 import { cn } from "@/lib/cn";
 
-const nav = [
+const nav: Array<
+  | { id: string; label: string }
+  | { id: string; label: string; href: string }
+> = [
   { id: "overview", label: "概览" },
+  { id: "tokens-docs", label: "令牌文档", href: "/tokens" },
   { id: "tokens-color", label: "颜色 · AA" },
   { id: "tokens-type", label: "文字 · AB" },
   { id: "tokens-space", label: "间距 · AC" },
@@ -13,7 +17,7 @@ const nav = [
   { id: "input", label: "输入框 · BA" },
   { id: "tag", label: "标签 · BE" },
   { id: "toggle", label: "切换 · BF" },
-] as const;
+];
 
 export function DocShell({ children }: { children: React.ReactNode }) {
   const { theme, mode, setTheme, setMode, toggleMode } = useEdsTheme();
@@ -62,15 +66,25 @@ export function DocShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto flex max-w-[1400px] gap-8 px-4 py-8 md:px-6">
         <aside className="hidden w-52 shrink-0 lg:block">
           <nav className="sticky top-24 space-y-1">
-            {nav.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="block rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--event-hover)] hover:text-[var(--text-primary)]"
-              >
-                {item.label}
-              </a>
-            ))}
+            {nav.map((item) =>
+              "href" in item && item.href ? (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className="block rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-brand)] transition-colors hover:bg-[var(--event-hover)]"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className="block rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--event-hover)] hover:text-[var(--text-primary)]"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
             <p className="mt-6 px-3 text-[11px] leading-4 text-[var(--text-tertiary)]">
               源文件：
               <Link
