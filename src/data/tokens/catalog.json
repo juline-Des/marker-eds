@@ -2,9 +2,7 @@
   "generatedFrom": "src/styles/eds-tokens.css",
   "themeKeys": [
     "cregis-light",
-    "cregis-dark",
-    "udun-light",
-    "udun-dark"
+    "cregis-dark"
   ],
   "scaleBase": [
     {
@@ -346,135 +344,97 @@
     {
       "name": "--eds-brand",
       "cregis-light": "#1fc35a",
-      "cregis-dark": "#1fc35a",
-      "udun-light": "#0066ff",
-      "udun-dark": "#287dff"
+      "cregis-dark": "#1fc35a"
     },
     {
       "name": "--eds-match",
       "cregis-light": "#003a6d",
-      "cregis-dark": "#004178",
-      "udun-light": "#003a6d",
-      "udun-dark": "#003a6d"
+      "cregis-dark": "#004178"
     },
     {
       "name": "--eds-decor",
       "cregis-light": "#012d0d",
-      "cregis-dark": "#ffffff",
-      "udun-light": "#012d0d",
-      "udun-dark": "#012d0d"
+      "cregis-dark": "#ffffff"
     },
     {
       "name": "--eds-success",
       "cregis-light": "#1fc35a",
-      "cregis-dark": "#1fc35a",
-      "udun-light": "#1fc35a",
-      "udun-dark": "#1fc35a"
+      "cregis-dark": "#1fc35a"
     },
     {
       "name": "--eds-danger",
       "cregis-light": "#d7462d",
-      "cregis-dark": "#fa6950",
-      "udun-light": "#d7462d",
-      "udun-dark": "#d7462d"
+      "cregis-dark": "#fa6950"
     },
     {
       "name": "--eds-warning",
       "cregis-light": "#eb9114",
-      "cregis-dark": "#ffaa32",
-      "udun-light": "#eb9114",
-      "udun-dark": "#eb9114"
+      "cregis-dark": "#ffaa32"
     },
     {
       "name": "--eds-base",
       "cregis-light": "#020304",
-      "cregis-dark": "#ffffff",
-      "udun-light": "#020304",
-      "udun-dark": "#ffffff"
+      "cregis-dark": "#ffffff"
     },
     {
       "name": "--eds-face",
       "cregis-light": "#ffffff",
-      "cregis-dark": "#020304",
-      "udun-light": "#ffffff",
-      "udun-dark": "#020304"
+      "cregis-dark": "#020304"
     },
     {
       "name": "--eds-same-black",
       "cregis-light": "#020304",
-      "cregis-dark": "#020304",
-      "udun-light": "#020304",
-      "udun-dark": "#020304"
+      "cregis-dark": "#020304"
     },
     {
       "name": "--eds-same-white",
       "cregis-light": "#ffffff",
-      "cregis-dark": "#ffffff",
-      "udun-light": "#ffffff",
-      "udun-dark": "#ffffff"
+      "cregis-dark": "#ffffff"
     },
     {
       "name": "--eds-container",
       "cregis-light": "#e6e7e8",
-      "cregis-dark": "#2a2d30",
-      "udun-light": "#e6e7e8",
-      "udun-dark": "#e6e7e8"
+      "cregis-dark": "#2a2d30"
     },
     {
       "name": "--eds-menu",
       "cregis-light": "#fafafa",
-      "cregis-dark": "#25282a",
-      "udun-light": "#fafcfd",
-      "udun-dark": "#25282a"
+      "cregis-dark": "#25282a"
     },
     {
       "name": "--eds-page",
       "cregis-light": "#ffffff",
-      "cregis-dark": "#1e2123",
-      "udun-light": "#ffffff",
-      "udun-dark": "#1e2123"
+      "cregis-dark": "#1e2123"
     },
     {
       "name": "--eds-popup",
       "cregis-light": "#ffffff",
-      "cregis-dark": "#232527",
-      "udun-light": "#ffffff",
-      "udun-dark": "#ffffff"
+      "cregis-dark": "#232527"
     },
     {
       "name": "--eds-flotation",
       "cregis-light": "#e2e4e6",
-      "cregis-dark": "#232527",
-      "udun-light": "#ffffff",
-      "udun-dark": "#e2e4e6"
+      "cregis-dark": "#232527"
     },
     {
       "name": "--eds-inner-glow",
       "cregis-light": "#282828",
-      "cregis-dark": "#3c3c3c",
-      "udun-light": "#282828",
-      "udun-dark": "#282828"
+      "cregis-dark": "#3c3c3c"
     },
     {
       "name": "--eds-vulvar-glow",
       "cregis-light": "#dcdcdc",
-      "cregis-dark": "#a0a0a0",
-      "udun-light": "#dcdcdc",
-      "udun-dark": "#dcdcdc"
+      "cregis-dark": "#a0a0a0"
     },
     {
       "name": "--eds-data-table",
       "cregis-light": "#f4f5f6",
-      "cregis-dark": "#18191a",
-      "udun-light": "#f4f5f6",
-      "udun-dark": "#f4f5f6"
+      "cregis-dark": "#18191a"
     },
     {
       "name": "--eds-module-stroke",
       "cregis-light": "#ebebeb",
-      "cregis-dark": "#000000",
-      "udun-light": "#ebebeb",
-      "udun-dark": "#ebebeb"
+      "cregis-dark": "#000000"
     }
   ],
   "colorSemanticGroups": [
@@ -485,30 +445,22 @@
         {
           "name": "--alpha-primary",
           "cregis-light": "1",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--alpha-quaternary",
           "cregis-light": "0.2",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--alpha-secondary",
           "cregis-light": "0.6",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--alpha-tertiary",
           "cregis-light": "0.4",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         }
       ]
     },
@@ -519,93 +471,67 @@
         {
           "name": "--text-base-primary",
           "cregis-light": "var(--text-primary)",
-          "cregis-dark": "var(--text-primary)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "var(--text-primary)"
         },
         {
           "name": "--text-base-secondary",
           "cregis-light": "var(--text-secondary)",
-          "cregis-dark": "var(--text-secondary)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "var(--text-secondary)"
         },
         {
           "name": "--text-brand",
           "cregis-light": "var(--eds-brand)",
-          "cregis-dark": "var(--eds-brand)",
-          "udun-light": "var(--eds-brand)",
-          "udun-dark": "var(--eds-brand)"
+          "cregis-dark": "var(--eds-brand)"
         },
         {
           "name": "--text-brand-primary",
           "cregis-light": "var(--text-brand)",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--text-danger",
           "cregis-light": "var(--eds-danger)",
-          "cregis-dark": "var(--eds-danger)",
-          "udun-light": "var(--eds-danger)",
-          "udun-dark": ""
+          "cregis-dark": "var(--eds-danger)"
         },
         {
           "name": "--text-disabled",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 20%, transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) 20%, transparent)",
-          "udun-light": "color-mix(in srgb, var(--eds-base) 20%, transparent)",
-          "udun-dark": "color-mix(in srgb, #fff 20%, transparent)"
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) 20%, transparent)"
         },
         {
           "name": "--text-face-primary",
           "cregis-light": "var(--eds-face)",
-          "cregis-dark": "var(--eds-face)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "var(--eds-face)"
         },
         {
           "name": "--text-face-secondary",
           "cregis-light": "color-mix(in srgb, var(--eds-face) 60%, transparent)",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--text-inverse",
           "cregis-light": "var(--eds-face)",
-          "cregis-dark": "var(--eds-face)",
-          "udun-light": "var(--eds-face)",
-          "udun-dark": ""
+          "cregis-dark": "var(--eds-face)"
         },
         {
           "name": "--text-primary",
           "cregis-light": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-primary) * 100%), transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-primary) * 100%), transparent)",
-          "udun-light": "color-mix(in srgb, var(--eds-base) 100%, transparent)",
-          "udun-dark": "#ffffff"
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-primary) * 100%), transparent)"
         },
         {
           "name": "--text-same-white-primary",
           "cregis-light": "var(--eds-same-white)",
-          "cregis-dark": "var(--eds-same-white)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "var(--eds-same-white)"
         },
         {
           "name": "--text-secondary",
           "cregis-light": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-secondary) * 100%), transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-secondary) * 100%), transparent)",
-          "udun-light": "color-mix(in srgb, var(--eds-base) 60%, transparent)",
-          "udun-dark": "color-mix(in srgb, #fff 60%, transparent)"
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-secondary) * 100%), transparent)"
         },
         {
           "name": "--text-tertiary",
           "cregis-light": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-tertiary) * 100%), transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-tertiary) * 100%), transparent)",
-          "udun-light": "color-mix(in srgb, var(--eds-base) 40%, transparent)",
-          "udun-dark": ""
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) calc(var(--alpha-tertiary) * 100%), transparent)"
         }
       ]
     },
@@ -616,30 +542,22 @@
         {
           "name": "--box-fill-disabled",
           "cregis-light": "#e9ebf1",
-          "cregis-dark": "#2e3138",
-          "udun-light": "#e9ebf1",
-          "udun-dark": "#2e3138"
+          "cregis-dark": "#2e3138"
         },
         {
           "name": "--box-fill-input",
           "cregis-light": "#f5f5f5",
-          "cregis-dark": "#25282c",
-          "udun-light": "#f5f5f5",
-          "udun-dark": "#25282c"
+          "cregis-dark": "#25282c"
         },
         {
           "name": "--box-fill-page",
           "cregis-light": "#f6f8fe",
-          "cregis-dark": "#15171a",
-          "udun-light": "#f6f8fe",
-          "udun-dark": "#15171a"
+          "cregis-dark": "#15171a"
         },
         {
           "name": "--box-fill-subtle",
           "cregis-light": "#eceef4",
-          "cregis-dark": "#2a2d34",
-          "udun-light": "#eceef4",
-          "udun-dark": "#2a2d34"
+          "cregis-dark": "#2a2d34"
         }
       ]
     },
@@ -650,30 +568,22 @@
         {
           "name": "--event-active",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 60%, transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) 60%, transparent)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) 60%, transparent)"
         },
         {
           "name": "--event-focus",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 8%, transparent)",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--event-focus-brand",
           "cregis-light": "var(--eds-brand)",
-          "cregis-dark": "var(--eds-brand)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "var(--eds-brand)"
         },
         {
           "name": "--event-hover",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 5%, transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) 7%, transparent)",
-          "udun-light": "color-mix(in srgb, var(--eds-base) 5%, transparent)",
-          "udun-dark": ""
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) 7%, transparent)"
         }
       ]
     },
@@ -684,23 +594,17 @@
         {
           "name": "--stroke-outline",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 12%, transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) 16%, transparent)",
-          "udun-light": "color-mix(in srgb, var(--eds-base) 12%, transparent)",
-          "udun-dark": ""
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) 16%, transparent)"
         },
         {
           "name": "--stroke-outline-brand",
           "cregis-light": "var(--eds-brand)",
-          "cregis-dark": "var(--eds-brand)",
-          "udun-light": "var(--eds-brand)",
-          "udun-dark": "var(--eds-brand)"
+          "cregis-dark": "var(--eds-brand)"
         },
         {
           "name": "--stroke-outline-subtle",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 8%, transparent)",
-          "cregis-dark": "color-mix(in srgb, var(--eds-base) 10%, transparent)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "color-mix(in srgb, var(--eds-base) 10%, transparent)"
         }
       ]
     },
@@ -711,44 +615,32 @@
         {
           "name": "--status-danger",
           "cregis-light": "var(--eds-danger)",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--status-danger-weak",
           "cregis-light": "color-mix(in srgb, var(--eds-danger) 10%, transparent)",
-          "cregis-dark": "",
-          "udun-light": "color-mix(in srgb, var(--eds-danger) 10%, transparent)",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--status-success",
           "cregis-light": "var(--eds-success)",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--status-success-weak",
           "cregis-light": "color-mix(in srgb, var(--eds-success) 10%, transparent)",
-          "cregis-dark": "",
-          "udun-light": "color-mix(in srgb, var(--eds-success) 10%, transparent)",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--status-warning",
           "cregis-light": "var(--eds-warning)",
-          "cregis-dark": "",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": ""
         },
         {
           "name": "--status-warning-weak",
           "cregis-light": "color-mix(in srgb, var(--eds-warning) 10%, transparent)",
-          "cregis-dark": "",
-          "udun-light": "color-mix(in srgb, var(--eds-warning) 10%, transparent)",
-          "udun-dark": ""
+          "cregis-dark": ""
         }
       ]
     },
@@ -759,23 +651,17 @@
         {
           "name": "--shadow-inner-glow",
           "cregis-light": "var(--eds-inner-glow)",
-          "cregis-dark": "var(--eds-inner-glow)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "var(--eds-inner-glow)"
         },
         {
           "name": "--shadow-vulvar",
           "cregis-light": "color-mix(in srgb, var(--eds-base) 12%, transparent)",
-          "cregis-dark": "color-mix(in srgb, #000 40%, transparent)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "color-mix(in srgb, #000 40%, transparent)"
         },
         {
           "name": "--shadow-vulvar-glow",
           "cregis-light": "var(--eds-vulvar-glow)",
-          "cregis-dark": "var(--eds-vulvar-glow)",
-          "udun-light": "",
-          "udun-dark": ""
+          "cregis-dark": "var(--eds-vulvar-glow)"
         }
       ]
     }

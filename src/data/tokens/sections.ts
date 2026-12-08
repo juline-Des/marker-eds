@@ -29,6 +29,4 @@ export const tokenAnchorItems: TokenAnchorItem[] = [
 export const themeColumnLabels = [
   { key: "cregis-light", label: "Cregis Light" },
   { key: "cregis-dark", label: "Cregis Dark" },
-  { key: "udun-light", label: "UDun Light" },
-  { key: "udun-dark", label: "UDun Dark" },
 ] as const;

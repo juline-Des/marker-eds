@@ -139,14 +139,14 @@
   display: grid;
   align-items: baseline;
   gap: var(--scale-8);
-  grid-template-columns: minmax(240px, 360px) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(240px, 360px) repeat(2, minmax(0, 1fr));
 }
 
 .tokens-showcase__theme-head {
   display: grid;
   align-items: baseline;
   gap: var(--scale-8);
-  grid-template-columns: minmax(240px, 360px) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(240px, 360px) repeat(2, minmax(0, 1fr));
   padding: var(--scale-3) var(--scale-4);
   border-radius: var(--radius-sm);
   background: var(--ts-table-head-bg);

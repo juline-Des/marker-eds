@@ -62,8 +62,6 @@ const EFFECT_BASE_NAMES = new Set(["blur-shallow", "blur-deep"]);
 const THEME_KEYS = [
   ["cregis", "light"],
   ["cregis", "dark"],
-  ["udun", "light"],
-  ["udun", "dark"],
 ];
 
 function parseBlocks(source) {

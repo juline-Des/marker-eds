@@ -6,8 +6,6 @@ export type ThemeTokenRow = {
   name: string;
   "cregis-light"?: string;
   "cregis-dark"?: string;
-  "udun-light"?: string;
-  "udun-dark"?: string;
 };
 
 function isHexColor(value: string | undefined) {
