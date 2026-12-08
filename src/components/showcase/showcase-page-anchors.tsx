@@ -9,7 +9,13 @@ export type ShowcaseAnchorItem = {
   depth?: number;
 };
 
-export function ShowcasePageAnchors({ items }: { items: ShowcaseAnchorItem[] }) {
+export function ShowcasePageAnchors({
+  items,
+  heading,
+}: {
+  items: ShowcaseAnchorItem[];
+  heading?: string;
+}) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const listRef = useRef<HTMLElement>(null);
   const linkRefs = useRef(new Map<string, HTMLElement>());
@@ -61,6 +67,9 @@ export function ShowcasePageAnchors({ items }: { items: ShowcaseAnchorItem[] }) 
 
   return (
     <aside className="tokens-showcase__anchors" aria-label="On this page">
+      {heading ? (
+        <span className="tokens-showcase__anchors-heading">{heading}</span>
+      ) : null}
       <nav ref={listRef} className="tokens-showcase__anchors-nav">
         <div
           className={cn(

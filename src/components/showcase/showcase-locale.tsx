@@ -28,6 +28,7 @@ const COPY = {
     tokensTitle: "Tokens",
     tokensLead:
       "Desktop global variables from src/styles/eds-tokens.css (Marker System).",
+    anchorsOnThisPage: "ON THIS PAGE",
   },
   zh: {
     navComponents: "组件",
@@ -41,6 +42,7 @@ const COPY = {
     componentsLead: "Marker System（Desktop）设计组件与令牌的 React 实现。",
     tokensTitle: "Tokens",
     tokensLead: "桌面端全局变量，源文件 src/styles/eds-tokens.css。",
+    anchorsOnThisPage: "ON THIS PAGE",
   },
 } as const;
 

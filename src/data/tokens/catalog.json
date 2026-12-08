@@ -8,6 +8,10 @@
   ],
   "scaleBase": [
     {
+      "name": "scale-base",
+      "value": "4px"
+    },
+    {
       "name": "--scale-0",
       "value": "0px"
     },
@@ -103,96 +107,48 @@
   "scaleSemantic": {
     "spacing": [
       {
-        "name": "--scale-0",
-        "value": "0px"
+        "name": "--spacing-0",
+        "value": "var(--scale-0)"
       },
       {
-        "name": "--scale-025",
-        "value": "1px"
+        "name": "--spacing-025",
+        "value": "var(--scale-025)"
       },
       {
-        "name": "--scale-05",
-        "value": "2px"
+        "name": "--spacing-05",
+        "value": "var(--scale-05)"
       },
       {
-        "name": "--scale-1",
-        "value": "4px"
+        "name": "--spacing-1",
+        "value": "var(--scale-1)"
       },
       {
-        "name": "--scale-1-5",
-        "value": "6px"
+        "name": "--spacing-1-5",
+        "value": "var(--scale-1-5)"
       },
       {
-        "name": "--scale-10",
-        "value": "40px"
+        "name": "--spacing-2",
+        "value": "var(--scale-2)"
       },
       {
-        "name": "--scale-12",
-        "value": "48px"
+        "name": "--spacing-2-5",
+        "value": "var(--scale-2-5)"
       },
       {
-        "name": "--scale-14",
-        "value": "56px"
+        "name": "--spacing-3",
+        "value": "var(--scale-3)"
       },
       {
-        "name": "--scale-15",
-        "value": "60px"
+        "name": "--spacing-4",
+        "value": "var(--scale-4)"
       },
       {
-        "name": "--scale-16",
-        "value": "64px"
+        "name": "--spacing-5",
+        "value": "var(--scale-5)"
       },
       {
-        "name": "--scale-17",
-        "value": "17px"
-      },
-      {
-        "name": "--scale-18",
-        "value": "72px"
-      },
-      {
-        "name": "--scale-2",
-        "value": "8px"
-      },
-      {
-        "name": "--scale-2-5",
-        "value": "10px"
-      },
-      {
-        "name": "--scale-20",
-        "value": "80px"
-      },
-      {
-        "name": "--scale-3",
-        "value": "12px"
-      },
-      {
-        "name": "--scale-4",
-        "value": "16px"
-      },
-      {
-        "name": "--scale-5",
-        "value": "20px"
-      },
-      {
-        "name": "--scale-6",
-        "value": "24px"
-      },
-      {
-        "name": "--scale-7",
-        "value": "28px"
-      },
-      {
-        "name": "--scale-8",
-        "value": "32px"
-      },
-      {
-        "name": "--scale-9",
-        "value": "36px"
-      },
-      {
-        "name": "--scale-full",
-        "value": "9999px"
+        "name": "--spacing-6",
+        "value": "var(--scale-6)"
       }
     ],
     "radius": [
@@ -250,7 +206,96 @@
       "value": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans SC\",\n    system-ui, -apple-system, \"Segoe UI\", sans-serif, \"Apple Color Emoji\",\n    \"Segoe UI Emoji\""
     }
   ],
-  "typographySemantic": [],
+  "typographySemantic": [
+    {
+      "name": "--bar-line-height",
+      "value": "14px"
+    },
+    {
+      "name": "--bar-size",
+      "value": "11px"
+    },
+    {
+      "name": "--body-line-height-large",
+      "value": "24px"
+    },
+    {
+      "name": "--body-line-height-medium",
+      "value": "22px"
+    },
+    {
+      "name": "--body-size-large",
+      "value": "17px"
+    },
+    {
+      "name": "--body-size-medium",
+      "value": "15px"
+    },
+    {
+      "name": "--eds-body-medium-weight",
+      "value": "400"
+    },
+    {
+      "name": "--eds-body-small-line-height",
+      "value": "18px"
+    },
+    {
+      "name": "--eds-body-small-size",
+      "value": "13px"
+    },
+    {
+      "name": "--eds-body-small-strong-line-height",
+      "value": "18px"
+    },
+    {
+      "name": "--eds-body-small-strong-size",
+      "value": "13px"
+    },
+    {
+      "name": "--eds-body-small-strong-weight",
+      "value": "500"
+    },
+    {
+      "name": "--eds-body-small-weight",
+      "value": "400"
+    },
+    {
+      "name": "--eds-display-line-height",
+      "value": "48px"
+    },
+    {
+      "name": "--eds-display-size",
+      "value": "40px"
+    },
+    {
+      "name": "--eds-display-weight",
+      "value": "700"
+    },
+    {
+      "name": "--eds-footnote-strong-line-height",
+      "value": "16px"
+    },
+    {
+      "name": "--eds-footnote-strong-size",
+      "value": "12px"
+    },
+    {
+      "name": "--eds-footnote-strong-weight",
+      "value": "500"
+    },
+    {
+      "name": "--eds-footnote-weight",
+      "value": "400"
+    },
+    {
+      "name": "--footnote-line-height",
+      "value": "16px"
+    },
+    {
+      "name": "--footnote-size",
+      "value": "12px"
+    }
+  ],
   "textStyles": [
     {
       "name": "--text-bar",
@@ -735,14 +780,24 @@
       ]
     }
   ],
+  "effectBase": [
+    {
+      "name": "--blur-shallow",
+      "value": "80px"
+    },
+    {
+      "name": "--blur-deep",
+      "value": "48px"
+    }
+  ],
   "effectSemantic": [
     {
       "name": ".eds-shadow-light",
-      "description": "业务级 Card / Panel 浅投影（Marker eds-tokens.css）"
+      "description": "box-shadow: 1.25px 0 0 -0.75px var(--shadow-vulvar-glow), -1.25px 0 0 -0.75px var(--shadow-vulvar-glow), 0 0 0 0.5px var(--shadow-vulvar-glow), 0 var(--scale-2) var(--scale-6) 0 var(--shadow-vulvar)"
     },
     {
       "name": ".eds-shadow-deep",
-      "description": "系统级深投影（Marker eds-tokens.css）"
+      "description": "box-shadow: 1.25px 0 0 -0.75px var(--shadow-vulvar-glow), -1.25px 0 0 -0.75px var(--shadow-vulvar-glow), 0 0 0 0.5px var(--shadow-vulvar-glow), 0 var(--scale-6) var(--scale-20) 0 var(--shadow-vulvar), 0 0 0 0.5px var(--shadow-inner-glow) inset"
     }
   ]
 }

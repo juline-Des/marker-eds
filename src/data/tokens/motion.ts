@@ -65,9 +65,14 @@ function flattenSemantic(spec: { groups?: SemanticGroup[] }): TokenRow[] {
       }
     }
   }
-  const utilities = (motionSemantic as { utilities?: Array<{ className: string; properties: Record<string, string> }> })
-    .utilities;
-  for (const u of utilities ?? []) {
+  return rows;
+}
+
+function flattenMotionUtilities(spec: {
+  utilities?: Array<{ className: string; properties: Record<string, string> }>;
+}): TokenRow[] {
+  const rows: TokenRow[] = [];
+  for (const u of spec.utilities ?? []) {
     rows.push({
       name: `.${u.className}`,
       value: Object.entries(u.properties)
@@ -81,3 +86,4 @@ function flattenSemantic(spec: { groups?: SemanticGroup[] }): TokenRow[] {
 export const motionBaseRows = flattenBase(motionBase as never);
 export const motionRecipeRows = flattenRecipe(motionRecipe as never);
 export const motionSemanticRows = flattenSemantic(motionSemantic as never);
+export const motionUtilityRows = flattenMotionUtilities(motionSemantic as never);

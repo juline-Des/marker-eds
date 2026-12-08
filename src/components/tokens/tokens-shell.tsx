@@ -10,9 +10,16 @@ import { tokenAnchorItems } from "@/data/tokens/sections";
 import "@/styles/tokens-showcase.css";
 
 export function TokensShell({ children }: { children: React.ReactNode }) {
+  const { copy } = useShowcaseLocale();
+
   return (
     <ShowcaseWithAnchors
-      anchors={<ShowcasePageAnchors items={tokenAnchorItems} />}
+      anchors={
+        <ShowcasePageAnchors
+          items={tokenAnchorItems}
+          heading={copy.anchorsOnThisPage}
+        />
+      }
     >
       {children}
     </ShowcaseWithAnchors>

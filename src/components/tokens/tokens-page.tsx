@@ -5,7 +5,13 @@ import {
   motionBaseRows,
   motionRecipeRows,
   motionSemanticRows,
+  motionUtilityRows,
 } from "@/data/tokens/motion";
+import {
+  formatStyleLabel,
+  formatTextStyleMetricsFromShorthand,
+  formatTokenDisplayValue,
+} from "@/lib/tokens-display";
 import { TokenParamRows } from "./token-param-rows";
 import { TokenThemeRows } from "./token-theme-rows";
 import {
@@ -29,10 +35,22 @@ const textStyleOrder = [
   "--text-bar",
 ];
 
+const typographyLookup = Object.fromEntries(
+  [...catalog.typographyBase, ...catalog.typographySemantic].map((row) => [
+    row.name.replace(/^--/, ""),
+    row.value,
+  ]),
+);
+
 export function TokensPage() {
   const textStyles = textStyleOrder
     .map((name) => catalog.textStyles.find((t) => t.name === name))
     .filter(Boolean) as Array<{ name: string; value: string }>;
+
+  const typographySemanticRows = catalog.typographySemantic.map((row) => ({
+    name: row.name,
+    value: formatTokenDisplayValue(row.value, typographyLookup),
+  }));
 
   return (
     <TokensShell>
@@ -60,7 +78,7 @@ export function TokensPage() {
       </TokensSection>
 
       <TokensSection id="scale-semantic" title="Scale Semantic">
-        <div className="flex flex-col gap-[var(--scale-8)]">
+        <div className="tokens-showcase__scale-semantic">
           <TokensSubsection id="scale-semantic-spacing" title="Spacing">
             <SpacingRows rows={catalog.scaleSemantic.spacing} />
           </TokensSubsection>
@@ -77,6 +95,10 @@ export function TokensPage() {
         <TokenParamRows rows={catalog.typographyBase} />
       </TokensSection>
 
+      <TokensSection id="typography-semantic" title="Typography Semantic">
+        <TokenParamRows rows={typographySemanticRows} />
+      </TokensSection>
+
       <TokensSection id="text-style" title="Text Style">
         <div className="tokens-showcase__type-stack">
           {textStyles.map((style) => (
@@ -86,9 +108,6 @@ export function TokensPage() {
       </TokensSection>
 
       <TokensSection id="motion-base" title="Motion Base">
-        <p className="tokens-showcase__note-muted">
-          Spec from eds-desktop; Marker 待接入 eds-motion.css
-        </p>
         <TokenParamRows rows={motionBaseRows} />
       </TokensSection>
 
@@ -98,6 +117,13 @@ export function TokensPage() {
 
       <TokensSection id="motion-semantic" title="Motion Semantic">
         <TokenParamRows rows={motionSemanticRows} />
+        <TokensSubsection id="motion-semantic-utility" title="Utility Classes">
+          <TokenParamRows rows={motionUtilityRows} />
+        </TokensSubsection>
+      </TokensSection>
+
+      <TokensSection id="effect-base" title="Effect Base">
+        <TokenParamRows rows={catalog.effectBase} />
       </TokensSection>
 
       <TokensSection id="effect-semantic" title="Effect Semantic">
@@ -107,9 +133,6 @@ export function TokensPage() {
             value: e.description,
           }))}
         />
-        <p className="tokens-showcase__note-muted">
-          Effect Base（blur / depth 分层）· Marker 待补
-        </p>
       </TokensSection>
     </TokensShell>
   );
@@ -129,9 +152,7 @@ function SpacingRows({
             className="tokens-showcase__spacing-bar"
             style={{ width: `var(${row.name})` }}
           />
-          <span className="tokens-showcase__token-value">
-            {row.value}
-          </span>
+          <span className="tokens-showcase__token-value">{row.value}</span>
         </div>
       ))}
     </div>
@@ -139,18 +160,16 @@ function SpacingRows({
 }
 
 function TextStyleRow({ style }: { style: { name: string; value: string } }) {
-  const label = style.name.replace("--text-", "").replace(/-/g, " ");
+  const metrics = formatTextStyleMetricsFromShorthand(style.value);
   return (
     <div className="tokens-showcase__type-row tokens-showcase__token-row-hover">
       <div
         className="tokens-showcase__type-sample"
         style={{ font: `var(${style.name})` }}
       >
-        {label}
+        {formatStyleLabel(style.name)}
       </div>
-      <span className="tokens-showcase__token-value">
-        {style.name} → {style.value}
-      </span>
+      <span className="tokens-showcase__token-value">{metrics}</span>
     </div>
   );
 }

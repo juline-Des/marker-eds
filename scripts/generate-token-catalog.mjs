@@ -34,6 +34,31 @@ const COLOR_BASE_NAMES = new Set([
   "eds-module-stroke",
 ]);
 
+const TYPOGRAPHY_SEMANTIC_NAMES = (name) =>
+  name.startsWith("eds-") &&
+  !name.startsWith("eds-font") &&
+  (name.includes("-size") ||
+    name.includes("-weight") ||
+    name.includes("-line-height") ||
+    name.includes("body-") ||
+    name.includes("footnote") ||
+    name.includes("display") ||
+    name.includes("title") ||
+    name.includes("bar-"));
+
+const TYPOGRAPHY_SEMANTIC_ALIASES = new Set([
+  "bar-size",
+  "bar-line-height",
+  "body-size-medium",
+  "body-line-height-medium",
+  "body-size-large",
+  "body-line-height-large",
+  "footnote-size",
+  "footnote-line-height",
+]);
+
+const EFFECT_BASE_NAMES = new Set(["blur-shallow", "blur-deep"]);
+
 const THEME_KEYS = [
   ["cregis", "light"],
   ["cregis", "dark"],
@@ -79,7 +104,35 @@ function pickByPrefix(root, prefix) {
     .sort(([a], [b]) => a.localeCompare(b));
 }
 
+function pickTypographySemantic(root) {
+  return Object.entries(root)
+    .filter(
+      ([k]) =>
+        TYPOGRAPHY_SEMANTIC_NAMES(k) || TYPOGRAPHY_SEMANTIC_ALIASES.has(k),
+    )
+    .sort(([a], [b]) => a.localeCompare(b));
+}
+
+function parseEffectSemanticClasses(source) {
+  const rules = [];
+  const re = /\.(eds-shadow-[\w-]+)\s*\{([^}]+)\}/gs;
+  let m;
+  while ((m = re.exec(source)) !== null) {
+    const className = m[1];
+    const body = m[2].replace(/\s+/g, " ").trim();
+    const boxShadow = body.match(/box-shadow:\s*([^;]+);/);
+    rules.push({
+      name: `.${className}`,
+      description: boxShadow ? `box-shadow: ${boxShadow[1].trim()}` : body,
+    });
+  }
+  return rules;
+}
+
 const { root, themes } = parseBlocks(css);
+
+const scaleStep =
+  root["scale-1"]?.match(/^(\d+px)/)?.[1] ?? root["scale-1"] ?? "4px";
 
 const colorBase = [...COLOR_BASE_NAMES].map((name) => {
   const row = { name: `--${name}` };
@@ -105,7 +158,9 @@ const semanticNames = new Set();
 for (const vars of Object.values(themes)) {
   for (const name of Object.keys(vars)) {
     if (COLOR_BASE_NAMES.has(name)) continue;
-    if (semanticPrefixes.some((p) => name.startsWith(p) || name === p.replace(/-$/, ""))) {
+    if (
+      semanticPrefixes.some((p) => name.startsWith(p) || name === p.replace(/-$/, ""))
+    ) {
       semanticNames.add(name);
     }
   }
@@ -145,15 +200,20 @@ function groupSemanticColor(rows) {
     .map((k) => ({ key: k, label: labels[k] ?? k, rows: groups.get(k) }));
 }
 
+const typographySemanticRaw = pickTypographySemantic(root);
+
 const catalog = {
   generatedFrom: "src/styles/eds-tokens.css",
   themeKeys: THEME_KEYS.map(([t, m]) => `${t}-${m}`),
-  scaleBase: pickScaleBase(root).map(([name, value]) => ({
-    name: `--${name}`,
-    value,
-  })),
+  scaleBase: [
+    { name: "scale-base", value: scaleStep },
+    ...pickScaleBase(root).map(([name, value]) => ({
+      name: `--${name}`,
+      value,
+    })),
+  ],
   scaleSemantic: {
-    spacing: pickByPrefix(root, "scale-").map(([name, value]) => ({
+    spacing: pickByPrefix(root, "spacing-").map(([name, value]) => ({
       name: `--${name}`,
       value,
     })),
@@ -166,23 +226,27 @@ const catalog = {
       value,
     })),
   },
-  typographyBase: [{ name: "--eds-font-family", value: root["eds-font-family"] ?? "" }],
-  typographySemantic: [],
-  textStyles: pickByPrefix(root, "text-")
-    .filter(([k]) => k !== "text-display" || true)
-    .map(([name, value]) => ({ name: `--${name}`, value })),
-  colorBase,
-  colorSemanticGroups: groupSemanticColor(colorSemantic),
-  effectSemantic: [
+  typographyBase: [
     {
-      name: ".eds-shadow-light",
-      description: "业务级 Card / Panel 浅投影（Marker eds-tokens.css）",
-    },
-    {
-      name: ".eds-shadow-deep",
-      description: "系统级深投影（Marker eds-tokens.css）",
+      name: "--eds-font-family",
+      value: root["eds-font-family"] ?? "",
     },
   ],
+  typographySemantic: typographySemanticRaw.map(([name, value]) => ({
+    name: `--${name}`,
+    value,
+  })),
+  textStyles: pickByPrefix(root, "text-").map(([name, value]) => ({
+    name: `--${name}`,
+    value,
+  })),
+  colorBase,
+  colorSemanticGroups: groupSemanticColor(colorSemantic),
+  effectBase: [...EFFECT_BASE_NAMES].map((name) => ({
+    name: `--${name}`,
+    value: root[name] ?? "",
+  })),
+  effectSemantic: parseEffectSemanticClasses(css),
 };
 
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
