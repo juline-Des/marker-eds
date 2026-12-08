@@ -8,7 +8,7 @@ export const metadata = {
 export default function CregisEarnPage() {
   return (
     <div className="flex min-h-full items-start justify-center bg-[var(--eds-container)] p-6">
-      <div className="eds-shadow-deep overflow-hidden rounded-[var(--radius-lg)]">
+      <div className="eds-shadow-deep w-[1280px] shrink-0 overflow-hidden rounded-[var(--radius-lg)]">
         <LayoutAtCregis />
       </div>
     </div>

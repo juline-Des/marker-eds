@@ -9,7 +9,7 @@ import { layoutAtCregisAssets as img } from "./layout-at-cregis-assets";
 export function LayoutAtCregis({ children }: { children?: ReactNode }) {
   return (
     <div
-      className="pointer-events-none relative mx-auto h-[800px] w-full max-w-[1280px] overflow-hidden rounded-[var(--radius-lg)]"
+      className="pointer-events-none relative h-[800px] w-[1280px] shrink-0 overflow-hidden rounded-[var(--radius-lg)]"
       data-name="Layout@Cregis"
       data-figma-variant="Type=Navigation, ToolBar=Yes, Paginer=Yes"
       data-node-id="187:7795"
