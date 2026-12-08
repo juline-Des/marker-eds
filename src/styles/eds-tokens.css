@@ -15,8 +15,37 @@
   --spacing-3: var(--scale-3);
   --spacing-4: var(--scale-4);
   --spacing-5: var(--scale-5);
+  --spacing-05: var(--scale-05);
+  --spacing-1-5: var(--scale-1-5);
   --spacing-2-5: var(--scale-2-5);
   --spacing-6: var(--scale-6);
+
+  --icon-sm: var(--scale-3);
+  --icon-md: var(--scale-4);
+  --icon-lg: var(--scale-5);
+
+  --avatar-xs: var(--scale-4);
+  --avatar-xl: var(--scale-9);
+  --avatar-2xl: var(--scale-10);
+
+  --eds-display-size: 40px;
+  --eds-display-weight: 700;
+  --eds-display-line-height: 48px;
+
+  --eds-body-small-size: 13px;
+  --eds-body-small-weight: 400;
+  --eds-body-small-line-height: 18px;
+  --eds-body-small-strong-size: 13px;
+  --eds-body-small-strong-weight: 500;
+  --eds-body-small-strong-line-height: 18px;
+
+  --eds-body-medium-weight: 400;
+  --eds-footnote-weight: 400;
+  --eds-footnote-strong-size: 12px;
+  --eds-footnote-strong-weight: 500;
+  --eds-footnote-strong-line-height: 16px;
+
+  --scale-7: 28px;
   --bar-size: 11px;
   --bar-line-height: 14px;
   --body-size-medium: 15px;
@@ -44,7 +73,9 @@
   --scale-10: 40px;
   --scale-12: 48px;
   --scale-14: 56px;
+  --scale-15: 60px;
   --scale-16: 64px;
+  --graphic-sm: var(--scale-14);
   --scale-18: 72px;
   --scale-20: 80px;
   --scale-full: 9999px;
@@ -136,11 +167,13 @@
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
-  --material-decor-primary: var(--eds-same-white);
+  --material-decor-primary: var(--eds-decor);
+  --material-brand-quaternary: color-mix(in srgb, var(--eds-brand) 20%, transparent);
   --text-base-primary: var(--text-primary);
   --text-base-secondary: var(--text-secondary);
   --text-same-white-primary: var(--eds-same-white);
   --text-face-primary: var(--eds-face);
+  --text-face-secondary: color-mix(in srgb, var(--eds-face) 60%, transparent);
   --event-focus-brand: var(--eds-brand);
 }
 

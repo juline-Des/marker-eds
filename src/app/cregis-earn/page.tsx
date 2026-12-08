@@ -1,3 +1,4 @@
+import { ShellDebugRail } from "@/components/cregis-earn/shell-debug-rail";
 import { WalletAssetsDemo } from "@/components/cregis-earn/wallet-assets-demo";
 import { LayoutAtCregis } from "@/components/templates/layout-at-cregis";
 
@@ -14,6 +15,7 @@ export default function CregisEarnPage() {
         <LayoutAtCregis>
           <WalletAssetsDemo />
         </LayoutAtCregis>
+        <ShellDebugRail />
       </div>
     </div>
   );

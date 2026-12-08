@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { RefreshCw } from "lucide-react";
+import { ModuleMenuWallet } from "@/components/cregis-earn/module-menu-wallet";
+import { WalletAssetsToolbarRefresh } from "@/components/cregis-earn/wallet-assets-demo";
 import { layoutAtCregisAssets as img } from "./layout-at-cregis-assets";
 
 /**
@@ -25,7 +26,7 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
       </div>
 
       <NavBar />
-      <ModuleMenuWallet />
+      <ModuleMenuWallet dividerEdgeSrc={img.dividerModuleMenuEdge} />
       <ToolBarWallet />
 
       <div
@@ -197,88 +198,23 @@ function NavIndividuals() {
   );
 }
 
-const WALLET_MODULE_MENU = [
-  { label: "Assets", icon: img.edsWallet, active: true },
-  { label: "Send", icon: img.edsCirculation },
-  { label: "Receive", icon: img.edsFloderFavorite },
-  { label: "Address", icon: img.edsCategorization },
-  { label: "Wallet Settings", icon: img.edsDatabaseSafety },
-] as const;
-
-function ModuleMenuWallet() {
-  return (
-    <div
-      className="z-10 absolute left-[73px] top-[60px] h-[740px] w-[200px] bg-[var(--box-page)]"
-      data-name="Apply_Module Menu@Cregis"
-    >
-      <div className="flex h-[52px] shrink-0 items-center border-b border-[var(--stroke-divider-page)] px-[var(--spacing-3)]">
-        <p className="flex-1 truncate text-[length:var(--body-size-medium)] font-medium leading-[var(--body-line-height-medium)] text-[var(--text-base-primary)]">
-          Wallet
-        </p>
-      </div>
-      <div className="flex w-[200px] flex-col items-center gap-[var(--spacing-3)] px-[var(--spacing-2)] pb-[var(--spacing-3)] pt-[var(--spacing-2)]">
-        {WALLET_MODULE_MENU.map((item) => (
-          <ModuleMenuItem key={item.label} {...item} />
-        ))}
-      </div>
-      <div className="absolute left-[199px] top-0 h-[740px] w-px min-w-px max-w-px">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" className="absolute inset-0 block size-full max-w-none" src={img.dividerModuleMenuEdge} />
-      </div>
-    </div>
-  );
-}
-
-function ModuleMenuItem({
-  icon,
-  label,
-  active,
-}: {
-  icon: string;
-  label: string;
-  active?: boolean;
-}) {
-  return (
-    <div
-      className={`flex w-[184px] shrink-0 items-center gap-[var(--spacing-2)] overflow-hidden rounded-[var(--radius-sm)] p-[var(--spacing-2)] ${active ? "" : "h-[38px]"} ${
-        active ? "bg-[var(--event-focus-brand)]" : "bg-[var(--material-hide)]"
-      }`}
-      data-name="Module Menu-Item"
-    >
-      <div className="relative size-[16px] shrink-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" className="absolute inset-0 block size-full max-w-none" src={icon} />
-      </div>
-      <p
-        className={`max-w-[144px] shrink-0 whitespace-nowrap text-[length:var(--body-size-medium)] leading-[var(--body-line-height-medium)] ${
-          active ? "text-[var(--text-same-white-primary)]" : "text-[var(--text-base-primary)]"
-        }`}
-      >
-        {label}
-      </p>
-    </div>
-  );
-}
-
 function ToolBarWallet() {
   return (
     <div
-      className="z-10 absolute left-[73px] top-0 h-[61px] w-[1207px] overflow-hidden bg-[var(--box-page)]"
+      className="z-10 absolute left-[273px] top-0 h-[61px] w-[1007px] overflow-hidden bg-[var(--box-page)]"
       data-name="Apply_ToolBar@Cregis"
     >
       <DividerLine src={img.dividerToolBar} className="absolute bottom-0 left-0 h-px w-full" />
       <div className="absolute left-[16px] top-[16px] flex items-center gap-[var(--spacing-2)]">
         <p className="shrink-0 whitespace-nowrap text-[length:var(--body-size-large)] font-medium leading-[var(--body-line-height-large)] text-[var(--text-base-primary)]">
-          Assets
+          资产
         </p>
       </div>
-      <div className="absolute right-[16px] top-[14px] flex items-center">
-        <span
-          className="inline-flex size-8 items-center justify-center rounded-[var(--radius-sm)] text-[var(--text-base-secondary)]"
-          aria-hidden
-        >
-          <RefreshCw className="size-4" strokeWidth={1.75} />
+      <div className="absolute right-[16px] top-[14px] flex items-center gap-[var(--spacing-1)]">
+        <span className="text-[length:var(--body-size-medium)] leading-[var(--body-line-height-medium)] text-[var(--text-base-secondary)]">
+          刷新
         </span>
+        <WalletAssetsToolbarRefresh />
       </div>
     </div>
   );
