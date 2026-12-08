@@ -15,6 +15,7 @@
   --spacing-3: var(--scale-3);
   --spacing-4: var(--scale-4);
   --spacing-5: var(--scale-5);
+  --spacing-2-5: var(--scale-2-5);
   --spacing-6: var(--scale-6);
   --bar-size: 11px;
   --bar-line-height: 14px;
@@ -130,6 +131,8 @@
 
   --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
   --box-page: var(--eds-page);
+  --box-menu: var(--eds-menu);
+  --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
@@ -188,6 +191,8 @@
 
   --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
   --box-page: var(--eds-page);
+  --box-menu: var(--eds-menu);
+  --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);

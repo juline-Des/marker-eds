@@ -1,18 +1,19 @@
 import type { ReactNode } from "react";
+import { RefreshCw } from "lucide-react";
 import { layoutAtCregisAssets as img } from "./layout-at-cregis-assets";
 
 /**
- * Read-only `Layout@Cregis` shell — Figma `187:7795`
- * (`Type=Navigation, ToolBar=Yes, Paginer=Yes`) with `Apply_ModuleMenu@Cregis` chrome.
+ * Read-only `Layout@Cregis` shell — Figma `187:7788`
+ * (`Type=Navigation, ToolBar=Yes, Paginer=No`), aligned with work-cregis-desktop app shell.
  * Only `Page Slot` accepts `children`.
  */
 export function LayoutAtCregis({ children }: { children?: ReactNode }) {
   return (
     <div
-      className="pointer-events-none relative h-[800px] w-[1280px] shrink-0 overflow-hidden rounded-[var(--radius-lg)]"
+      className="eds-layout-host pointer-events-none relative isolate h-[800px] w-[1280px] shrink-0 overflow-hidden rounded-[var(--radius-lg)]"
       data-name="Layout@Cregis"
-      data-figma-variant="Type=Navigation, ToolBar=Yes, Paginer=Yes"
-      data-node-id="187:7795"
+      data-figma-variant="Type=Navigation, ToolBar=Yes, Paginer=No"
+      data-node-id="187:7788"
     >
       <LayerBackdrop />
 
@@ -24,14 +25,13 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
       </div>
 
       <NavBar />
-      <ModuleMenuMarket />
-      <ToolBarMarket />
-      <PaginerBar />
+      <ModuleMenuWallet />
+      <ToolBarWallet />
 
       <div
-        className="pointer-events-auto absolute left-[273px] top-[61px] h-[686px] w-[1007px] overflow-auto"
+        className="pointer-events-auto absolute left-[273px] top-[61px] h-[739px] w-[1007px] overflow-hidden"
         data-name="Page Slot"
-        data-node-id="187:7797"
+        data-node-id="187:7790"
       >
         {children}
       </div>
@@ -43,7 +43,7 @@ function LayerBackdrop() {
   return (
     <div
       aria-hidden
-      className="absolute inset-0 rounded-[var(--radius-lg)] bg-[var(--box-container)] backdrop-blur-[calc(var(--blur-shallow)/2)]"
+      className="z-0 absolute inset-0 rounded-[var(--radius-lg)] bg-[var(--box-container)] backdrop-blur-[calc(var(--blur-shallow)/2)]"
       data-name="Container"
     />
   );
@@ -72,7 +72,7 @@ function NavBar() {
 
   return (
     <div
-      className="absolute left-0 top-0 flex h-[800px] w-[72px] max-w-[72px] min-w-[72px] flex-col items-center overflow-hidden"
+      className="z-10 absolute left-0 top-0 flex h-[800px] w-[72px] max-w-[72px] min-w-[72px] flex-col items-center overflow-hidden bg-[var(--box-menu)]"
       data-name="Apply_NavBar@Cregis"
     >
       <div className="flex w-[72px] shrink-0 flex-col items-center gap-[var(--spacing-4)] overflow-hidden px-0 py-[var(--spacing-3)]">
@@ -82,7 +82,7 @@ function NavBar() {
 
       <div className="flex min-h-0 w-full max-w-[72px] flex-1 flex-col items-center gap-[var(--spacing-3)] overflow-hidden px-[var(--spacing-2)] pb-[var(--spacing-3)] pt-[var(--spacing-2)]">
         {modules.map((item) => (
-          <NavModule key={item.label} {...item} />
+          <NavModule key={item.label} {...item} active={item.label === "Wallet"} />
         ))}
         <div className="relative h-px min-h-px max-h-px w-[24px] min-w-[24px] shrink-0">
           <div className="absolute inset-[-25%_0_0_0]">
@@ -125,25 +125,33 @@ function NavModule({
   label,
   tracking,
   nowrap,
+  active,
 }: {
   icon: string;
   label: string;
   tracking?: string;
   nowrap?: boolean;
+  active?: boolean;
 }) {
   return (
     <div
       className="flex w-full max-w-[68px] shrink-0 flex-col items-center gap-0 overflow-hidden"
       data-name="NavBar-Module"
     >
-      <div className="flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] bg-[var(--material-hide)] px-[9px] py-[5px]">
+      <div
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] px-[9px] py-[5px] ${
+          active ? "bg-[var(--event-focus-brand)]" : "bg-[var(--material-hide)]"
+        }`}
+      >
         <div className="relative size-[20px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="" className="absolute inset-0 block size-full max-w-none" src={icon} />
         </div>
       </div>
       <p
-        className={`min-w-px ${nowrap ? "shrink-0 whitespace-nowrap" : "flex-1"} max-w-[64px] text-center font-medium text-[length:var(--bar-size)] leading-[var(--bar-line-height)] text-[var(--text-base-secondary)]`}
+        className={`min-w-px ${nowrap ? "shrink-0 whitespace-nowrap" : "flex-1"} max-w-[64px] text-center font-medium text-[length:var(--bar-size)] leading-[var(--bar-line-height)] ${
+          active ? "text-[var(--text-brand)]" : "text-[var(--text-base-secondary)]"
+        }`}
         style={tracking ? { letterSpacing: tracking } : undefined}
       >
         {label}
@@ -189,21 +197,29 @@ function NavIndividuals() {
   );
 }
 
-function ModuleMenuMarket() {
+const WALLET_MODULE_MENU = [
+  { label: "Assets", icon: img.edsWallet, active: true },
+  { label: "Send", icon: img.edsCirculation },
+  { label: "Receive", icon: img.edsFloderFavorite },
+  { label: "Address", icon: img.edsCategorization },
+  { label: "Wallet Settings", icon: img.edsDatabaseSafety },
+] as const;
+
+function ModuleMenuWallet() {
   return (
     <div
-      className="absolute left-[73px] top-[60px] h-[740px] w-[200px] bg-[var(--box-page)]"
-      data-name=" Market Apply_ModuleMenu@Cregis"
+      className="z-10 absolute left-[73px] top-[60px] h-[740px] w-[200px] bg-[var(--box-page)]"
+      data-name="Apply_Module Menu@Cregis"
     >
-      <div className="absolute left-0 top-[8px] flex w-[200px] flex-col items-center justify-center gap-3">
-        <ModuleMenuItem active icon={img.edsExchangeRates} label="Swap" />
-        <div className="flex w-full shrink-0 flex-col items-center justify-center gap-3">
-          <DividerLine src={img.dividerModuleMenuCrumb} className="h-px w-[184px]" />
-          <div className="flex w-full flex-col items-start gap-px px-[var(--spacing-2)]">
-            <ModuleMenuItem icon={img.edsTextOrder} label="Records" />
-            <ModuleMenuItem icon={img.edsTextApproved} label="Approve" />
-          </div>
-        </div>
+      <div className="flex h-[52px] shrink-0 items-center border-b border-[var(--stroke-divider-page)] px-[var(--spacing-3)]">
+        <p className="flex-1 truncate text-[length:var(--body-size-medium)] font-medium leading-[var(--body-line-height-medium)] text-[var(--text-base-primary)]">
+          Wallet
+        </p>
+      </div>
+      <div className="flex w-[200px] flex-col items-center gap-[var(--spacing-3)] px-[var(--spacing-2)] pb-[var(--spacing-3)] pt-[var(--spacing-2)]">
+        {WALLET_MODULE_MENU.map((item) => (
+          <ModuleMenuItem key={item.label} {...item} />
+        ))}
       </div>
       <div className="absolute left-[199px] top-0 h-[740px] w-px min-w-px max-w-px">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -244,110 +260,25 @@ function ModuleMenuItem({
   );
 }
 
-function ToolBarMarket() {
+function ToolBarWallet() {
   return (
     <div
-      className="absolute left-[73px] top-0 h-[61px] w-[1207px] overflow-hidden bg-[var(--box-page)]"
-      data-name="Apply_ToolBar@Market"
+      className="z-10 absolute left-[73px] top-0 h-[61px] w-[1207px] overflow-hidden bg-[var(--box-page)]"
+      data-name="Apply_ToolBar@Cregis"
     >
       <DividerLine src={img.dividerToolBar} className="absolute bottom-0 left-0 h-px w-full" />
       <div className="absolute left-[16px] top-[16px] flex items-center gap-[var(--spacing-2)]">
-        <div className="relative size-[28px] shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" className="absolute inset-0 block size-full max-w-none" src={img.edsApplication22} />
-        </div>
-        <p className="shrink-0 whitespace-nowrap text-center text-[length:var(--body-size-large)] font-medium leading-[var(--body-line-height-large)] text-[var(--text-base-primary)]">
-          Market Title
+        <p className="shrink-0 whitespace-nowrap text-[length:var(--body-size-large)] font-medium leading-[var(--body-line-height-large)] text-[var(--text-base-primary)]">
+          Assets
         </p>
       </div>
-      <div className="absolute right-[17px] top-[16px] flex h-[28px] w-[76px] items-center justify-end">
-        <div className="absolute inset-0 rounded-[60px] border border-[var(--material-base-quaternary)] bg-[var(--material-hide)]" />
-        <div className="relative mr-9 size-[16px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" className="absolute inset-0 block size-full max-w-none" src={img.edsMarketPin} />
-        </div>
-        <div className="absolute right-[18px] top-1/2 h-3 w-px -translate-y-1/2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" className="absolute inset-0 block size-full max-w-none" src={img.dividerToolBarPin} />
-        </div>
-        <div className="relative mr-1 size-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" className="absolute inset-0 block size-full max-w-none" src={img.edsClose} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PaginerBar() {
-  return (
-    <div
-      className="absolute left-[273px] top-[747px] flex w-[1007px] min-w-[639px] flex-col items-start justify-center gap-0 overflow-hidden rounded-br-[var(--radius-md)] bg-[var(--box-page)] p-0"
-      data-name="Apply_Paginer@Cregis"
-    >
-      <DividerLine src={img.dividerPaginer} className="h-px w-full shrink-0" />
-      <div className="flex h-[52px] w-full shrink-0 items-center justify-between overflow-hidden pl-[var(--spacing-4)] pr-[var(--spacing-6)]">
-        <PaginerControls />
-      </div>
-    </div>
-  );
-}
-
-function PaginerControls() {
-  const arrows = [
-    img.edsArrowGoFirst,
-    img.edsArrowLeftMiniIos,
-    null,
-    img.edsArrowRightMiniIos,
-    img.edsArrowGoLast,
-  ] as const;
-
-  return (
-    <div className="flex shrink-0 items-center gap-[var(--spacing-5)] overflow-hidden p-0">
-      <div className="flex shrink-0 items-center gap-[var(--spacing-2)] overflow-hidden p-0">
-        {arrows.map((src) =>
-          src === null ? (
-            <span
-              key="page"
-              className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-full)] bg-[var(--material-decor-primary)] p-0 text-center text-[length:var(--footnote-size)] font-medium leading-[var(--footnote-line-height)] text-[var(--text-face-primary)]"
-            >
-              1
-            </span>
-          ) : (
-            <div
-              key={src}
-              className="flex size-6 min-h-6 min-w-6 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-full)] bg-[var(--material-hide)] p-0"
-              data-name="Pagination"
-            >
-              <div className="relative size-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img alt="" className="absolute inset-0 block size-full max-w-none" src={src} />
-              </div>
-            </div>
-          ),
-        )}
-      </div>
-      <PaginerDataVolume />
-    </div>
-  );
-}
-
-function PaginerDataVolume() {
-  return (
-    <div className="flex shrink-0 items-center justify-center gap-[var(--scale-05)] overflow-hidden p-0">
-      {["Total", "8", "Results"].map((part) => (
-        <p
-          key={part}
-          className="shrink-0 whitespace-nowrap text-center text-[length:var(--footnote-size)] font-medium leading-[var(--footnote-line-height)] text-[var(--text-base-secondary)]"
+      <div className="absolute right-[16px] top-[14px] flex items-center">
+        <span
+          className="inline-flex size-8 items-center justify-center rounded-[var(--radius-sm)] text-[var(--text-base-secondary)]"
+          aria-hidden
         >
-          {part}
-        </p>
-      ))}
-      <div className="flex shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--material-hide)] p-[var(--spacing-1)]">
-        <div className="relative size-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" className="absolute inset-0 block size-full max-w-none" src={img.edsArrowDownMiniIos} />
-        </div>
+          <RefreshCw className="size-4" strokeWidth={1.75} />
+        </span>
       </div>
     </div>
   );

@@ -1,0 +1,112 @@
+/* Cregis Desktop 宿主环境 — from EDS-UED/work-cregis-desktop cregis-theme + global.css */
+
+:root {
+  --app-preview-width: 1280px;
+  --app-preview-height: 800px;
+  --app-preview-min-width: 960px;
+  --app-preview-min-height: 720px;
+
+  --cregis-shell-bg: #eff4fa;
+  --cregis-shell-orb-size-lg: calc(var(--scale-20) * 2.1);
+  --cregis-shell-orb-size-md: calc(var(--scale-20) * 1.5);
+  --cregis-shell-orb-size-sm: var(--scale-20);
+  --cregis-shell-edge-halo: inset 0 0 var(--blur-deep) var(--blur-shallow)
+    color-mix(in srgb, var(--eds-match) 5%, transparent);
+  --cregis-shell-grid-size: var(--scale-20);
+  --cregis-shell-grid-line-width: var(--stroke-xs);
+  --cregis-shell-grid-line-color: var(--stroke-outline-subtle);
+  --cregis-shell-grid-opacity-top: 0.36;
+  --cregis-shell-grid-opacity-bottom: 0.18;
+  --cregis-shell-grid-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / var(--cregis-shell-grid-opacity-top)) 0%,
+    rgb(0 0 0 / var(--cregis-shell-grid-opacity-bottom)) 100%
+  );
+  --cregis-shell-grid: linear-gradient(
+      to right,
+      var(--cregis-shell-grid-line-color) var(--cregis-shell-grid-line-width),
+      transparent var(--cregis-shell-grid-line-width)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--cregis-shell-grid-line-color) var(--cregis-shell-grid-line-width),
+      transparent var(--cregis-shell-grid-line-width)
+    );
+  --cregis-shell-orbs:
+    radial-gradient(
+      var(--cregis-shell-orb-size-lg) circle at 12% 10%,
+      color-mix(in srgb, var(--eds-brand) 7%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      var(--cregis-shell-orb-size-md) circle at 88% 8%,
+      color-mix(in srgb, var(--eds-match) 8%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      var(--cregis-shell-orb-size-sm) circle at 18% 88%,
+      color-mix(in srgb, var(--eds-brand) 10%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.cregis-earn-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cregis-shell-bg);
+  background-image: var(--cregis-shell-orbs);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.cregis-earn-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: var(--cregis-shell-edge-halo);
+}
+
+.cregis-earn-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--cregis-shell-grid);
+  background-size: var(--cregis-shell-grid-size) var(--cregis-shell-grid-size);
+  background-repeat: repeat;
+  background-attachment: fixed;
+  mask-image: var(--cregis-shell-grid-fade);
+  -webkit-mask-image: var(--cregis-shell-grid-fade);
+}
+
+.cregis-app-preview {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: clamp(var(--app-preview-min-width), var(--app-preview-width), 100vw);
+  height: clamp(var(--app-preview-min-height), var(--app-preview-height), 100vh);
+  max-width: var(--app-preview-width);
+  max-height: var(--app-preview-height);
+}
+
+.cregis-app-preview .eds-layout-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow:
+    1.25px 0 0 -0.75px var(--shadow-vulvar-glow),
+    -1.25px 0 0 -0.75px var(--shadow-vulvar-glow),
+    0 0 0 0.5px var(--shadow-vulvar-glow),
+    0 var(--scale-6) var(--scale-20) 0 var(--shadow-vulvar),
+    0 0 0 0.5px var(--shadow-inner-glow) inset;
+}
