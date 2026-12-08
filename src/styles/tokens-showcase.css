@@ -14,47 +14,6 @@
   --ts-table-head-bg: var(--box-fill-subtle);
 }
 
-.tokens-showcase__frame {
-  min-height: 100dvh;
-  box-sizing: border-box;
-  padding: var(--scale-3);
-  background: var(--eds-brand);
-}
-
-.tokens-showcase__panel {
-  display: flex;
-  min-height: calc(100dvh - 2 * var(--scale-3));
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--scale-6);
-  background: var(--eds-page);
-  color: var(--text-primary);
-}
-
-.tokens-showcase__scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: none;
-  padding: var(--scale-8) var(--scale-10) var(--scale-5);
-  scrollbar-width: thin;
-}
-
-.tokens-showcase__with-anchors {
-  display: grid;
-  align-items: start;
-  gap: var(--scale-8);
-  grid-template-columns: minmax(0, 1fr) max-content;
-}
-
-.tokens-showcase__page {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: var(--scale-10);
-}
-
 .tokens-showcase__header {
   position: sticky;
   top: 0;

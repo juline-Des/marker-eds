@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  tokenAnchorItems,
-  type TokenAnchorItem,
-} from "@/data/tokens/sections";
 import { cn } from "@/lib/cn";
 
-export function TokensAnchors() {
-  const [activeId, setActiveId] = useState(tokenAnchorItems[0]?.id ?? "");
+export type ShowcaseAnchorItem = {
+  id: string;
+  label: string;
+  depth?: number;
+};
+
+export function ShowcasePageAnchors({ items }: { items: ShowcaseAnchorItem[] }) {
+  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const listRef = useRef<HTMLElement>(null);
   const linkRefs = useRef(new Map<string, HTMLElement>());
   const [indicator, setIndicator] = useState({ top: 0, height: 0, visible: false });
@@ -27,11 +29,9 @@ export function TokensAnchors() {
   }, []);
 
   useEffect(() => {
-    const ids = tokenAnchorItems.map((i) => i.id);
-    const elements = ids
-      .map((id) => document.getElementById(id))
+    const elements = items
+      .map((i) => document.getElementById(i.id))
       .filter((el): el is HTMLElement => Boolean(el));
-
     if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -39,16 +39,13 @@ export function TokensAnchors() {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
+        if (visible[0]?.target.id) setActiveId(visible[0].target.id);
       },
       { rootMargin: "-20% 0px -70% 0px", threshold: [0, 0.1, 0.5] },
     );
-
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [items]);
 
   useEffect(() => {
     syncIndicator(activeId);
@@ -63,7 +60,7 @@ export function TokensAnchors() {
   }, [activeId, syncIndicator]);
 
   return (
-    <aside className="tokens-showcase__anchors" aria-label="Page anchors">
+    <aside className="tokens-showcase__anchors" aria-label="On this page">
       <nav ref={listRef} className="tokens-showcase__anchors-nav">
         <div
           className={cn(
@@ -76,7 +73,7 @@ export function TokensAnchors() {
           }}
           aria-hidden
         />
-        {tokenAnchorItems.map((item) => (
+        {items.map((item) => (
           <a
             key={item.id}
             ref={(el) => {

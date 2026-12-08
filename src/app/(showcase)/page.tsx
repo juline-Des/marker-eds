@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ButtonShowcase } from "@/components/gallery/button-showcase";
-import { DemoCard, DocShell, Section } from "@/components/gallery/doc-shell";
+import { DemoCard, Section } from "@/components/gallery/doc-shell";
+import { GalleryChrome } from "@/components/gallery/gallery-chrome";
 import { InputShowcase } from "@/components/gallery/input-showcase";
+import { ToggleShowcase } from "@/components/gallery/toggle-showcase";
 import { Button } from "@/components/eds/button";
 import { Tag } from "@/components/eds/tag";
-import { ToggleShowcase } from "@/components/gallery/toggle-showcase";
 import { Text } from "@/components/eds/typography";
 
 const palette = [
@@ -31,7 +32,7 @@ const spacing = [
 
 export default function Home() {
   return (
-    <DocShell>
+    <GalleryChrome>
       <Section
         id="overview"
         title="概览"
@@ -44,8 +45,8 @@ export default function Home() {
                 从设计到代码
               </Text>
               <Text variant="body-md" muted className="mt-2 max-w-xl">
-                在右上角切换 Cregis（绿）/ UDun（蓝）品牌与浅、深色模式。组件 API
-                对齐 Figma 中的 Tone、Variant、Size 命名。
+                在左侧栏底部切换 Cregis（绿）/ UDun（蓝）品牌、浅/深色与界面语言。组件
+                API 对齐 Figma 中的 Tone、Variant、Size 命名。
               </Text>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -163,7 +164,7 @@ export default function Home() {
           <ToggleShowcase />
         </DemoCard>
       </Section>
-    </DocShell>
+    </GalleryChrome>
   );
 }
 
