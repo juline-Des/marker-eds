@@ -1,5 +1,5 @@
 import { ShellDebugRail } from "@/components/cregis-earn/shell-debug-rail";
-import { WalletAssetsDemo } from "@/components/cregis-earn/wallet-assets-demo";
+import { CregisEarnPageSlot } from "@/components/cregis-earn/cregis-earn-page-slot";
 import { LayoutAtCregis } from "@/components/templates/layout-at-cregis";
 
 export const metadata = {
@@ -13,7 +13,7 @@ export default function CregisEarnPage() {
     <div className="cregis-earn-shell">
       <div className="cregis-app-preview">
         <LayoutAtCregis>
-          <WalletAssetsDemo />
+          <CregisEarnPageSlot />
         </LayoutAtCregis>
         <ShellDebugRail />
       </div>

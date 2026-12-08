@@ -23,6 +23,11 @@
   --icon-sm: var(--scale-3);
   --icon-md: var(--scale-4);
   --icon-lg: var(--scale-5);
+  --icon-xl: var(--scale-6);
+
+  --scale-17: 17px;
+
+  --avatar-lg: var(--scale-8);
 
   --avatar-xs: var(--scale-4);
   --avatar-xl: var(--scale-9);
@@ -147,6 +152,17 @@
 
   --event-hover: color-mix(in srgb, var(--eds-base) 5%, transparent);
   --event-active: color-mix(in srgb, var(--eds-base) 60%, transparent);
+  --event-focus: color-mix(in srgb, var(--eds-base) 8%, transparent);
+
+  --status-danger: var(--eds-danger);
+  --status-warning: var(--eds-warning);
+  --status-success: var(--eds-success);
+
+  --stroke-base-primary: color-mix(in srgb, var(--eds-base) 100%, transparent);
+  --stroke-base-secondary: color-mix(in srgb, var(--eds-base) 60%, transparent);
+
+  --material-brand-primary: var(--eds-brand);
+  --text-brand-primary: var(--text-brand);
 
   --stroke-outline: color-mix(in srgb, var(--eds-base) 12%, transparent);
   --stroke-outline-brand: var(--eds-brand);
