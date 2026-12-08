@@ -13,9 +13,14 @@ html[data-mode="dark"] {
   color-scheme: dark;
 }
 
+html,
+body {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  background: var(--eds-page);
+  background: #003a6d;
   color: var(--text-primary);
   font-family: var(--eds-font-family);
   text-rendering: geometricPrecision;

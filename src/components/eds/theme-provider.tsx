@@ -53,8 +53,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!ready) return;
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.mode = mode;
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme, mode }));
   }, [theme, mode, ready]);
 
