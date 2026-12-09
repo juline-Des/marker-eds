@@ -4,6 +4,12 @@ export { Tag, type TagProps } from "./tag";
 export { Switch, type SwitchProps } from "./toggle";
 export { Text, type TextVariant } from "./typography";
 export {
+  Divider,
+  type DividerDirection,
+  type DividerProps,
+  type DividerType,
+} from "./divider";
+export {
   ThemeProvider,
   useEdsTheme,
   type EdsMode,
