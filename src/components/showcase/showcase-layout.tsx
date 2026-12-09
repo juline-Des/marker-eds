@@ -6,7 +6,6 @@ import { useEffect, useRef } from "react";
 import {
   useEdsTheme,
   type EdsMode,
-  type EdsTheme,
 } from "@/components/eds/theme-provider";
 import {
   useShowcaseLocale,
@@ -17,7 +16,7 @@ import "@/styles/showcase-layout.css";
 
 export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
   const contentRef = useRef<HTMLElement>(null);
-  const { theme, mode, setTheme, setMode } = useEdsTheme();
+  const { theme, mode, setMode } = useEdsTheme();
   const { locale, setLocale, copy } = useShowcaseLocale();
 
   useEffect(() => {
@@ -66,10 +65,8 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <SidebarFooter
-          theme={theme}
           mode={mode}
           locale={locale}
-          setTheme={setTheme}
           setMode={setMode}
           setLocale={setLocale}
           copy={copy}
@@ -84,18 +81,14 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
 }
 
 function SidebarFooter({
-  theme,
   mode,
   locale,
-  setTheme,
   setMode,
   setLocale,
   copy,
 }: {
-  theme: EdsTheme;
   mode: EdsMode;
   locale: ShowcaseLocale;
-  setTheme: (t: EdsTheme) => void;
   setMode: (m: EdsMode) => void;
   setLocale: (l: ShowcaseLocale) => void;
   copy: ReturnType<typeof useShowcaseLocale>["copy"];
@@ -105,21 +98,6 @@ function SidebarFooter({
       <div className="showcase-sidebar-footer__row">
         <div className="showcase-sidebar-footer__col">
           <span className="showcase-theme-footer__label">{copy.themeLabel}</span>
-          <div className="showcase-theme-footer__segment" role="group">
-            {(["cregis", "udun"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                className={cn(
-                  "showcase-theme-footer__btn",
-                  theme === t && "showcase-theme-footer__btn--active",
-                )}
-                onClick={() => setTheme(t)}
-              >
-                {t === "cregis" ? "Cregis" : "UDun"}
-              </button>
-            ))}
-          </div>
           <div className="showcase-theme-footer__segment" role="group">
             {(["light", "dark"] as const).map((m) => (
               <button

@@ -36,7 +36,7 @@ export default function Home() {
       <Section
         id="overview"
         title="概览"
-        description="基于 Figma「Marker System（Desktop）」实现的 React 代码组件库。包含 eds.desktop 设计令牌（Cregis / UDun 双主题、浅深色）以及 Molecules 层级的首批组件：Button、Input、Tag、Switch。"
+        description="基于 Figma「Marker System（Desktop）」实现的 React 代码组件库。包含 eds.desktop 设计令牌（Cregis、浅/深色）以及 Molecules 层级的首批组件：Button、Input、Tag、Switch。"
       >
         <DemoCard>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -45,7 +45,7 @@ export default function Home() {
                 从设计到代码
               </Text>
               <Text variant="body-md" muted className="mt-2 max-w-xl">
-                在左侧栏底部切换 Cregis（绿）/ UDun（蓝）品牌、浅/深色与界面语言。组件
+                在左侧栏底部切换浅/深色与界面语言。组件
                 API 对齐 Figma 中的 Tone、Variant、Size 命名。
               </Text>
             </div>

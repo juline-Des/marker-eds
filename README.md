@@ -1,6 +1,6 @@
 # Marker EDS 组件库
 
-React 实现你的 Figma 设计稿 [**Marker System（Desktop）**](https://www.figma.com/design/mus0EYqhAdkrRaP9BpTv34/)：包含 `eds.desktop` 设计令牌（Cregis / UDun、浅/深色）以及首批 Molecules 组件。
+React 实现你的 Figma 设计稿 [**Marker System（Desktop）**](https://www.figma.com/design/mus0EYqhAdkrRaP9BpTv34/)：包含 `eds.desktop` 设计令牌（Cregis、浅/深色）以及首批 Molecules 组件。
 
 ## 本地运行
 

@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-export type EdsTheme = "cregis" | "udun";
+export type EdsTheme = "cregis";
 export type EdsMode = "light" | "dark";
 
 type ThemeContextValue = {
@@ -33,7 +33,11 @@ function readStored(): Stored {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { theme: "cregis", mode: "light" };
-    return JSON.parse(raw) as Stored;
+    const parsed = JSON.parse(raw) as { theme?: unknown; mode?: unknown };
+    return {
+      theme: "cregis",
+      mode: parsed.mode === "dark" ? "dark" : "light",
+    };
   } catch {
     return { theme: "cregis", mode: "light" };
   }
