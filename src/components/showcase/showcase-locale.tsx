@@ -21,6 +21,7 @@ export type ShowcaseCopy = {
   localeZh: string;
   localeEn: string;
   localeYue: string;
+  localeSearchPlaceholder: string;
   themeLight: string;
   themeDark: string;
   brandSub: string;
@@ -39,8 +40,9 @@ const COPY_ZH: ShowcaseCopy = {
   localeZh: "中文",
   localeEn: "EN",
   localeYue: "粤语",
-  themeLight: "Light",
-  themeDark: "Dark",
+  localeSearchPlaceholder: "搜索",
+  themeLight: "浅色",
+  themeDark: "深色",
   brandSub: "@Desktop",
   componentsTitle: "组件",
   componentsLead: "Marker System（Desktop）组件文档，侧栏与 eds-desktop 组件库结构一致。",
@@ -57,6 +59,7 @@ const COPY_EN: ShowcaseCopy = {
   localeZh: "中文",
   localeEn: "EN",
   localeYue: "Cantonese",
+  localeSearchPlaceholder: "Search",
   themeLight: "Light",
   themeDark: "Dark",
   brandSub: "@Desktop",
@@ -75,13 +78,33 @@ function resolveCopy(locale: ShowcaseLocale): ShowcaseCopy {
   return COPY_ZH;
 }
 
-export const SHOWCASE_LOCALE_OPTIONS: {
+export type ShowcaseLocaleCatalogEntry = {
   id: ShowcaseLocale;
-  label: (copy: ShowcaseCopy) => string;
-}[] = [
-  { id: "zh", label: (c) => c.localeZh },
-  { id: "en", label: (c) => c.localeEn },
-  { id: "zh-HK", label: (c) => c.localeYue },
+  shortCode: string;
+  nativeLabel: string;
+  secondaryLabel: (uiLocale: ShowcaseLocale) => string;
+};
+
+export const SHOWCASE_LOCALE_CATALOG: ShowcaseLocaleCatalogEntry[] = [
+  {
+    id: "zh",
+    shortCode: "CN",
+    nativeLabel: "简体中文",
+    secondaryLabel: (ui) => (ui === "en" ? "Simplified Chinese" : "中文"),
+  },
+  {
+    id: "en",
+    shortCode: "EN",
+    nativeLabel: "English",
+    secondaryLabel: () => "English",
+  },
+  {
+    id: "zh-HK",
+    shortCode: "HK",
+    nativeLabel: "粤语",
+    secondaryLabel: (ui) =>
+      ui === "en" ? "Cantonese (Hong Kong)" : "繁體中文（香港）",
+  },
 ];
 
 type LocaleContextValue = {
