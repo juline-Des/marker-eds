@@ -1,0 +1,22 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_35_2496" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+<rect width="32" height="32" rx="16" fill="white"/>
+</mask>
+<g mask="url(#mask0_35_2496)">
+<mask id="mask1_35_2496" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-5" y="-1" width="43" height="33">
+<rect x="-5" y="-0.00012207" width="42.6667" height="32" fill="white"/>
+</mask>
+<g mask="url(#mask1_35_2496)">
+<path d="M-5 -0.00012207V31.9999H37.6667V-0.00012207H-5Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F7FCFF"/>
+<mask id="mask2_35_2496" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-5" y="-1" width="43" height="33">
+<path d="M-5 -0.00012207V31.9999H37.6667V-0.00012207H-5Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask2_35_2496)">
+<path d="M-5 -0.00012207V10.6665H37.6667V-0.00012207H-5Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF8C1A"/>
+<path d="M-5 21.3339V32.0005H37.6667V21.3339H-5Z" fill-rule="evenodd" clip-rule="evenodd" fill="#5EAA22"/>
+<path d="M16.333 10.6659C19.2784 10.6659 21.6668 13.0535 21.667 15.9989C21.667 18.9444 19.2785 21.3329 16.333 21.3329C13.3876 21.3327 11 18.9443 11 15.9989C11.0002 13.0536 13.3877 10.6661 16.333 10.6659ZM16.334 11.9999C14.1248 11.9999 12.334 13.7907 12.334 15.9999C12.334 18.209 14.1248 19.9999 16.334 19.9999C18.5429 19.9996 20.334 18.2089 20.334 15.9999C20.334 13.7909 18.5429 12.0001 16.334 11.9999Z" fill="#3D58DB"/>
+<path d="M16.3261 17.1468L15.565 21.3076L16.0069 17.1009L14.1044 20.8787L15.7136 16.967L12.8239 20.0558L15.4699 16.7558L11.827 18.9053L15.2956 16.4846L11.1947 17.5207L15.2047 16.1752L10.978 16.014L15.2047 15.8527L11.1947 14.5072L15.2956 15.5433L11.827 13.1226L15.4699 15.2721L12.8239 11.9722L15.7136 15.0609L14.1044 11.1492L16.0069 14.927L15.565 10.7203L16.3261 14.8811L17.0872 10.7203L16.6453 14.927L18.5478 11.1492L16.9386 15.0609L19.8283 11.9722L17.1823 15.2721L20.8252 13.1226L17.3566 15.5433L21.4575 14.5072L17.4474 15.8527L21.6742 16.014L17.4474 16.1752L21.4575 17.5207L17.3566 16.4846L20.8252 18.9053L17.1823 16.7558L19.8283 20.0558L16.9386 16.967L18.5478 20.8787L16.6453 17.1009L17.0872 21.3076L16.3261 17.1468Z" fill-rule="evenodd" clip-rule="evenodd" fill="#3D58DB"/>
+</g>
+</g>
+</g>
+</svg>

@@ -10,6 +10,7 @@ import {
   CRYPTO_GALLERY_KIND_LABELS,
   getCryptoPageLead,
 } from "@/lib/showcase-atoms-copy";
+import { showcaseCryptoManifestCount } from "@/lib/showcase-figma-manifest";
 import type { CryptoAssetKind } from "@/lib/showcase-crypto";
 
 const KIND_BY_INDEX: [CryptoAssetKind, CryptoAssetKind] = ["Network", "Crypto"];
@@ -18,7 +19,10 @@ export function CryptoDoc({ names }: { names: string[] }) {
   const [query, setQuery] = useState("");
   const [kindIndex, setKindIndex] = useState<0 | 1>(1);
 
-  const lead = useMemo(() => getCryptoPageLead(names.length), [names.length]);
+  const lead = useMemo(
+    () => getCryptoPageLead(names.length, showcaseCryptoManifestCount()),
+    [names.length],
+  );
   const activeKind = KIND_BY_INDEX[kindIndex];
 
   return (

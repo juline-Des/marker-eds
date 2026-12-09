@@ -2,6 +2,9 @@
  * Copy eds-desktop atom SVGs into marker-eds showcase static assets.
  * Source: EDS-UED/eds-desktop packages/components/src/atoms/{icons,crypto}
  * (override with EDS_DESKTOP_ROOT=/path/to/eds-desktop/packages/components/src/atoms)
+ *
+ * **Showcase catalog counts** follow Figma (`src/data/figma/showcase-*.json`).
+ * Run `npm run sync:figma-inventory` after updating inventories or SVG exports.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";

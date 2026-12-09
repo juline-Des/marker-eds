@@ -1,0 +1,19 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_35_2495" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+<rect width="32" height="32" rx="16" fill="white"/>
+</mask>
+<g mask="url(#mask0_35_2495)">
+<mask id="mask1_35_2495" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-5" y="-1" width="43" height="33">
+<rect x="-5" y="-0.00012207" width="42.6667" height="32" fill="white"/>
+</mask>
+<g mask="url(#mask1_35_2495)">
+<path d="M-5 -0.00012207V31.9999H37.6667V-0.00012207H-5Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E31D1C"/>
+<mask id="mask2_35_2495" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-5" y="-1" width="43" height="33">
+<path d="M-5 -0.00012207V31.9999H37.6667V-0.00012207H-5Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask2_35_2495)">
+<path d="M19.0003 13.3329H24.3333V18.6669H19.0003V23.9999H13.6663V18.6669H8.33331V13.3329H13.6663V7.99988H19.0003V13.3329Z" fill="#F1F9FF"/>
+</g>
+</g>
+</g>
+</svg>

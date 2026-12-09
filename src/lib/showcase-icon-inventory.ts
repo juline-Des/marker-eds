@@ -1,22 +1,34 @@
 /**
- * Runtime inventory from `public/eds/*` (populated via `npm run sync:showcase-assets`
- * from eds-desktop packages/components/src/atoms).
+ * Showcase inventories — **Figma is source of truth** (`src/data/figma/showcase-*.json`).
+ * SVG files live under `public/eds/icons` and `public/eds/crypto`.
+ * Regenerate inventories via Figma MCP / `scripts/sync-figma-showcase-inventory.mjs`.
+ * Bulk SVG backfill from eds-desktop: `npm run sync:showcase-assets`.
  */
-import { readdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
+import {
+  showcaseCryptoManifestNames,
+  showcaseIconManifestNames,
+} from "@/lib/showcase-figma-manifest";
 
-function listSvgBasenames(relativeDir: string): string[] {
-  const dir = path.join(process.cwd(), "public", relativeDir);
-  return readdirSync(dir)
-    .filter((name) => name.endsWith(".svg"))
-    .map((name) => name.replace(/\.svg$/i, ""))
-    .sort((a, b) => a.localeCompare(b));
+function publicSvgExists(relativeDir: "eds/icons" | "eds/crypto", basename: string) {
+  const file = path.join(process.cwd(), "public", relativeDir, `${basename}.svg`);
+  return existsSync(file);
 }
 
 export function listShowcaseIconNames(): string[] {
-  return listSvgBasenames("eds/icons");
+  return showcaseIconManifestNames.filter((name) =>
+    publicSvgExists("eds/icons", name),
+  );
 }
 
 export function listShowcaseCryptoAssetNames(): string[] {
-  return listSvgBasenames("eds/crypto");
+  return showcaseCryptoManifestNames.filter((name) =>
+    publicSvgExists("eds/crypto", name),
+  );
 }
+
+export {
+  showcaseCryptoManifestCount,
+  showcaseIconManifestCount,
+} from "@/lib/showcase-figma-manifest";

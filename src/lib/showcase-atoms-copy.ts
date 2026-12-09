@@ -1,9 +1,9 @@
-export function getIconsPageLead(count: number): string {
-  return `共 ${count} 个图标；name 与 packages/components/src/atoms/icons/*.svg 文件名一致（不含 .svg）。`;
+export function getIconsPageLead(count: number, manifestCount: number): string {
+  return `共 ${count} 个图标（Figma Marker — System AH / AK / AJ 登记 ${manifestCount} 项）；name 与组件主组件名一致（不含 .svg），文件位于 public/eds/icons。`;
 }
 
-export function getCryptoPageLead(count: number): string {
-  return `共 ${count} 个资产；name 与 packages/components/src/atoms/crypto/*.svg 文件名一致（不含 .svg）。无 eds- 前缀为网络链图标（Network），eds-* 为币种图标（Crypto）。画廊展示名去掉 eds- 前缀；类型标签见 resolveCryptoAssetKind。SVG 原样渲染，不做换色或结构改写。`;
+export function getCryptoPageLead(count: number, manifestCount: number): string {
+  return `共 ${count} 个资产（Figma AI - Crypto 页登记 ${manifestCount} 项）；name 与实例/主组件名一致（不含 .svg）。无 eds- 前缀为网络链图标（Network），eds-* 为币种图标（Crypto）。展示名去掉 eds- 前缀；SVG 原样渲染。`;
 }
 
 export const ATOMS_GALLERY_SEARCH_PLACEHOLDER = {
