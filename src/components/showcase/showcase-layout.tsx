@@ -1,12 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import {
-  useEdsTheme,
-  type EdsMode,
-} from "@/components/eds/theme-provider";
+import { Suspense, useEffect, useRef } from "react";
+import { useEdsTheme, type EdsMode } from "@/components/eds/theme-provider";
+import { ShowcaseSidebarNav } from "@/components/showcase/showcase-sidebar-nav";
 import {
   useShowcaseLocale,
   type ShowcaseLocale,
@@ -16,7 +12,7 @@ import "@/styles/showcase-layout.css";
 
 export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
   const contentRef = useRef<HTMLElement>(null);
-  const { theme, mode, setMode } = useEdsTheme();
+  const { theme, mode, setTheme, setMode } = useEdsTheme();
   const { locale, setLocale, copy } = useShowcaseLocale();
 
   useEffect(() => {
@@ -29,12 +25,9 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
     document.documentElement.removeAttribute("data-mode");
   }, [theme, mode]);
 
-  const pathname = usePathname();
-
-  const nav = [
-    { href: "/", label: copy.navComponents },
-    { href: "/tokens", label: copy.navTokens },
-  ] as const;
+  useEffect(() => {
+    if (theme !== "cregis") setTheme("cregis");
+  }, [theme, setTheme]);
 
   return (
     <div className="showcase-shell">
@@ -45,23 +38,9 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="showcase-sidebar__scroll">
-          <nav className="showcase-nav" aria-label="Showcase">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "showcase-nav__link",
-                  (item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href)) &&
-                    "showcase-nav__link--active",
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <Suspense fallback={null}>
+            <ShowcaseSidebarNav />
+          </Suspense>
         </div>
 
         <SidebarFooter

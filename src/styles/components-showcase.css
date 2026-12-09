@@ -1,0 +1,70 @@
+/* Components docs — icon/crypto galleries aligned with eds-desktop ComponentsView */
+
+.components-gallery__icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(2 * var(--scale-20)), 1fr));
+  gap: var(--scale-5);
+}
+
+.components-gallery__icon-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--scale-4);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--scale-8) var(--scale-4);
+  border-radius: var(--radius-md);
+  background: var(--box-fill-subtle);
+  color: var(--text-primary);
+  text-align: center;
+  transition: background-color var(--motion-recipe-fade, 150ms) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .components-gallery__icon-cell {
+    transition: none;
+  }
+}
+
+.components-gallery__icon-cell:hover {
+  background: var(--box-fill-moderate, var(--event-hover));
+}
+
+.components-gallery__icon-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--scale-6);
+  height: var(--scale-6);
+  color: var(--stroke-outline-strong, var(--text-primary));
+}
+
+.components-gallery__icon-visual img,
+.components-gallery__icon-visual svg {
+  width: var(--scale-6);
+  height: var(--scale-6);
+  object-fit: contain;
+}
+
+.components-gallery__icon-name {
+  font-family: var(--ts-font-mono, ui-monospace, monospace);
+  font: var(--text-footnote);
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.components-gallery__search-row {
+  margin-top: var(--scale-4);
+  max-width: 28rem;
+}
+
+.components-docs__placeholder {
+  padding: var(--scale-8);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--stroke-outline);
+  background: var(--eds-popup);
+  color: var(--text-secondary);
+  font: var(--text-body-md);
+}
