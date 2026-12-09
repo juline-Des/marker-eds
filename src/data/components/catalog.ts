@@ -38,6 +38,12 @@ export const componentCatalog: ComponentCatalogSection[] = [
         description: "币种与网络图标。",
         status: "implemented",
       },
+      {
+        slug: "divider",
+        label: "Divider",
+        description: "水平与垂直内容分割线。",
+        status: "implemented",
+      },
     ],
   },
   {

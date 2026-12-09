@@ -1,0 +1,195 @@
+/**
+ * Component doc blocks — structural parity with eds-desktop ComponentDocLayout
+ */
+
+.component-doc {
+  --component-doc-preview-height: 400px;
+  --component-doc-preview-bg: #e8f0fc;
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-14, 56px);
+}
+
+.component-doc__preview-stage {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.component-doc__preview-shell {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--scale-4);
+  min-height: var(--component-doc-preview-height);
+  padding: var(--scale-6);
+  background: var(--component-doc-preview-bg);
+}
+
+.component-doc__preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scale-3);
+}
+
+.component-doc__preview-toolbar-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--scale-2);
+}
+
+.component-doc__view-toggle {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--eds-base) 8%, transparent);
+}
+
+.component-doc__view-btn {
+  min-height: var(--scale-9);
+  padding: 0 var(--scale-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--text-body-md-strong);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.component-doc__view-btn--active {
+  background: var(--eds-popup);
+  color: var(--text-primary);
+}
+
+.component-doc__preview-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 200px;
+  padding: var(--scale-4);
+  border-radius: var(--radius-md);
+  background: var(--eds-popup);
+}
+
+.component-doc__preview-host--horizontal {
+  width: 100%;
+  max-width: 942px;
+  margin-inline: auto;
+}
+
+.component-doc__preview-host--vertical {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  max-width: 942px;
+  height: 200px;
+  margin-inline: auto;
+}
+
+.component-doc__code-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-4);
+  flex: 1;
+}
+
+.component-doc__code-block {
+  margin: 0;
+  padding: var(--scale-4);
+  border-radius: var(--radius-md);
+  background: var(--eds-popup);
+  overflow-x: auto;
+  font-family: var(--ts-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: pre;
+}
+
+.component-doc__customize {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-4);
+}
+
+.component-doc__customize-title {
+  margin: 0;
+  font: var(--text-title);
+}
+
+.component-doc__customize-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--scale-4);
+}
+
+.component-doc__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-2);
+}
+
+.component-doc__field-label {
+  font: var(--text-footnote);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.component-doc__field select {
+  min-height: var(--scale-9);
+  padding: 0 var(--scale-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stroke-outline);
+  background: var(--box-fill-input);
+  font: var(--text-body-md);
+  color: var(--text-primary);
+}
+
+.component-doc__props-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.component-doc__props-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 var(--scale-1);
+}
+
+.component-doc__props-table th,
+.component-doc__props-table td {
+  padding: var(--scale-3) var(--scale-4);
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.component-doc__props-table th {
+  font: var(--text-footnote);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--box-fill-subtle);
+}
+
+.component-doc__prop-name {
+  font-family: var(--ts-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+.component-doc__prop-type {
+  font-family: var(--ts-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--text-secondary);
+}

@@ -13,6 +13,7 @@ import {
   SwitchDocPage,
   TagDocPage,
 } from "./molecule-docs";
+import { DividerDocPage } from "./divider-doc-page";
 
 function iconsLead(count: number): string {
   return `共 ${count} 个图标；name 与 public/eds/icons/*.svg 文件名一致（不含 .svg）。`;
@@ -50,6 +51,8 @@ export function ComponentDetail({ slug }: { slug: string }) {
       return <TagDocPage />;
     case "switch":
       return <SwitchDocPage />;
+    case "divider":
+      return <DividerDocPage />;
     case "layout":
       return (
         <PlaceholderDocPage
