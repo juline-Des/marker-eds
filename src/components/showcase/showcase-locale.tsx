@@ -24,7 +24,7 @@ const COPY = {
     brandSub: "@Desktop",
     componentsTitle: "Components",
     componentsLead:
-      "React implementations of Marker System (Desktop) molecules and tokens.",
+      "Marker System (Desktop) component docs — structure aligned with eds-desktop.",
     tokensTitle: "Tokens",
     tokensLead:
       "Desktop global variables from src/styles/eds-tokens.css (Marker System).",
@@ -39,7 +39,7 @@ const COPY = {
     localeEn: "EN",
     brandSub: "@Desktop",
     componentsTitle: "组件",
-    componentsLead: "Marker System（Desktop）设计组件与令牌的 React 实现。",
+    componentsLead: "Marker System（Desktop）组件文档，侧栏与 eds-desktop 组件库结构一致。",
     tokensTitle: "Tokens",
     tokensLead: "桌面端全局变量，源文件 src/styles/eds-tokens.css。",
     anchorsOnThisPage: "ON THIS PAGE",
