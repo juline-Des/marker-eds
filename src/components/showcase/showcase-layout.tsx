@@ -4,11 +4,15 @@ import { Suspense, useEffect, useRef } from "react";
 import { useEdsTheme, type EdsMode } from "@/components/eds/theme-provider";
 import { ShowcaseSidebarNav } from "@/components/showcase/showcase-sidebar-nav";
 import {
+  SHOWCASE_LOCALE_OPTIONS,
   useShowcaseLocale,
+  type ShowcaseCopy,
   type ShowcaseLocale,
 } from "@/components/showcase/showcase-locale";
 import { cn } from "@/lib/cn";
 import "@/styles/showcase-layout.css";
+
+const THEME_MODES: EdsMode[] = ["light", "dark"];
 
 export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
   const contentRef = useRef<HTMLElement>(null);
@@ -59,6 +63,10 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
+function themeModeLabel(copy: ShowcaseCopy, mode: EdsMode): string {
+  return mode === "light" ? copy.themeLight : copy.themeDark;
+}
+
 function SidebarFooter({
   mode,
   locale,
@@ -70,15 +78,21 @@ function SidebarFooter({
   locale: ShowcaseLocale;
   setMode: (m: EdsMode) => void;
   setLocale: (l: ShowcaseLocale) => void;
-  copy: ReturnType<typeof useShowcaseLocale>["copy"];
+  copy: ShowcaseCopy;
 }) {
   return (
     <div className="showcase-sidebar__footer">
       <div className="showcase-sidebar-footer__row">
         <div className="showcase-sidebar-footer__col">
-          <span className="showcase-theme-footer__label">{copy.themeLabel}</span>
-          <div className="showcase-theme-footer__segment" role="group">
-            {(["light", "dark"] as const).map((m) => (
+          <span className="showcase-theme-footer__label" id="showcase-footer-theme">
+            {copy.themeLabel}
+          </span>
+          <div
+            className="showcase-theme-footer__segment"
+            role="group"
+            aria-labelledby="showcase-footer-theme"
+          >
+            {THEME_MODES.map((m) => (
               <button
                 key={m}
                 type="button"
@@ -86,36 +100,37 @@ function SidebarFooter({
                   "showcase-theme-footer__btn",
                   mode === m && "showcase-theme-footer__btn--active",
                 )}
+                aria-pressed={mode === m}
                 onClick={() => setMode(m)}
               >
-                {m === "light" ? "Light" : "Dark"}
+                {themeModeLabel(copy, m)}
               </button>
             ))}
           </div>
         </div>
         <div className="showcase-sidebar-footer__col">
-          <span className="showcase-theme-footer__label">{copy.localeLabel}</span>
-          <div className="showcase-theme-footer__segment" role="group">
-            <button
-              type="button"
-              className={cn(
-                "showcase-theme-footer__btn",
-                locale === "zh" && "showcase-theme-footer__btn--active",
-              )}
-              onClick={() => setLocale("zh")}
-            >
-              {copy.localeZh}
-            </button>
-            <button
-              type="button"
-              className={cn(
-                "showcase-theme-footer__btn",
-                locale === "en" && "showcase-theme-footer__btn--active",
-              )}
-              onClick={() => setLocale("en")}
-            >
-              {copy.localeEn}
-            </button>
+          <span className="showcase-theme-footer__label" id="showcase-footer-locale">
+            {copy.localeLabel}
+          </span>
+          <div
+            className="showcase-theme-footer__segment showcase-theme-footer__segment--locale"
+            role="group"
+            aria-labelledby="showcase-footer-locale"
+          >
+            {SHOWCASE_LOCALE_OPTIONS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className={cn(
+                  "showcase-theme-footer__btn",
+                  locale === option.id && "showcase-theme-footer__btn--active",
+                )}
+                aria-pressed={locale === option.id}
+                onClick={() => setLocale(option.id)}
+              >
+                {option.label(copy)}
+              </button>
+            ))}
           </div>
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { isZhFamilyLocale } from "@/components/showcase/showcase-locale";
+import type { ShowcaseLocale } from "@/components/showcase/showcase-locale";
 import {
   componentCatalog,
   type ComponentCatalogItem,
@@ -33,10 +35,10 @@ function mapItem(item: ComponentCatalogItem): ComponentsSidebarFamily {
 }
 
 export function buildComponentsSidebarSections(
-  locale: "zh" | "en",
+  locale: ShowcaseLocale,
 ): ComponentsSidebarSection[] {
   return componentCatalog.map((section: ComponentCatalogSection) => {
-    const label = locale === "zh" ? section.label : section.labelEn;
+    const label = isZhFamilyLocale(locale) ? section.label : section.labelEn;
 
     if (section.groups?.length) {
       return {
