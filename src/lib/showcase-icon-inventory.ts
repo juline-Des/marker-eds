@@ -1,3 +1,7 @@
+/**
+ * Runtime inventory from `public/eds/*` (populated via `npm run sync:showcase-assets`
+ * from eds-desktop packages/components/src/atoms).
+ */
 import { readdirSync } from "node:fs";
 import path from "node:path";
 

@@ -50,9 +50,40 @@
 
 .components-gallery__icon-name {
   font-family: var(--ts-font-mono, ui-monospace, monospace);
-  font: var(--text-footnote);
+  font-size: var(--text-footnote-size, 12px);
+  line-height: var(--text-footnote-line-height, 16px);
+  font-weight: var(--text-footnote-weight, 400);
   color: var(--text-primary);
   word-break: break-all;
+}
+
+.components-gallery__crypto-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--scale-8);
+  height: var(--scale-8);
+}
+
+.components-gallery__crypto-visual img {
+  width: var(--scale-8);
+  height: var(--scale-8);
+  object-fit: contain;
+}
+
+.components-gallery__kind-tag {
+  position: absolute;
+  top: var(--scale-1);
+  right: var(--scale-1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.components-gallery__empty {
+  margin: 0;
+  padding: var(--scale-6) 0;
+  font: var(--text-body-md);
+  color: var(--text-secondary);
 }
 
 .components-gallery__search-row {
