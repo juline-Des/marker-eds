@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev -p 3847",
     "generate:tokens": "node scripts/generate-token-catalog.mjs",
+    "sync:showcase-assets": "node scripts/sync-showcase-eds-assets.mjs",
+    "sync:figma-inventory": "node scripts/sync-figma-showcase-inventory.mjs",
     "build": "npm run generate:tokens && next build",
     "start": "next start",
     "lint": "eslint"

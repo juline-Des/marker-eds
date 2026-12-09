@@ -1,0 +1,15 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_35_2498" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+<rect width="32" height="32" rx="16" fill="white"/>
+</mask>
+<g mask="url(#mask0_35_2498)">
+<mask id="mask1_35_2498" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-5" y="-1" width="43" height="33">
+<rect x="-5" y="-0.00012207" width="42.6667" height="32" fill="white"/>
+</mask>
+<g mask="url(#mask1_35_2498)">
+<path d="M-5 21.3333H37.6667V31.9999H-5V21.3333Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F50101"/>
+<path d="M-5 -0.00012207H37.6667V7.99988H-5V-0.00012207Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F50101"/>
+<path d="M-6.5 9.1665H39.1667V22.8332H-6.5V9.1665Z" fill-rule="evenodd" clip-rule="evenodd" fill="#3D58DB" stroke-width="3" stroke="white"/>
+</g>
+</g>
+</svg>

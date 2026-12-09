@@ -7,18 +7,24 @@ import "@/styles/components-showcase.css";
 export function ComponentsDocLayout({
   title,
   lead,
+  afterTitle,
   afterLead,
   children,
 }: {
   title: string;
   lead?: string;
+  afterTitle?: React.ReactNode;
   afterLead?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <div className="showcase-inner-page tokens-showcase">
-      <ShowcasePageHeader title={title} lead={lead} />
-      {afterLead}
+      <ShowcasePageHeader
+        title={title}
+        lead={lead}
+        afterTitle={afterTitle}
+        afterLead={afterLead}
+      />
       {children}
     </div>
   );

@@ -1,19 +1,16 @@
 "use client";
 
 import { Suspense, useEffect, useRef } from "react";
-import { useEdsTheme, type EdsMode } from "@/components/eds/theme-provider";
+import { useEdsTheme } from "@/components/eds/theme-provider";
+import { ShowcaseFooterControls } from "@/components/showcase/showcase-footer-controls";
 import { ShowcaseSidebarNav } from "@/components/showcase/showcase-sidebar-nav";
-import {
-  useShowcaseLocale,
-  type ShowcaseLocale,
-} from "@/components/showcase/showcase-locale";
-import { cn } from "@/lib/cn";
+import { useShowcaseLocale } from "@/components/showcase/showcase-locale";
 import "@/styles/showcase-layout.css";
 
 export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
   const contentRef = useRef<HTMLElement>(null);
   const { theme, mode, setTheme, setMode } = useEdsTheme();
-  const { locale, setLocale, copy } = useShowcaseLocale();
+  const { copy } = useShowcaseLocale();
 
   useEffect(() => {
     const el = contentRef.current;
@@ -43,82 +40,14 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
           </Suspense>
         </div>
 
-        <SidebarFooter
-          mode={mode}
-          locale={locale}
-          setMode={setMode}
-          setLocale={setLocale}
-          copy={copy}
-        />
+        <div className="showcase-sidebar__footer">
+          <ShowcaseFooterControls mode={mode} setMode={setMode} />
+        </div>
       </aside>
 
       <main ref={contentRef} className="showcase-content">
         <div className="showcase-content__scroll">{children}</div>
       </main>
-    </div>
-  );
-}
-
-function SidebarFooter({
-  mode,
-  locale,
-  setMode,
-  setLocale,
-  copy,
-}: {
-  mode: EdsMode;
-  locale: ShowcaseLocale;
-  setMode: (m: EdsMode) => void;
-  setLocale: (l: ShowcaseLocale) => void;
-  copy: ReturnType<typeof useShowcaseLocale>["copy"];
-}) {
-  return (
-    <div className="showcase-sidebar__footer">
-      <div className="showcase-sidebar-footer__row">
-        <div className="showcase-sidebar-footer__col">
-          <span className="showcase-theme-footer__label">{copy.themeLabel}</span>
-          <div className="showcase-theme-footer__segment" role="group">
-            {(["light", "dark"] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={cn(
-                  "showcase-theme-footer__btn",
-                  mode === m && "showcase-theme-footer__btn--active",
-                )}
-                onClick={() => setMode(m)}
-              >
-                {m === "light" ? "Light" : "Dark"}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="showcase-sidebar-footer__col">
-          <span className="showcase-theme-footer__label">{copy.localeLabel}</span>
-          <div className="showcase-theme-footer__segment" role="group">
-            <button
-              type="button"
-              className={cn(
-                "showcase-theme-footer__btn",
-                locale === "zh" && "showcase-theme-footer__btn--active",
-              )}
-              onClick={() => setLocale("zh")}
-            >
-              {copy.localeZh}
-            </button>
-            <button
-              type="button"
-              className={cn(
-                "showcase-theme-footer__btn",
-                locale === "en" && "showcase-theme-footer__btn--active",
-              )}
-              onClick={() => setLocale("en")}
-            >
-              {copy.localeEn}
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

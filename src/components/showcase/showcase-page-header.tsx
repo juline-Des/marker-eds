@@ -6,9 +6,13 @@ import { cn } from "@/lib/cn";
 export function ShowcasePageHeader({
   title,
   lead,
+  afterTitle,
+  afterLead,
 }: {
   title: string;
   lead?: React.ReactNode;
+  afterTitle?: React.ReactNode;
+  afterLead?: React.ReactNode;
 }) {
   const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -42,8 +46,12 @@ export function ShowcasePageHeader({
     >
       <div className="tokens-showcase__title-row">
         <h1 className="tokens-showcase__title">{title}</h1>
+        {afterTitle ? (
+          <div className="tokens-showcase__after-title">{afterTitle}</div>
+        ) : null}
       </div>
       {lead ? <p className="tokens-showcase__lead">{lead}</p> : null}
+      {afterLead}
     </header>
   );
 }
