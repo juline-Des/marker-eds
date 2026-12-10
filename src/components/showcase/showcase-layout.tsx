@@ -28,7 +28,12 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="showcase-shell">
-      <aside className="showcase-sidebar">
+      <aside
+        className="showcase-sidebar"
+        data-theme="cregis"
+        data-mode="light"
+        data-showcase-chrome
+      >
         <div className="showcase-brand">
           <p className="showcase-brand__title">EvergreenDesignSystem</p>
           <p className="showcase-brand__sub">{copy.brandSub}</p>

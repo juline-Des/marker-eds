@@ -31,7 +31,7 @@ export function ShowcaseFooterControls({
       <div className="showcase-sidebar-footer__col">
         <Button
           type="button"
-          className="showcase-footer-control-btn"
+          className="showcase-footer-control-btn !text-[var(--eds-same-white)]"
           tone="sameWhite"
           variant="outline"
           size="md"
@@ -99,7 +99,10 @@ function LocalePopover({
     <div className="showcase-footer-locale__root" ref={rootRef}>
       <Button
         type="button"
-        className={cn("showcase-footer-control-btn", open && "ring-1 ring-white/30")}
+        className={cn(
+          "showcase-footer-control-btn !text-[var(--eds-same-white)]",
+          open && "ring-1 ring-white/30",
+        )}
         tone="sameWhite"
         variant="outline"
         size="md"
