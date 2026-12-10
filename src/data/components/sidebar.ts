@@ -5,7 +5,7 @@ import {
   type ComponentCatalogItem,
   type ComponentCatalogSection,
 } from "./catalog";
-import { componentHref } from "./navigation";
+import { familyComponentHref } from "./navigation";
 
 export type ComponentsSidebarFamily = {
   id: string;
@@ -35,7 +35,7 @@ function mapItem(
   return {
     id: item.slug,
     label,
-    href: componentHref(item.slug),
+    href: familyComponentHref(item),
   };
 }
 

@@ -186,7 +186,8 @@
   color: var(--text-secondary);
 }
 
-.component-doc__field select {
+.component-doc__field select,
+.component-doc__field-text {
   min-height: var(--scale-9);
   padding: 0 var(--scale-3);
   border-radius: var(--radius-sm);
@@ -194,6 +195,11 @@
   background: var(--box-fill-input);
   font: var(--text-body-md);
   color: var(--text-primary);
+}
+
+.component-doc__field-text {
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .component-doc__props-table-wrap {

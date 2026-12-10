@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useShowcaseLocale } from "@/components/showcase/showcase-locale";
 import { buildComponentsSidebarSections } from "@/data/components/sidebar";
-import { findSectionIdForSlug } from "@/data/components/navigation";
+import {
+  findCatalogFamilySlug,
+  findSectionIdForSlug,
+} from "@/data/components/navigation";
 import { cn } from "@/lib/cn";
 
 export function ShowcaseComponentsNav({
@@ -20,6 +23,7 @@ export function ShowcaseComponentsNav({
     [locale],
   );
   const activeSectionId = findSectionIdForSlug(activeSlug);
+  const activeFamilySlug = findCatalogFamilySlug(activeSlug);
 
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
@@ -85,7 +89,8 @@ export function ShowcaseComponentsNav({
                         href={family.href}
                         className={cn(
                           "showcase-nav__sublink",
-                          activeSlug === family.id && "showcase-nav__sublink--active",
+                          activeFamilySlug === family.id &&
+                            "showcase-nav__sublink--active",
                         )}
                       >
                         {family.label}
@@ -100,7 +105,8 @@ export function ShowcaseComponentsNav({
                     href={family.href}
                     className={cn(
                       "showcase-nav__sublink",
-                      activeSlug === family.id && "showcase-nav__sublink--active",
+                      activeFamilySlug === family.id &&
+                        "showcase-nav__sublink--active",
                     )}
                   >
                     {family.label}

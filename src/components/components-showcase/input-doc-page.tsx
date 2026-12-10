@@ -3,11 +3,7 @@
 import { useCallback, useState } from "react";
 import { Input, type InputProps } from "@/components/eds/input";
 import { ComponentsDocLayout } from "@/components/components-showcase/components-doc-layout";
-import {
-  ComponentDocLayout,
-  type DocCustomizeControl,
-  type DocPropRow,
-} from "@/components/components-showcase/component-doc-layout";
+import { ComponentDocLayout } from "@/components/components-showcase/component-doc-layout";
 import { cn } from "@/lib/cn";
 import {
   inputEventHostClass,
@@ -19,135 +15,41 @@ import {
   readInputDocEvent,
   resolveInputPreviewState,
 } from "./input-doc-preview";
+import {
+  customizeControls,
+  customizeDefaults,
+  eventRows,
+  INPUT_MARKER_IMPORT,
+  INPUT_PAGE_LEAD,
+  propRows,
+  slotRows,
+} from "./input-doc-data";
 
-const INPUT_IMPORT = `import { Input } from "@/components/eds/input";`;
-
-const INPUT_PAGE_LEAD =
-  "文本与金额输入框，支持清空、单位与 Max 操作。";
-
-const customizeDefaults = {
-  variant: "standard",
-  interaction: "full",
-  size: "md",
-  widthMode: "full",
-  placeholder: "请输入",
-  disabled: false,
-  readonly: false,
-  clearable: true,
-} as const;
-
-const customizeControls: DocCustomizeControl[] = [
-  {
-    kind: "select",
-    key: "variant",
-    label: "类型",
-    options: [
-      { value: "standard", label: "Standard" },
-      { value: "search", label: "Search" },
-    ],
-  },
-  {
-    kind: "select",
-    key: "interaction",
-    label: "交互态",
-    options: [
-      { value: "full", label: "完整" },
-      { value: "default", label: "Default" },
-      { value: "hover", label: "Hover" },
-      { value: "active", label: "Active" },
-      { value: "focus", label: "Focus" },
-      { value: "disabled", label: "Disabled" },
-      { value: "readonly", label: "Readonly" },
-    ],
-  },
-  {
-    kind: "select",
-    key: "size",
-    label: "尺寸",
-    options: [
-      { value: "lg", label: "Lg" },
-      { value: "md", label: "Md" },
-      { value: "sm", label: "Sm" },
-    ],
-  },
-  {
-    kind: "select",
-    key: "widthMode",
-    label: "宽度",
-    options: [
-      { value: "full", label: "Full" },
-      { value: "fixed", label: "Fixed (319px)" },
-    ],
-  },
-  { kind: "boolean", key: "disabled", label: "禁用" },
-  { kind: "boolean", key: "readonly", label: "只读" },
-  { kind: "boolean", key: "clearable", label: "可清空" },
-];
-
-const propRows: DocPropRow[] = [
-  {
-    name: "value / defaultValue",
-    type: "string",
-    defaultValue: "''",
-    description: "受控或非受控输入值。",
-  },
-  {
-    name: "size",
-    type: "'lg' | 'md' | 'sm'",
-    defaultValue: "'md'",
-    description:
-      "三档尺寸；同时作用于输入外壳与字号行高（对应 Figma BA Input）。",
-  },
-  {
-    name: "state",
-    type: "'default' | 'active' | 'done'",
-    defaultValue: "'default'",
-    description:
-      "视觉状态：Default、Active（品牌描边高亮）、Done（完成态）。禁用由 disabled 接管。",
-  },
-  {
-    name: "placeholder",
-    type: "string",
-    defaultValue: "—",
-    description: "占位文案。",
-  },
-  {
-    name: "disabled",
-    type: "boolean",
-    defaultValue: "false",
-    description: "是否禁用。",
-  },
-  {
-    name: "readOnly",
-    type: "boolean",
-    defaultValue: "false",
-    description: "是否只读。",
-  },
-  {
-    name: "clearable",
-    type: "boolean",
-    defaultValue: "false",
-    description: "聚焦且有值时显示清空按钮。",
-  },
-  {
-    name: "onClear",
-    type: "() => void",
-    defaultValue: "—",
-    description: "点击清空时触发。",
-  },
-  {
-    name: "type",
-    type: "'text' | 'search' | …",
-    defaultValue: "'text'",
-    description: "原生 type；search 时自动展示 leading 搜索图标。",
-  },
-];
+function previewHostStyle(
+  widthMode: string,
+  fixedWidth: string,
+): React.CSSProperties | undefined {
+  if (widthMode === "fixed") {
+    const n = parseInt(fixedWidth, 10);
+    return { width: Number.isFinite(n) ? `${n}px` : fixedWidth };
+  }
+  return undefined;
+}
 
 function previewHostClass(widthMode: string) {
   return cn(
     "component-doc__preview-host--input",
-    widthMode === "fixed" && "component-doc__preview-host--input-fixed",
+    widthMode === "full" && "w-full",
+    widthMode === "adaptive" && "w-full max-w-[942px]",
   );
+}
+
+function resolvePreviewUnit(
+  type: string,
+  unit: string,
+): string | undefined {
+  if (unit) return unit;
+  return type === "amount" ? "ETH" : undefined;
 }
 
 function InputDocPreviewBody({
@@ -155,19 +57,27 @@ function InputDocPreviewBody({
   heroValue,
   onHeroChange,
   onHeroClear,
+  onMax,
 }: {
   state: Record<string, unknown>;
   heroValue: string;
   onHeroChange: (value: string) => void;
   onHeroClear: () => void;
+  onMax: () => void;
 }) {
   const interaction = readInputDocEvent(state.interaction);
   const interactive = isInputInteractiveEvent(interaction);
+  const inputKind = (state.type === "amount" ? "amount" : "standard") as
+    | "standard"
+    | "amount";
   const placeholder = String(state.placeholder ?? "请输入");
   const size = state.size as InputProps["size"];
   const widthMode = String(state.widthMode ?? "full");
-  const variant = String(state.variant ?? "standard");
+  const fixedWidth = String(state.fixedWidth ?? "319");
+  const unit = resolvePreviewUnit(String(state.type), String(state.unit ?? ""));
   const clearable = Boolean(state.clearable);
+  const showMax = Boolean(state.showMax) && inputKind === "amount";
+  const maxLabel = String(state.maxLabel ?? "Max");
 
   const eventClass = inputEventHostClass(interaction);
   const snapshotClass = inputEventSnapshotHostClass(interaction);
@@ -181,34 +91,39 @@ function InputDocPreviewBody({
     ? Boolean(state.readonly)
     : inputSnapshotReadonly(interaction);
 
-  const shared: InputProps = {
-    size,
-    placeholder,
-    disabled,
-    readOnly,
-    clearable,
-    type: variant === "search" ? "search" : "text",
-    ...previewState,
-  };
-
   const hostClass = cn(
     previewHostClass(widthMode),
     eventClass,
     snapshotClass,
   );
 
+  const shared: InputProps = {
+    size,
+    inputKind,
+    placeholder: inputKind === "standard" ? placeholder : undefined,
+    disabled,
+    readOnly,
+    clearable,
+    unit,
+    showMax,
+    maxLabel,
+    widthMode: widthMode as InputProps["widthMode"],
+    onClear: onHeroClear,
+    onMax,
+    ...previewState,
+  };
+
   if (interactive) {
     return (
-      <div className={hostClass}>
+      <div className={hostClass} style={previewHostStyle(widthMode, fixedWidth)}>
         <Input
           {...shared}
           value={heroValue}
           onChange={(e) => onHeroChange(e.target.value)}
-          onClear={onHeroClear}
           state={
             heroValue && !shared.disabled
-              ? shared.state ?? "active"
-              : shared.state ?? "default"
+              ? (shared.state ?? "active")
+              : (shared.state ?? "default")
           }
         />
       </div>
@@ -216,12 +131,13 @@ function InputDocPreviewBody({
   }
 
   return (
-    <div className={hostClass}>
+    <div className={hostClass} style={previewHostStyle(widthMode, fixedWidth)}>
       <Input
         {...shared}
         value={snapshotValue}
         readOnly={readOnly || interaction !== "default"}
         onClear={undefined}
+        showMax={showMax && interaction !== "disabled"}
       />
     </div>
   );
@@ -236,19 +152,22 @@ export function InputDocPage() {
 
   return (
     <ComponentsDocLayout
-      title="Input"
+      title="EgInput"
       lead={INPUT_PAGE_LEAD}
       compactHeader
     >
       <ComponentDocLayout
-        componentTag="Input"
-        importCode={INPUT_IMPORT}
+        componentTag="EgInput"
+        importCode={INPUT_MARKER_IMPORT}
         customizeControls={customizeControls}
         customizeDefaults={customizeDefaults}
         propRows={propRows}
+        eventRows={eventRows}
+        slotRows={slotRows}
         propsSectionId="input-props"
         compactPreview
         onResetPreview={resetHero}
+        snippetOmitKeys={["interaction", "fixedWidth", "overflowFeedback"]}
         previewHostClassName="flex w-full items-center justify-center"
         renderPreview={(state) => (
           <InputDocPreviewBody
@@ -256,6 +175,7 @@ export function InputDocPage() {
             heroValue={heroValue}
             onHeroChange={setHeroValue}
             onHeroClear={() => setHeroValue("")}
+            onMax={() => setHeroValue("100")}
           />
         )}
       />

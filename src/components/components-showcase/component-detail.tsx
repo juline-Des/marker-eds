@@ -1,4 +1,8 @@
-import { findCatalogItem } from "@/data/components/navigation";
+import {
+  findCatalogChildPage,
+  findCatalogItem,
+} from "@/data/components/navigation";
+import { resolveShowcasePageComponentTag } from "@/data/components/showcase-page-meta";
 import {
   listShowcaseCryptoAssetNames,
   listShowcaseIconNames,
@@ -16,7 +20,15 @@ import { DividerDocPage } from "./divider-doc-page";
 import { AvatarDoc } from "./avatar-doc";
 
 export function ComponentDetail({ slug }: { slug: string }) {
+  const childPage = findCatalogChildPage(slug);
   const entry = findCatalogItem(slug);
+  const pageTitle =
+    resolveShowcasePageComponentTag(slug) ??
+    entry?.item.label ??
+    childPage?.child.label ??
+    slug;
+  const pageLead =
+    childPage?.parent.item.description ?? entry?.item.description;
 
   switch (slug) {
     case "icons":
@@ -25,7 +37,7 @@ export function ComponentDetail({ slug }: { slug: string }) {
       return <CryptoDoc names={listShowcaseCryptoAssetNames()} />;
     case "button":
       return <ButtonDocPage />;
-    case "input":
+    case "input-input":
       return <InputDocPage />;
     case "tag":
       return <TagDocPage />;
@@ -44,11 +56,21 @@ export function ComponentDetail({ slug }: { slug: string }) {
           demoLabel="Layout@Cregis 示例（/cregis-earn）"
         />
       );
+    case "input-combo-input":
+    case "input-verify-input":
+    case "input-search":
+    case "input-amount-input":
+      return (
+        <PlaceholderDocPage
+          title={pageTitle}
+          lead={pageLead}
+        />
+      );
     default:
       return (
         <PlaceholderDocPage
-          title={entry?.item.label ?? slug}
-          lead={entry?.item.description}
+          title={pageTitle}
+          lead={pageLead}
         />
       );
   }
