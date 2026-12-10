@@ -73,7 +73,7 @@ export const componentCatalog: ComponentCatalogSection[] = [
           {
             slug: "input",
             label: "Input",
-            description: "文本输入与 Search。",
+            description: "文本与金额输入框，支持清空、单位与 Max 操作。",
             status: "implemented",
           },
           planned("textarea", "Textarea"),

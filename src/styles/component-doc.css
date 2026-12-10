@@ -10,6 +10,46 @@
   gap: var(--scale-14, 56px);
 }
 
+.component-doc--compact-preview {
+  --component-doc-preview-height: 280px;
+}
+
+.component-doc__preview-host--input {
+  width: 100%;
+  max-width: 942px;
+  margin-inline: auto;
+}
+
+.component-doc__preview-host--input-fixed {
+  max-width: 319px;
+}
+
+.component-doc__input-event-snapshot input {
+  pointer-events: none;
+  caret-color: transparent;
+}
+
+.component-doc__input-event-hover input::placeholder {
+  color: var(--text-secondary);
+}
+
+.component-doc__input-event-active > div,
+.component-doc__input-event-focus > div {
+  border-width: var(--stroke-lg, 2px);
+  border-color: var(--stroke-outline-brand);
+  background-color: var(--material-face-quaternary, var(--box-fill-input));
+}
+
+.component-doc__input-event-active input,
+.component-doc__input-event-focus input {
+  color: var(--text-primary);
+}
+
+.component-doc__input-event-active input::placeholder,
+.component-doc__input-event-focus input::placeholder {
+  color: var(--text-quaternary, var(--text-tertiary));
+}
+
 .component-doc__preview-stage {
   display: flex;
   flex-direction: column;

@@ -53,6 +53,8 @@ export function ComponentDocLayout({
   propRows,
   propsSectionId = "props",
   previewHostClassName,
+  compactPreview,
+  onResetPreview,
   renderPreview,
 }: {
   componentTag: string;
@@ -62,6 +64,8 @@ export function ComponentDocLayout({
   propRows: DocPropRow[];
   propsSectionId?: string;
   previewHostClassName?: string;
+  compactPreview?: boolean;
+  onResetPreview?: () => void;
   renderPreview: (state: Record<string, unknown>) => React.ReactNode;
 }) {
   const [viewMode, setViewMode] = useState<"preview" | "code">("preview");
@@ -77,7 +81,8 @@ export function ComponentDocLayout({
   const resetCustomize = useCallback(() => {
     setCustomize({ ...customizeDefaults });
     setViewMode("preview");
-  }, [customizeDefaults]);
+    onResetPreview?.();
+  }, [customizeDefaults, onResetPreview]);
 
   const copyPrompt = useCallback(async () => {
     const prompt = `${importCode}\n\n${usageSnippet}`;
@@ -91,7 +96,9 @@ export function ComponentDocLayout({
   }, [importCode, usageSnippet]);
 
   return (
-    <article className="component-doc">
+    <article
+      className={cn("component-doc", compactPreview && "component-doc--compact-preview")}
+    >
       <div className="component-doc__preview-stage">
         <div className="component-doc__preview-shell">
           <div className="component-doc__preview-toolbar">

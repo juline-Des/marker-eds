@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ButtonShowcase } from "@/components/gallery/button-showcase";
 import { DemoCard, Section } from "@/components/gallery/doc-shell";
-import { InputShowcase } from "@/components/gallery/input-showcase";
+import { InputDocPage as InputDocPageContent } from "@/components/components-showcase/input-doc-page";
 import { ToggleShowcase } from "@/components/gallery/toggle-showcase";
 import { Button } from "@/components/eds/button";
 import { Tag } from "@/components/eds/tag";
@@ -22,16 +22,7 @@ export function ButtonDocPage() {
 }
 
 export function InputDocPage() {
-  return (
-    <ComponentsDocLayout
-      title="Input"
-      lead="Default、Active（描边高亮）、Done、Disable；支持 Search 与 Textarea（BA）。"
-    >
-      <Section id="input" title="预览">
-        <InputShowcase />
-      </Section>
-    </ComponentsDocLayout>
-  );
+  return <InputDocPageContent />;
 }
 
 export function TagDocPage() {
