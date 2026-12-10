@@ -30,7 +30,7 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
     <div className="showcase-shell">
       <aside className="showcase-sidebar">
         <div className="showcase-brand">
-          <p className="showcase-brand__title">Marker System</p>
+          <p className="showcase-brand__title">EvergreenDesignSystem</p>
           <p className="showcase-brand__sub">{copy.brandSub}</p>
         </div>
 

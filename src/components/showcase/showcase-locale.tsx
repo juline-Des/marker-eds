@@ -16,6 +16,9 @@ const STORAGE_KEY = "marker-eds-showcase-locale";
 export type ShowcaseCopy = {
   navComponents: string;
   navTokens: string;
+  navAnimations: string;
+  navPatterns: string;
+  navWorkflows: string;
   themeLabel: string;
   localeLabel: string;
   localeZh: string;
@@ -34,7 +37,10 @@ export type ShowcaseCopy = {
 
 const COPY_ZH: ShowcaseCopy = {
   navComponents: "组件",
-  navTokens: "令牌",
+  navTokens: "设计令牌",
+  navAnimations: "动画",
+  navPatterns: "模式",
+  navWorkflows: "工作流",
   themeLabel: "主题",
   localeLabel: "语言",
   localeZh: "中文",
@@ -54,6 +60,9 @@ const COPY_ZH: ShowcaseCopy = {
 const COPY_EN: ShowcaseCopy = {
   navComponents: "Components",
   navTokens: "Tokens",
+  navAnimations: "Animations",
+  navPatterns: "Patterns",
+  navWorkflows: "Workflows",
   themeLabel: "Theme",
   localeLabel: "Language",
   localeZh: "中文",

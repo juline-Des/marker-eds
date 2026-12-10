@@ -18,7 +18,7 @@ export function AtomsGallerySearch({
     <div className="components-gallery__search-row">
       <Input
         size="md"
-        className="w-full max-w-md"
+        className="w-full"
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}

@@ -8,20 +8,17 @@ import {
   ATOMS_GALLERY_SEARCH_PLACEHOLDER,
   getIconsPageLead,
 } from "@/lib/showcase-atoms-copy";
-import { showcaseIconManifestCount } from "@/lib/showcase-figma-manifest";
 
 export function IconsDoc({ names }: { names: string[] }) {
   const [query, setQuery] = useState("");
 
-  const lead = useMemo(
-    () => getIconsPageLead(names.length, showcaseIconManifestCount()),
-    [names.length],
-  );
+  const lead = useMemo(() => getIconsPageLead(names.length), [names.length]);
 
   return (
     <ComponentsDocLayout
-      title="Icon"
+      title="EgIcon"
       lead={lead}
+      compactHeader
       afterLead={
         <AtomsGallerySearch
           placeholder={ATOMS_GALLERY_SEARCH_PLACEHOLDER.icons}

@@ -1,5 +1,5 @@
-export function getIconsPageLead(count: number, manifestCount: number): string {
-  return `共 ${count} 个图标（Figma Marker — System AH / AK / AJ 登记 ${manifestCount} 项）；name 与组件主组件名一致（不含 .svg），文件位于 public/eds/icons。`;
+export function getIconsPageLead(count: number, _manifestCount?: number): string {
+  return `共 ${count} 个图标；name 与 packages/components/src/atoms/icons/*.svg 文件名一致（不含 .svg）。`;
 }
 
 export function getCryptoPageLead(count: number, manifestCount: number): string {

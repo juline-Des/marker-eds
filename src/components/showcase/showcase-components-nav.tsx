@@ -7,7 +7,13 @@ import { buildComponentsSidebarSections } from "@/data/components/sidebar";
 import { findSectionIdForSlug } from "@/data/components/navigation";
 import { cn } from "@/lib/cn";
 
-export function ShowcaseComponentsNav({ activeSlug }: { activeSlug: string }) {
+export function ShowcaseComponentsNav({
+  activeSlug,
+  collapseSignal,
+}: {
+  activeSlug: string;
+  collapseSignal?: number;
+}) {
   const { locale } = useShowcaseLocale();
   const sections = useMemo(
     () => buildComponentsSidebarSections(locale),
@@ -26,6 +32,11 @@ export function ShowcaseComponentsNav({ activeSlug }: { activeSlug: string }) {
       return next;
     });
   }, [activeSectionId]);
+
+  useEffect(() => {
+    if (collapseSignal === undefined || collapseSignal === 0) return;
+    setExpanded(new Set());
+  }, [collapseSignal]);
 
   const toggleSection = useCallback((sectionId: string) => {
     setExpanded((prev) => {
@@ -58,7 +69,7 @@ export function ShowcaseComponentsNav({ activeSlug }: { activeSlug: string }) {
                 )}
                 aria-hidden
               />
-              <span>{section.label}</span>
+              <span className="showcase-nav__sub-label">{section.label}</span>
             </button>
 
             {isOpen ? (
