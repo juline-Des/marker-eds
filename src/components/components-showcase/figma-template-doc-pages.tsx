@@ -85,6 +85,7 @@ export function NavBarDocPage() {
         propsSectionId="navbar-props"
         previewHostClassName="flex w-full items-center justify-center"
         compactPreview
+        docClassName="component-doc--navbar-apply-preview"
         usageSnippetOverride="<EgNavBar />"
         renderPreview={() => <NavBarDocPreview />}
       />

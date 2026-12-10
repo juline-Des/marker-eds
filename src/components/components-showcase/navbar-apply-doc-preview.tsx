@@ -1,0 +1,217 @@
+"use client";
+
+import { EdsNavIcon } from "@/components/cregis-earn/eds-nav-icon";
+import { NAV_ICON_MARKUP } from "@/lib/nav-icon-markup.generated";
+import {
+  CREGIS_NAV_BAR_BOTTOM_UTILITIES,
+  CREGIS_NAV_BAR_MODULES,
+  type CregisNavBarModulePreset,
+} from "@/lib/cregis-nav-bar-preset";
+import { cn } from "@/lib/cn";
+
+const NAV_MODULES_EN: readonly CregisNavBarModulePreset[] = [
+  { label: "Wallet", icon: "eds-wallet", focusIcon: "eds-wallet-fill" },
+  { label: "Tasks", icon: "eds-circulation", focusIcon: "eds-circulation-fill" },
+  { label: "WaaS", icon: "eds-floder-favorite", focusIcon: "eds-floder-favorite-fill" },
+  {
+    label: "Payment Engine",
+    icon: "eds-global-payments",
+    focusIcon: "eds-global-payments -fill",
+  },
+  { label: "Report", icon: "eds-bill", focusIcon: "eds-bill-fill" },
+  {
+    label: "Risk Control",
+    icon: "eds-database-safety",
+    focusIcon: "eds-database-safety-fill",
+  },
+  {
+    label: "Manage",
+    icon: "eds-categorization",
+    focusIcon: "eds-categorization-fill",
+  },
+  {
+    label: "Marketplace",
+    icon: "eds-app-ecology",
+    focusIcon: "eds-app-ecology-fill",
+  },
+];
+
+function ApplicationNavGlyph({ name }: { name: string }) {
+  if (name in NAV_ICON_MARKUP) {
+    return <EdsNavIcon name={name} size="md" appEntry />;
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/eds/icons/${encodeURIComponent(name)}.svg`}
+      alt=""
+      className="size-6 max-h-6 max-w-6"
+    />
+  );
+}
+
+const CSPN_APP_ENTRY: CregisNavBarModulePreset = {
+  label: "CSPN",
+  icon: "eds-application-CSPN",
+  focusIcon: "eds-application-CSPN",
+};
+
+function DocNavModule({
+  item,
+  showLabel,
+  appEntry,
+}: {
+  item: CregisNavBarModulePreset;
+  showLabel: boolean;
+  appEntry?: boolean;
+}) {
+  return (
+    <div className="cregis-nav-module-item" data-name="NavBar-Module">
+      <div className="cregis-nav-module-icon-host">
+        <button
+          type="button"
+          tabIndex={-1}
+          className="cregis-nav-module-icon-button motion-none"
+          aria-label={item.label}
+        >
+          <span
+            className={cn(
+              "cregis-nav-module-icon-glyph motion-none",
+              appEntry && "cregis-nav-module-icon-glyph--app",
+            )}
+          >
+            <span className="cregis-nav-module-icon-default">
+              {appEntry ? (
+                <ApplicationNavGlyph name={item.icon} />
+              ) : (
+                <EdsNavIcon name={item.icon} size="md" />
+              )}
+            </span>
+          </span>
+        </button>
+      </div>
+      {showLabel ? (
+        <p className="cregis-nav-module-label-text">{item.label}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function NavBarApplyDocColumn({
+  modules,
+  wide,
+  showModuleLabels,
+  cspnEntry,
+  cspnShowLabel,
+}: {
+  modules: readonly CregisNavBarModulePreset[];
+  wide: boolean;
+  showModuleLabels: boolean;
+  cspnEntry?: boolean;
+  cspnShowLabel?: boolean;
+}) {
+  return (
+    <nav
+      className={cn(
+        "cregis-nav-root eds-nav-bar component-doc__navbar-apply-col shrink-0",
+        wide && "component-doc__navbar-apply-col--wide",
+      )}
+      aria-label="Apply_NavBar@Cregis"
+      data-name="Apply_NavBar@Cregis"
+    >
+      <div className="cregis-nav-corporation">
+        <div
+          className="cregis-nav-system-buttons eds-nav-bar-system-buttons"
+          aria-hidden
+        >
+          <span className="cregis-nav-traffic-dot cregis-nav-traffic-close" />
+          <span className="cregis-nav-traffic-dot cregis-nav-traffic-minimize" />
+          <span className="cregis-nav-traffic-dot cregis-nav-traffic-expand" />
+        </div>
+        <div className="cregis-nav-corporation-mark" data-name="NavBar-Corporation">
+          G
+        </div>
+      </div>
+
+      <div className="cregis-nav-module-region">
+        <div className="cregis-nav-module-content">
+          {modules.map((item) => (
+            <DocNavModule
+              key={item.label}
+              item={item}
+              showLabel={showModuleLabels}
+            />
+          ))}
+          {cspnEntry ? (
+            <>
+              <div className="cregis-nav-module-region-divider" role="separator" />
+              <DocNavModule
+                item={CSPN_APP_ENTRY}
+                showLabel={Boolean(cspnShowLabel)}
+                appEntry
+              />
+            </>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="cregis-nav-individuals">
+        <div className="cregis-nav-individuals-divider" role="separator" />
+        <div className="cregis-nav-bottom-icons">
+          {CREGIS_NAV_BAR_BOTTOM_UTILITIES.map((utility) => (
+            <button
+              key={utility.label}
+              type="button"
+              tabIndex={-1}
+              className="cregis-nav-bottom-icon motion-none"
+              data-name="NavBar-Bottom iCons"
+              aria-label={utility.label}
+            >
+              <span className="cregis-nav-bottom-icon-glyph motion-none">
+                <EdsNavIcon name={utility.icon} size="sm" />
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="cregis-nav-avatar-host" data-name="NavBar-Avatar">
+          <span className="cregis-nav-avatar" aria-hidden>
+            N
+          </span>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export function NavBarApplyDocPreview() {
+  return (
+    <div
+      className="component-doc__navbar-apply-row"
+      data-name="Apply_NavBar@Cregis"
+    >
+      <NavBarApplyDocColumn
+        modules={NAV_MODULES_EN}
+        wide
+        showModuleLabels
+      />
+      <NavBarApplyDocColumn
+        modules={NAV_MODULES_EN}
+        wide
+        showModuleLabels
+        cspnEntry
+      />
+      <NavBarApplyDocColumn
+        modules={CREGIS_NAV_BAR_MODULES}
+        wide
+        showModuleLabels
+      />
+      <NavBarApplyDocColumn
+        modules={CREGIS_NAV_BAR_MODULES}
+        wide={false}
+        showModuleLabels={false}
+        cspnEntry
+        cspnShowLabel
+      />
+    </div>
+  );
+}

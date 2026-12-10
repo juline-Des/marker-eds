@@ -1,6 +1,6 @@
 "use client";
 
-import { ApplyNavBarCregis } from "@/components/cregis-earn/apply-nav-bar-cregis";
+import { NavBarApplyDocPreview } from "@/components/components-showcase/navbar-apply-doc-preview";
 import { Textarea } from "@/components/eds/input";
 import { Text } from "@/components/eds/typography";
 import { cn } from "@/lib/cn";
@@ -48,20 +48,8 @@ function PageEdgeDivider() {
 
 export function NavBarDocPreview() {
   return (
-    <div
-      className="component-doc__navbar-preview relative flex h-[200px] w-full max-w-[320px] items-start justify-center overflow-hidden rounded-[var(--radius-md)] bg-[color-mix(in_srgb,var(--eds-base)_4%,var(--box-page))]"
-      data-name="Apply_NavBar@Cregis"
-    >
-      <div className="relative h-[200px] w-[72px] shrink-0 overflow-hidden">
-        <div
-          className="absolute left-0 top-0 origin-top-left scale-[0.25]"
-          style={{ width: 72, height: 800 }}
-        >
-          <div className="relative h-[800px] w-[72px]">
-            <ApplyNavBarCregis />
-          </div>
-        </div>
-      </div>
+    <div className="component-doc__navbar-apply-stage flex w-full justify-center overflow-hidden">
+      <NavBarApplyDocPreview />
     </div>
   );
 }

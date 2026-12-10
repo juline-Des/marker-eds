@@ -133,6 +133,7 @@ export function ComponentDocLayout({
   usageSnippetOverride,
   snippetOmitKeys,
   customizeGridClassName,
+  docClassName,
   renderPreview,
 }: {
   componentTag: string;
@@ -149,6 +150,7 @@ export function ComponentDocLayout({
   usageSnippetOverride?: string;
   snippetOmitKeys?: string[];
   customizeGridClassName?: string;
+  docClassName?: string;
   renderPreview: (state: Record<string, unknown>) => React.ReactNode;
 }) {
   const [viewMode, setViewMode] = useState<"preview" | "code">("preview");
@@ -196,7 +198,11 @@ export function ComponentDocLayout({
 
   return (
     <article
-      className={cn("component-doc", compactPreview && "component-doc--compact-preview")}
+      className={cn(
+        "component-doc",
+        compactPreview && "component-doc--compact-preview",
+        docClassName,
+      )}
     >
       <div className="component-doc__preview-stage">
         <div className="component-doc__preview-shell">

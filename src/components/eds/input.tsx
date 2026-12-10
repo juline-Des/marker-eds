@@ -42,6 +42,10 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> &
     showMax?: boolean;
     maxLabel?: string;
     onMax?: () => void;
+    /** Docs / preset showcase: render "+" before Max label. */
+    maxLeadingPlus?: boolean;
+    /** Static doc rows: fake text caret after the input value. */
+    docShowCaret?: boolean;
     leadingIcon?: React.ReactNode;
     widthMode?: "fixed" | "full" | "adaptive";
   };
@@ -73,6 +77,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       showMax,
       maxLabel = "Max",
       onMax,
+      maxLeadingPlus,
+      docShowCaret,
       leadingIcon,
       disabled,
       placeholder,
@@ -121,9 +127,20 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           defaultValue={defaultValue}
           placeholder={resolvedPlaceholder}
           inputMode={isAmount ? "decimal" : props.inputMode}
-          className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[var(--text-tertiary)] disabled:cursor-not-allowed"
+          className={cn(
+            "min-w-0 flex-1 bg-transparent outline-none placeholder:text-[var(--text-tertiary)] disabled:cursor-not-allowed",
+            docShowCaret && "w-auto flex-none",
+          )}
           {...props}
         />
+        {docShowCaret && !disabled ? (
+          <span
+            className="shrink-0 font-light leading-none text-[var(--text-primary)]"
+            aria-hidden
+          >
+            |
+          </span>
+        ) : null}
         {isAmount && unit && hasValue ? (
           <span className="shrink-0 text-[var(--text-secondary)]">{unit}</span>
         ) : null}
@@ -134,10 +151,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           <button
             type="button"
             onClick={onClear}
-            className="rounded-full p-0.5 text-[var(--text-tertiary)] hover:bg-[var(--event-hover)] hover:text-[var(--text-secondary)]"
+            className="eds-input-clear-btn flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--box-fill-subtle)] text-[var(--text-secondary)] hover:bg-[var(--event-hover)]"
             aria-label="清除"
           >
-            <X className="size-3.5" />
+            <X className="size-3" strokeWidth={2.5} />
           </button>
         ) : null}
         {showMax && !disabled ? (
@@ -149,7 +166,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             onClick={onMax}
             className="shrink-0"
           >
-            {maxLabel}
+            {maxLeadingPlus ? (
+              <>
+                <span aria-hidden className="font-medium">
+                  +
+                </span>
+                {maxLabel}
+              </>
+            ) : (
+              maxLabel
+            )}
           </Button>
         ) : null}
       </div>
