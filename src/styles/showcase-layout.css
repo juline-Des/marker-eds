@@ -2,14 +2,14 @@
 
 .showcase-shell {
   --showcase-sidebar-width: 240px;
-  /* eds-desktop showcase shell — brand green, independent of content data-theme */
-  --eds-brand: #006d41;
+  /* Showcase chrome only — historical cregis / eds-match blue (not global --eds-brand) */
+  --showcase-sidebar-bg: var(--eds-match, #003a6d);
 
   display: grid;
   grid-template-columns: var(--showcase-sidebar-width) minmax(0, 1fr);
   height: 100dvh;
   overflow: hidden;
-  background: var(--eds-brand);
+  background: var(--showcase-sidebar-bg);
   font-family: var(--eds-family-sans, var(--eds-font-family));
   color: var(--eds-same-white, #ffffff);
 }
@@ -20,7 +20,7 @@
   --text-same-white-primary: var(--eds-same-white);
   --text-same-white-secondary: color-mix(in srgb, var(--eds-same-white) 60%, transparent);
   --material-same-white-quaternary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
-  /* Semi-transparent pills on brand green (eds-desktop ShowcaseNav) */
+  /* Semi-transparent pills on showcase blue chrome (eds-desktop ShowcaseNav) */
   --event-hover: color-mix(in srgb, var(--eds-same-black, #020304) 7%, transparent);
   --event-focus: color-mix(in srgb, var(--eds-same-black, #020304) 12%, transparent);
   --event-hover-light: color-mix(in srgb, var(--eds-same-white) 15%, transparent);
@@ -249,7 +249,8 @@
   border-radius: var(--radius-full);
   background: transparent;
   color: var(--text-same-white-primary) !important;
-  font: inherit;
+  font-size: var(--eds-footnote-size, 12px);
+  line-height: var(--eds-footnote-line-height, 16px);
   font-weight: var(--weight-medium, 500);
   text-align: left;
   cursor: pointer;
@@ -335,7 +336,11 @@
   border-radius: var(--radius-md);
   border: var(--stroke-sm, 1px) solid
     color-mix(in srgb, var(--eds-same-white) 22%, transparent);
-  background: color-mix(in srgb, var(--eds-brand) 92%, var(--eds-same-black) 8%);
+  background: color-mix(
+    in srgb,
+    var(--showcase-sidebar-bg) 92%,
+    var(--eds-same-black) 8%
+  );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 var(--spacing-2, var(--scale-2)) var(--spacing-6, var(--scale-6))
