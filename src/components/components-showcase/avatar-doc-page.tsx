@@ -46,7 +46,7 @@ const customizeControls: DocCustomizeControl[] = [
     options: [
       { value: "eds-avatar-0", label: "eds-avatar-0" },
       { value: "web3-avatar-1", label: "web3-avatar-1" },
-      { value: "eds-application-21", label: "eds-application-21" },
+      { value: "eds-application-Remittance", label: "eds-application-Remittance" },
       { value: "eds-business-8", label: "eds-business-8" },
     ],
   },
@@ -58,7 +58,7 @@ const propRows: DocPropRow[] = [
     type: "string",
     defaultValue: "—",
     description:
-      "Figma AJ 页主组件 / 实例名（如 eds-avatar-0、web3-avatar-1、eds-application-21）；与 public/eds 下 SVG 文件名一致（不含 .svg）。",
+      "Figma AJ 页主组件 / 实例名（如 eds-avatar-0、web3-avatar-1、eds-application-Remittance）；与 public/eds 下 SVG 文件名一致（不含 .svg）。",
   },
   {
     name: "size",

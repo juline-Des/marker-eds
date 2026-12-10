@@ -37,9 +37,12 @@
       "name": "Application",
       "figmaNodeId": "35:1611",
       "items": [
-        { "name": "eds-application-21", "description": "应用、CSPN" },
-        { "name": "eds-application-22", "description": "应用、CSPN" },
-        { "name": "eds-application-5", "description": "应用头像" }
+        { "name": "eds-application-Remittance", "description": "应用头像、Remittance" },
+        { "name": "eds-application-22", "description": "应用头像" },
+        { "name": "eds-application-5", "description": "应用头像" },
+        { "name": "eds-application-swap", "description": "应用头像、Swap" },
+        { "name": "eds-application-Earn", "description": "应用头像、Earn" },
+        { "name": "eds-application-CSPN", "description": "应用头像、CSPN" }
       ]
     },
     {
