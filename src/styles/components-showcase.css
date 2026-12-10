@@ -124,3 +124,114 @@
   color: var(--text-secondary);
   font: var(--text-body-md);
 }
+
+/* Components page anchors — parity with eds-desktop ComponentsPageAnchors */
+.components-page-anchors {
+  position: sticky;
+  top: var(--scale-4);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-4);
+  width: max-content;
+  min-width: 192px;
+  max-width: 100%;
+}
+
+.components-page-anchors__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-05);
+}
+
+.components-page-anchors__heading {
+  padding-inline: var(--scale-4);
+  color: var(--text-secondary);
+  font-size: var(--eds-footnote-size, 12px);
+  font-weight: 600;
+  line-height: var(--eds-footnote-line-height, 16px);
+}
+
+.components-page-anchors__nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: var(--scale-05);
+}
+
+.components-page-anchors__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  border: var(--stroke-xs, 1px) solid var(--stroke-outline);
+  border-radius: var(--radius-full);
+  background-color: var(--eds-page);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .components-page-anchors__indicator {
+    transition: opacity 150ms ease;
+  }
+}
+
+.components-page-anchors__indicator--visible {
+  opacity: 1;
+}
+
+.components-page-anchors__link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--scale-8);
+  padding-block: var(--scale-2);
+  padding-inline: var(--scale-4);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: var(--eds-footnote-size, 12px);
+  line-height: var(--eds-footnote-line-height, 16px);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.components-page-anchors__link:hover {
+  background-color: var(--event-hover);
+  color: var(--text-primary);
+}
+
+.components-page-anchors__link--scene {
+  align-items: flex-start;
+  white-space: normal;
+}
+
+.components-page-anchors__link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-025, 2px);
+}
+
+.components-page-anchors__link-secondary {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.components-page-anchors__link--active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.components-page-anchors__link--active:hover {
+  background-color: transparent;
+  color: var(--text-primary);
+}

@@ -1,9 +1,24 @@
+import {
+  catalogBody,
+  catalogFamilyBodyAndScenes,
+} from "./catalog-helpers";
+
+export type CatalogChildItem = {
+  id: string;
+  label: string;
+  navSection?: boolean;
+  navParent?: string;
+  pageSlug?: string;
+  standalonePage?: boolean;
+};
+
 export type ComponentCatalogItem = {
   slug: string;
   label: string;
   labelEn?: string;
   description?: string;
   status: "implemented" | "planned";
+  children?: CatalogChildItem[];
 };
 
 export type ComponentCatalogGroup = {
@@ -73,8 +88,18 @@ export const componentCatalog: ComponentCatalogSection[] = [
           {
             slug: "input",
             label: "Input",
-            description: "文本输入与 Search。",
+            description: "文本与金额输入框，支持清空、单位与 Max 操作。",
             status: "implemented",
+            children: catalogFamilyBodyAndScenes(
+              catalogBody("input-input", "Input", "input-input"),
+              "input-scenes",
+              [
+                { id: "input-combo-input", label: "标准组合" },
+                { id: "input-verify-input", label: "验证码" },
+                { id: "input-search", label: "搜索框" },
+                { id: "input-amount-input", label: "金额输入" },
+              ],
+            ),
           },
           planned("textarea", "Textarea"),
           planned("upload", "Upload"),
