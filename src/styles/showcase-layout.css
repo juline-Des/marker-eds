@@ -119,6 +119,8 @@
   border-radius: var(--radius-full);
   background: transparent;
   color: var(--text-same-white-primary) !important;
+  font-size: var(--eds-footnote-size, 12px);
+  line-height: var(--eds-footnote-line-height, 16px);
   font-weight: var(--weight-medium, 500);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
