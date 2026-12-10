@@ -5,7 +5,7 @@
     "fiat": "AK- Fiat Currency",
     "avatar": "AJ - Avatar"
   },
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "names": [
     "cds-floder-add",
     "cds-user-me-set",
@@ -35,9 +35,12 @@
     "eds-api-color-light",
     "eds-app-ecology",
     "eds-app-ecology-fill",
-    "eds-application-21",
-    "eds-application-22",
     "eds-application-5",
+    "eds-application-22",
+    "eds-application-CSPN",
+    "eds-application-Earn",
+    "eds-application-Remittance",
+    "eds-application-swap",
     "eds-arrow-callback",
     "eds-arrow-deposit",
     "eds-arrow-down",
