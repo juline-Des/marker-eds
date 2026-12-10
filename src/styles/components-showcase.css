@@ -68,6 +68,33 @@
   object-fit: contain;
 }
 
+.components-gallery__avatar-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10, var(--scale-10));
+}
+
+.components-gallery__avatar-section-meta {
+  margin: calc(-1 * var(--spacing-2, var(--scale-2))) 0 var(--spacing-4, var(--scale-4));
+  font-size: var(--eds-footnote-size, 12px);
+  line-height: var(--eds-footnote-line-height, 16px);
+  color: var(--text-secondary);
+}
+
+.components-gallery__avatar-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-2xl, var(--scale-10));
+  height: var(--avatar-2xl, var(--scale-10));
+}
+
+.components-gallery__avatar-desc {
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.35;
+}
+
 .components-gallery__kind-tag {
   position: absolute;
   top: var(--spacing-1, var(--scale-1));

@@ -9,6 +9,7 @@ export {
   type DividerProps,
   type DividerType,
 } from "./divider";
+export { Avatar, type AvatarProps, type AvatarSize } from "./avatar";
 export {
   ThemeProvider,
   useEdsTheme,

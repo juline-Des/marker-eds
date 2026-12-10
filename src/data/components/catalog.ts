@@ -49,8 +49,8 @@ export const componentCatalog: ComponentCatalogSection[] = [
       {
         slug: "avatar",
         label: "Avatar",
-        description: "用户头像 · AJ。",
-        status: "planned",
+        description: "用户 / 应用 / 业务头像资产 · AJ。",
+        status: "implemented",
       },
       {
         slug: "divider",
