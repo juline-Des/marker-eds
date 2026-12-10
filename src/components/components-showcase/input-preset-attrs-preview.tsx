@@ -16,7 +16,7 @@ function PresetRow({
 }) {
   return (
     <div className={cn("input-preset-attrs__row flex flex-col gap-2", className)}>
-      <p className="input-preset-attrs__row-title m-0 text-[15px] font-semibold leading-[22px] text-[var(--text-primary)]">
+      <p className="input-preset-attrs__row-title m-0">
         {title}
       </p>
       {children}
@@ -30,7 +30,7 @@ export function InputPresetAttrsPreview() {
       className="input-preset-attrs w-full max-w-[520px] rounded-[var(--radius-md)] bg-[var(--eds-popup)] px-6 py-5"
       data-name="预置属性"
     >
-      <p className="input-preset-attrs__section-label m-0 mb-5 text-[13px] leading-[18px] text-[var(--text-tertiary)]">
+      <p className="input-preset-attrs__section-label m-0 mb-5">
         预置属性
       </p>
       <div className="flex flex-col gap-6">

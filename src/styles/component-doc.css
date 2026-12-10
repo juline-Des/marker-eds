@@ -25,7 +25,14 @@
 }
 
 .input-preset-attrs__section-label {
+  font: var(--text-body-sm);
   font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.input-preset-attrs__row-title {
+  font: var(--text-body-sm);
+  color: var(--text-secondary);
 }
 
 .component-doc__navbar-apply-stage {
@@ -54,9 +61,61 @@
 }
 
 .component-doc__navbar-apply-col--wide .cregis-nav-module-label-text {
-  max-width: 186px;
-  font-size: 12px;
-  line-height: 16px;
+  max-width: calc(var(--eds-nav-bar-width) - var(--spacing-2));
+  font-size: var(--bar-size);
+  line-height: var(--bar-line-height);
+}
+
+/* Doc preview only: icon over label, centered in column (Apply_NavBar@Cregis). */
+.component-doc__navbar-apply-col.cregis-nav-root {
+  align-items: center;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-corporation,
+.component-doc__navbar-apply-col .cregis-nav-module-region,
+.component-doc__navbar-apply-col .cregis-nav-individuals {
+  align-items: center;
+  width: 100%;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-module-content {
+  align-items: center;
+  width: 100%;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-module-item {
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-module-icon-host {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  width: 100%;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-module-label-text {
+  align-self: center;
+  width: 100%;
+  max-width: 100%;
+  padding-inline: var(--spacing-1);
+  box-sizing: border-box;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-module-region-divider,
+.component-doc__navbar-apply-col .cregis-nav-individuals-divider {
+  align-self: center;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-bottom-icons {
+  align-items: center;
+  width: 100%;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-avatar-host {
+  align-self: center;
 }
 
 .component-doc--navbar-apply-preview {
