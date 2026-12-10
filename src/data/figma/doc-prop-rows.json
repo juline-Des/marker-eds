@@ -1,0 +1,122 @@
+{
+  "textareaPropRows": [
+    {
+      "name": "modelValue",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "受控文本。"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "'请输入'",
+      "description": "占位文案。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "是否禁用。"
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "是否只读。"
+    },
+    {
+      "name": "widthMode",
+      "type": "'fixed' | 'full'",
+      "defaultValue": "'fixed'",
+      "description": "宽度模式。"
+    },
+    {
+      "name": "pasteLabel",
+      "type": "string",
+      "defaultValue": "'Paste'",
+      "description": "Paste 链接文案；中文传「粘贴」。"
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "defaultValue": "'Clear'",
+      "description": "Clear 链接文案；中文传「清空」。"
+    }
+  ],
+  "containerPropRows": [
+    {
+      "name": "pageBg",
+      "type": "'none' | 'right' | 'center'",
+      "defaultValue": "'none'",
+      "description": "Container-Page BG 装饰条位置。"
+    }
+  ],
+  "navBarPropRows": [
+    {
+      "name": "wide",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "false → 74px（scale-18 + scale-05）；true → 210px（scale-50 + scale-2-5）。Showcase 文档预览默认 false。"
+    },
+    {
+      "name": "split",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Corporation 与 Module 区之间 Page Divider。Figma Split。"
+    },
+    {
+      "name": "showSystemButtons",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "顶栏系统按钮（交通灯）。"
+    },
+    {
+      "name": "showDivider",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "导航右侧 Module Divider（vertical）；不占导航 74px 宽度，显示时总宽 = 导航 + 线宽。"
+    },
+    {
+      "name": "moduleCount",
+      "type": "number",
+      "defaultValue": "-",
+      "description": "声明式：模块数量；与 moduleLabelN / moduleIconN / moduleFocusIconN 配套。有 default slot 时忽略。"
+    },
+    {
+      "name": "moduleLabelN / moduleIconN / moduleFocusIconN",
+      "type": "string",
+      "defaultValue": "-",
+      "description": "声明式：第 N 个模块（N=1…20）。"
+    },
+    {
+      "name": "appEntryLabelN / appEntryIconN / appEntryFocusIconN",
+      "type": "string",
+      "defaultValue": "-",
+      "description": "声明式：应用入口（N=1…20）；有 appEntryLabel 时自动插入 Navigator Divider。"
+    },
+    {
+      "name": "corporationLabel",
+      "type": "string",
+      "defaultValue": "'G'",
+      "description": "74px 模式下 Logo 内单字；210px 模式下取 corporationTitle 首字母。"
+    },
+    {
+      "name": "corporationTitle",
+      "type": "string",
+      "defaultValue": "-",
+      "description": "wide 模式下企业名称（Body Medium Strong）；Logo 内字母取其首字。"
+    },
+    {
+      "name": "corporationSubtitle",
+      "type": "string",
+      "defaultValue": "-",
+      "description": "wide 模式下版本文案（Footnote Strong / tertiary）。"
+    },
+    {
+      "name": "avatarInitials",
+      "type": "string",
+      "defaultValue": "'N'",
+      "description": "声明式且无 #avatar slot 时的头像缩写。"
+    }
+  ]
+}

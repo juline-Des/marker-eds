@@ -101,7 +101,11 @@ export const componentCatalog: ComponentCatalogSection[] = [
               ],
             ),
           },
-          planned("textarea", "Textarea"),
+          {
+            ...planned("textarea", "Textarea"),
+            description: "多行文本输入，支持粘贴与清空。",
+            status: "implemented",
+          },
           planned("upload", "Upload"),
         ],
       },
@@ -195,7 +199,11 @@ export const componentCatalog: ComponentCatalogSection[] = [
         label: "导航",
         labelEn: "Navigation",
         items: [
-          planned("nav-bar", "NavBar"),
+          {
+            ...planned("nav-bar", "NavBar"),
+            description: "桌面端水平导航条。",
+            status: "implemented",
+          },
           planned("module-menu", "ModuleMenu"),
         ],
       },
@@ -230,7 +238,11 @@ export const componentCatalog: ComponentCatalogSection[] = [
     label: "模板",
     labelEn: "Templates",
     items: [
-      planned("container", "Container"),
+      {
+        ...planned("container", "Container"),
+        description: "标准内容宽度页面容器。",
+        status: "implemented",
+      },
       {
         slug: "layout",
         label: "Layout",

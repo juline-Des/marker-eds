@@ -174,6 +174,16 @@
   gap: var(--scale-4);
 }
 
+.component-doc__customize-grid--cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .component-doc__customize-grid--cols-5 {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
 .component-doc__field {
   display: flex;
   flex-direction: column;

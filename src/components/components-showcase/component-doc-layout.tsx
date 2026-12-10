@@ -132,6 +132,7 @@ export function ComponentDocLayout({
   onResetPreview,
   usageSnippetOverride,
   snippetOmitKeys,
+  customizeGridClassName,
   renderPreview,
 }: {
   componentTag: string;
@@ -147,6 +148,7 @@ export function ComponentDocLayout({
   onResetPreview?: () => void;
   usageSnippetOverride?: string;
   snippetOmitKeys?: string[];
+  customizeGridClassName?: string;
   renderPreview: (state: Record<string, unknown>) => React.ReactNode;
 }) {
   const [viewMode, setViewMode] = useState<"preview" | "code">("preview");
@@ -239,7 +241,7 @@ export function ComponentDocLayout({
 
       <section className="component-doc__customize">
         <h2 className="component-doc__customize-title">定制</h2>
-        <div className="component-doc__customize-grid">
+        <div className={cn("component-doc__customize-grid", customizeGridClassName)}>
           {visibleControls.map((control) => (
             <div key={control.key} className="component-doc__field">
               <span className="component-doc__field-label">{control.label}</span>

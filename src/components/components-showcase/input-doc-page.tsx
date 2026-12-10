@@ -168,6 +168,7 @@ export function InputDocPage() {
         compactPreview
         onResetPreview={resetHero}
         snippetOmitKeys={["interaction", "fixedWidth", "overflowFeedback"]}
+        customizeGridClassName="component-doc__customize-grid--cols-5"
         previewHostClassName="flex w-full items-center justify-center"
         renderPreview={(state) => (
           <InputDocPreviewBody

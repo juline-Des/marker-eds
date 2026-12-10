@@ -18,6 +18,11 @@ import {
 } from "./molecule-docs";
 import { DividerDocPage } from "./divider-doc-page";
 import { AvatarDoc } from "./avatar-doc";
+import {
+  ContainerDocPage,
+  NavBarDocPage,
+  TextareaDocPage,
+} from "./figma-template-doc-pages";
 
 export function ComponentDetail({ slug }: { slug: string }) {
   const childPage = findCatalogChildPage(slug);
@@ -47,6 +52,12 @@ export function ComponentDetail({ slug }: { slug: string }) {
       return <DividerDocPage />;
     case "avatar":
       return <AvatarDoc />;
+    case "textarea":
+      return <TextareaDocPage />;
+    case "nav-bar":
+      return <NavBarDocPage />;
+    case "container":
+      return <ContainerDocPage />;
     case "layout":
       return (
         <PlaceholderDocPage

@@ -23,6 +23,7 @@ export const customizeDefaults = {
   maxLabel: "Max",
 } as const;
 
+/** 定制区字段顺序与 BA · Input 文档画板一致（首行 5 列）。 */
 export const customizeControls: DocCustomizeControl[] = [
   {
     kind: "select",
@@ -68,6 +69,7 @@ export const customizeControls: DocCustomizeControl[] = [
       { value: "full", label: "全宽" },
     ],
   },
+  { kind: "text", key: "placeholder", label: "占位符" },
   {
     kind: "text",
     key: "fixedWidth",
@@ -75,7 +77,6 @@ export const customizeControls: DocCustomizeControl[] = [
     placeholder: "319 或 319px",
     visibleWhen: (s) => s.widthMode === "fixed",
   },
-  { kind: "text", key: "placeholder", label: "占位符" },
   { kind: "text", key: "unit", label: "单位" },
   {
     kind: "boolean",
