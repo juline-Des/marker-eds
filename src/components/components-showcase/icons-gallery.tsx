@@ -27,9 +27,7 @@ export function IconsGallery({
 
   return (
     <section id="icons-gallery" className="tokens-showcase__section scroll-mt-28">
-      {filtered.length === 0 ? (
-        <p className="components-gallery__empty">没有匹配的图标。</p>
-      ) : (
+      {filtered.length > 0 ? (
         <div className="components-gallery__icon-grid">
           {filtered.map((name) => (
             <div key={name} className="components-gallery__icon-cell">
@@ -38,7 +36,7 @@ export function IconsGallery({
             </div>
           ))}
         </div>
-      )}
+      ) : null}
     </section>
   );
 }

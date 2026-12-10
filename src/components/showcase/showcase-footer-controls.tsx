@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { EdsMode } from "@/components/eds/theme-provider";
+import { Button } from "@/components/eds/button";
 import { Input } from "@/components/eds/input";
 import {
   SHOWCASE_LOCALE_CATALOG,
@@ -28,28 +29,19 @@ export function ShowcaseFooterControls({
   return (
     <div className="showcase-sidebar-footer__row">
       <div className="showcase-sidebar-footer__col">
-        <span className="showcase-theme-footer__label" id="showcase-footer-theme">
-          {copy.themeLabel}
-        </span>
-        <button
+        <Button
           type="button"
-          className="showcase-footer-pill"
-          aria-labelledby="showcase-footer-theme"
+          className="showcase-footer-control-btn !text-[var(--eds-same-white)]"
+          tone="sameWhite"
+          variant="outline"
+          size="md"
           onClick={() => setMode(mode === "light" ? "dark" : "light")}
         >
           {themeToggleLabel(copy, mode)}
-        </button>
+        </Button>
       </div>
       <div className="showcase-sidebar-footer__col showcase-footer-locale">
-        <span className="showcase-theme-footer__label" id="showcase-footer-locale">
-          {copy.localeLabel}
-        </span>
-        <LocalePopover
-          locale={locale}
-          setLocale={setLocale}
-          copy={copy}
-          labelledBy="showcase-footer-locale"
-        />
+        <LocalePopover locale={locale} setLocale={setLocale} copy={copy} />
       </div>
     </div>
   );
@@ -59,12 +51,10 @@ function LocalePopover({
   locale,
   setLocale,
   copy,
-  labelledBy,
 }: {
   locale: ShowcaseLocale;
   setLocale: (l: ShowcaseLocale) => void;
   copy: ShowcaseCopy;
-  labelledBy: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -107,20 +97,29 @@ function LocalePopover({
 
   return (
     <div className="showcase-footer-locale__root" ref={rootRef}>
-      <button
+      <Button
         type="button"
-        className={cn("showcase-footer-pill", open && "showcase-footer-pill--open")}
-        aria-labelledby={labelledBy}
+        className={cn(
+          "showcase-footer-control-btn !text-[var(--eds-same-white)]",
+          open && "ring-1 ring-white/30",
+        )}
+        tone="sameWhite"
+        variant="outline"
+        size="md"
+        aria-label={copy.localeLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((v) => !v)}
       >
         <span>{active?.shortCode ?? "CN"}</span>
-      </button>
+      </Button>
 
       {open ? (
-        <div className="showcase-footer-locale__panel motion-ease is-paint-fade" role="presentation">
+        <div
+          className="showcase-footer-locale__panel motion-ease is-paint-fade"
+          role="presentation"
+        >
           <div className="showcase-footer-locale__search">
             <Input
               size="sm"
@@ -134,7 +133,12 @@ function LocalePopover({
               aria-label={copy.localeSearchPlaceholder}
             />
           </div>
-          <ul className="showcase-footer-locale__list" role="listbox" id={listId} aria-label={copy.localeLabel}>
+          <ul
+            className="showcase-footer-locale__list"
+            role="listbox"
+            id={listId}
+            aria-label={copy.localeLabel}
+          >
             {filtered.map((entry) => (
               <li key={entry.id} role="none">
                 <button

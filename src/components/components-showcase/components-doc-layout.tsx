@@ -9,12 +9,14 @@ export function ComponentsDocLayout({
   lead,
   afterTitle,
   afterLead,
+  compactHeader,
   children,
 }: {
   title: string;
   lead?: string;
   afterTitle?: React.ReactNode;
   afterLead?: React.ReactNode;
+  compactHeader?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -24,6 +26,7 @@ export function ComponentsDocLayout({
         lead={lead}
         afterTitle={afterTitle}
         afterLead={afterLead}
+        compactHeader={compactHeader}
       />
       {children}
     </div>

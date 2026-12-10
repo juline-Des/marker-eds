@@ -16,6 +16,9 @@ const STORAGE_KEY = "marker-eds-showcase-locale";
 export type ShowcaseCopy = {
   navComponents: string;
   navTokens: string;
+  navAnimations: string;
+  navPatterns: string;
+  navWorkflows: string;
   themeLabel: string;
   localeLabel: string;
   localeZh: string;
@@ -24,6 +27,7 @@ export type ShowcaseCopy = {
   localeSearchPlaceholder: string;
   themeLight: string;
   themeDark: string;
+  brandTitle: string;
   brandSub: string;
   componentsTitle: string;
   componentsLead: string;
@@ -34,7 +38,10 @@ export type ShowcaseCopy = {
 
 const COPY_ZH: ShowcaseCopy = {
   navComponents: "组件",
-  navTokens: "令牌",
+  navTokens: "设计令牌",
+  navAnimations: "动画",
+  navPatterns: "模式",
+  navWorkflows: "工作流",
   themeLabel: "主题",
   localeLabel: "语言",
   localeZh: "中文",
@@ -43,7 +50,8 @@ const COPY_ZH: ShowcaseCopy = {
   localeSearchPlaceholder: "搜索",
   themeLight: "浅色",
   themeDark: "深色",
-  brandSub: "@Desktop",
+  brandTitle: "Marker System",
+  brandSub: "（Desktop-zhu）",
   componentsTitle: "组件",
   componentsLead: "Marker System（Desktop）组件文档，侧栏与 eds-desktop 组件库结构一致。",
   tokensTitle: "Tokens",
@@ -54,6 +62,9 @@ const COPY_ZH: ShowcaseCopy = {
 const COPY_EN: ShowcaseCopy = {
   navComponents: "Components",
   navTokens: "Tokens",
+  navAnimations: "Animations",
+  navPatterns: "Patterns",
+  navWorkflows: "Workflows",
   themeLabel: "Theme",
   localeLabel: "Language",
   localeZh: "中文",
@@ -62,7 +73,8 @@ const COPY_EN: ShowcaseCopy = {
   localeSearchPlaceholder: "Search",
   themeLight: "Light",
   themeDark: "Dark",
-  brandSub: "@Desktop",
+  brandTitle: "Marker System",
+  brandSub: "(Desktop-zhu)",
   componentsTitle: "Components",
   componentsLead:
     "Marker System (Desktop) component docs — structure aligned with eds-desktop.",

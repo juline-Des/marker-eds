@@ -88,6 +88,12 @@ const buttonVariants = cva(
           "bg-[var(--eds-same-white)] text-[var(--eds-same-black)] hover:brightness-[0.97] active:brightness-[0.94] disabled:opacity-50",
       },
       {
+        tone: "sameWhite",
+        variant: "outline",
+        className:
+          "border-[var(--stroke-sm)] border-[color-mix(in_srgb,var(--eds-same-white)_32%,transparent)] text-[var(--eds-same-white)] hover:bg-[color-mix(in_srgb,var(--eds-same-white)_8%,transparent)] active:bg-[color-mix(in_srgb,var(--eds-same-white)_16%,transparent)] disabled:opacity-50",
+      },
+      {
         tone: "decor",
         variant: "solid",
         className:

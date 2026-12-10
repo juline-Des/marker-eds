@@ -23,8 +23,12 @@
   gap: var(--scale-2);
   margin: calc(-1 * var(--scale-4)) 0 0;
   padding-top: var(--scale-4);
-  padding-bottom: var(--scale-05);
+  padding-bottom: var(--scale-4);
   background: var(--eds-page);
+}
+
+.tokens-showcase__header--compact-doc::after {
+  display: none;
 }
 
 .tokens-showcase__header::after {

@@ -8,11 +8,13 @@ export function ShowcasePageHeader({
   lead,
   afterTitle,
   afterLead,
+  compactHeader,
 }: {
   title: string;
   lead?: React.ReactNode;
   afterTitle?: React.ReactNode;
   afterLead?: React.ReactNode;
+  compactHeader?: boolean;
 }) {
   const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -41,6 +43,7 @@ export function ShowcasePageHeader({
       ref={headerRef}
       className={cn(
         "tokens-showcase__header",
+        compactHeader && "tokens-showcase__header--compact-doc",
         scrolled && "tokens-showcase__header--scrolled",
       )}
     >

@@ -26,10 +26,15 @@ export type ComponentsSidebarSection = {
   groups?: ComponentsSidebarGroup[];
 };
 
-function mapItem(item: ComponentCatalogItem): ComponentsSidebarFamily {
+function mapItem(
+  item: ComponentCatalogItem,
+  locale: ShowcaseLocale,
+): ComponentsSidebarFamily {
+  const label =
+    !isZhFamilyLocale(locale) && item.labelEn ? item.labelEn : item.label;
   return {
     id: item.slug,
-    label: item.label,
+    label,
     href: componentHref(item.slug),
   };
 }
@@ -46,8 +51,9 @@ export function buildComponentsSidebarSections(
         label,
         groups: section.groups.map((group) => ({
           id: group.id,
-          label: group.label,
-          families: group.items.map(mapItem),
+          label:
+            isZhFamilyLocale(locale) || !group.labelEn ? group.label : group.labelEn,
+          families: group.items.map((item) => mapItem(item, locale)),
         })),
       };
     }
@@ -55,7 +61,7 @@ export function buildComponentsSidebarSections(
     return {
       id: section.id,
       label,
-      families: (section.items ?? []).map(mapItem),
+      families: (section.items ?? []).map((item) => mapItem(item, locale)),
     };
   });
 }
