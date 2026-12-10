@@ -9,6 +9,7 @@ export type ComponentCatalogItem = {
 export type ComponentCatalogGroup = {
   id: string;
   label: string;
+  labelEn?: string;
   items: ComponentCatalogItem[];
 };
 
@@ -19,6 +20,13 @@ export type ComponentCatalogSection = {
   items?: ComponentCatalogItem[];
   groups?: ComponentCatalogGroup[];
 };
+
+const planned = (slug: string, label: string, labelEn?: string): ComponentCatalogItem => ({
+  slug,
+  label,
+  labelEn,
+  status: "planned",
+});
 
 export const componentCatalog: ComponentCatalogSection[] = [
   {
@@ -39,6 +47,12 @@ export const componentCatalog: ComponentCatalogSection[] = [
         status: "implemented",
       },
       {
+        slug: "avatar",
+        label: "Avatar",
+        description: "用户头像 · AJ。",
+        status: "planned",
+      },
+      {
         slug: "divider",
         label: "Divider",
         description: "水平与垂直内容分割线。",
@@ -54,18 +68,22 @@ export const componentCatalog: ComponentCatalogSection[] = [
       {
         id: "molecule-input",
         label: "输入",
+        labelEn: "Input",
         items: [
           {
             slug: "input",
             label: "Input",
-            description: "文本输入与 Search、Textarea。",
+            description: "文本输入与 Search。",
             status: "implemented",
           },
+          planned("textarea", "Textarea"),
+          planned("upload", "Upload"),
         ],
       },
       {
         id: "molecule-output",
         label: "输出",
+        labelEn: "Output",
         items: [
           {
             slug: "button",
@@ -78,18 +96,25 @@ export const componentCatalog: ComponentCatalogSection[] = [
       {
         id: "molecule-toggle",
         label: "切换",
+        labelEn: "Toggle",
         items: [
+          planned("tab", "Tab"),
+          planned("segmented", "Segmented"),
+          planned("checkbox", "Checkbox"),
+          planned("radio", "Radio"),
           {
             slug: "switch",
             label: "Switch",
             description: "开关 · BF。",
             status: "implemented",
           },
+          planned("decide", "Decide"),
         ],
       },
       {
         id: "molecule-tag",
         label: "标记",
+        labelEn: "Tag",
         items: [
           {
             slug: "tag",
@@ -97,6 +122,40 @@ export const componentCatalog: ComponentCatalogSection[] = [
             description: "System 状态标签 · BE。",
             status: "implemented",
           },
+          planned("streamer", "Streamer"),
+        ],
+      },
+      {
+        id: "molecule-overlay",
+        label: "浮层",
+        labelEn: "Overlay",
+        items: [
+          planned("tooltip", "Tooltip"),
+          planned("popover", "Popover"),
+          planned("flotation", "Flotation"),
+          planned("dialog", "Dialog"),
+        ],
+      },
+      {
+        id: "molecule-feedback",
+        label: "反馈",
+        labelEn: "Feedback",
+        items: [
+          planned("toast", "Toast"),
+          planned("message", "Message"),
+          planned("reddot", "Reddot"),
+          planned("end-feedback-card", "EndFeedbackCard"),
+          planned("form-submission", "FormSubmission"),
+        ],
+      },
+      {
+        id: "molecule-progress",
+        label: "进度",
+        labelEn: "Progress",
+        items: [
+          planned("progress", "Progress"),
+          planned("loading", "Loading"),
+          planned("countdown", "Countdown"),
         ],
       },
     ],
@@ -109,29 +168,35 @@ export const componentCatalog: ComponentCatalogSection[] = [
       {
         id: "organism-nav",
         label: "导航",
+        labelEn: "Navigation",
         items: [
-          {
-            slug: "nav-bar",
-            label: "NavBar",
-            status: "planned",
-          },
-          {
-            slug: "module-menu",
-            label: "Module Menu",
-            status: "planned",
-          },
+          planned("nav-bar", "NavBar"),
+          planned("module-menu", "ModuleMenu"),
         ],
       },
       {
         id: "organism-data",
-        label: "数据",
+        label: "数据表",
+        labelEn: "Data",
         items: [
-          {
-            slug: "data-table",
-            label: "Data Table",
-            status: "planned",
-          },
+          planned("tool-bar", "ToolBar"),
+          planned("batch-bar", "BatchBar"),
+          planned("data-list", "DataList"),
+          planned("pagination", "Pagination"),
+          planned("filter", "Filter"),
         ],
+      },
+      {
+        id: "organism-verify",
+        label: "安全",
+        labelEn: "Verify",
+        items: [planned("verify", "Verify")],
+      },
+      {
+        id: "organism-detail",
+        label: "详情",
+        labelEn: "Detail",
+        items: [planned("detail", "Detail")],
       },
     ],
   },
@@ -140,17 +205,15 @@ export const componentCatalog: ComponentCatalogSection[] = [
     label: "模板",
     labelEn: "Templates",
     items: [
+      planned("container", "Container"),
       {
         slug: "layout",
         label: "Layout",
         description: "Layout@Cregis 应用外壳。",
         status: "planned",
       },
-      {
-        slug: "container",
-        label: "Container",
-        status: "planned",
-      },
+      planned("popup", "Popup"),
+      planned("skid", "Skid"),
     ],
   },
 ];
