@@ -13,6 +13,7 @@ import {
   TagDocPage,
 } from "./molecule-docs";
 import { DividerDocPage } from "./divider-doc-page";
+import { AvatarDoc } from "./avatar-doc";
 
 export function ComponentDetail({ slug }: { slug: string }) {
   const entry = findCatalogItem(slug);
@@ -32,6 +33,8 @@ export function ComponentDetail({ slug }: { slug: string }) {
       return <SwitchDocPage />;
     case "divider":
       return <DividerDocPage />;
+    case "avatar":
+      return <AvatarDoc />;
     case "layout":
       return (
         <PlaceholderDocPage

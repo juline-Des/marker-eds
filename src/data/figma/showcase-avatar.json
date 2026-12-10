@@ -1,0 +1,55 @@
+{
+  "source": "Figma mus0EYqhAdkrRaP9BpTv34",
+  "pageNodeId": "35:1531",
+  "pageName": "AJ - Avatar 头像 🕒",
+  "updated": "2026-12-10",
+  "sections": [
+    {
+      "id": "user",
+      "name": "User",
+      "figmaNodeId": "35:1532",
+      "items": [
+        { "name": "eds-avatar-0", "description": "头像、机器人、web3-avatar-0" },
+        { "name": "web3-avatar-1", "description": "头像、web3-avatar-1" },
+        { "name": "web3-avatar-2", "description": "头像、web3-avatar-2" },
+        { "name": "web3-avatar-3", "description": "头像、web3-avatar-3" },
+        { "name": "web3-avatar-4", "description": "头像、web3-avatar-4" },
+        { "name": "web3-avatar-5", "description": "头像、web3-avatar-5" },
+        { "name": "web3-avatar-6", "description": "头像、web3-avatar-6" },
+        { "name": "web3-avatar-7", "description": "头像、web3-avatar-7" },
+        { "name": "web3-avatar-8", "description": "头像、web3-avatar-8" },
+        { "name": "web3-avatar-9", "description": "头像、web3-avatar-9" },
+        { "name": "web3-avatar-10", "description": "头像、web3-avatar-10" },
+        { "name": "web3-avatar-11", "description": "头像、web3-avatar-11" },
+        { "name": "web3-avatar-12", "description": "头像、web3-avatar-12" },
+        { "name": "web3-avatar-13", "description": "头像、web3-avatar-13" },
+        { "name": "web3-avatar-14", "description": "头像、web3-avatar-14" },
+        { "name": "web3-avatar-15", "description": "头像、web3-avatar-15" },
+        { "name": "web3-avatar-16", "description": "头像、web3-avatar-16" },
+        { "name": "web3-avatar-17", "description": "头像、web3-avatar-17" },
+        { "name": "web3-avatar-18", "description": "头像、web3-avatar-18" },
+        { "name": "web3-avatar-19", "description": "头像、web3-avatar-19" },
+        { "name": "web3-avatar-20", "description": "头像、web3-avatar-20" }
+      ]
+    },
+    {
+      "id": "application",
+      "name": "Application",
+      "figmaNodeId": "35:1611",
+      "items": [
+        { "name": "eds-application-21", "description": "应用、CSPN" },
+        { "name": "eds-application-22", "description": "应用、CSPN" },
+        { "name": "eds-application-5", "description": "应用头像" }
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "figmaNodeId": "35:1654",
+      "items": [
+        { "name": "eds-business-8", "description": "头像" },
+        { "name": "eds-business-7", "description": "头像" }
+      ]
+    }
+  ]
+}
