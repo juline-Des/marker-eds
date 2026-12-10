@@ -35,18 +35,35 @@
   height: 100dvh;
   padding: var(--spacing-7, var(--scale-7)) var(--spacing-2-5, var(--scale-2-5))
     var(--spacing-0, 0);
-  color: var(--text-same-white-primary);
+  color: #ffffff;
   overflow: hidden;
   overscroll-behavior: none;
   isolation: isolate;
+}
+
+/* Sidebar chrome: never inherit body --text-primary */
+.showcase-sidebar :where(p, span, a, button) {
+  color: var(--text-same-white-primary);
+}
+
+.showcase-sidebar .showcase-brand__sub,
+.showcase-sidebar .showcase-nav__sub-group-label,
+.showcase-sidebar .showcase-footer-locale__option-secondary {
+  color: var(--text-same-white-secondary) !important;
+  -webkit-text-fill-color: var(--text-same-white-secondary);
 }
 
 .showcase-sidebar .showcase-nav {
   color: var(--text-same-white-primary);
 }
 
-.showcase-sidebar :where(a.showcase-nav__link, a.showcase-nav__sublink) {
+.showcase-sidebar :where(a.showcase-nav__link, a.showcase-nav__sublink, button.showcase-nav__subtoggle) {
   -webkit-text-fill-color: var(--text-same-white-primary);
+}
+
+.showcase-sidebar .showcase-footer-control-btn {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
 }
 
 .showcase-sidebar__scroll {

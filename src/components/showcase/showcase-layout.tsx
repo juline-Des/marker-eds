@@ -35,7 +35,7 @@ export function ShowcaseLayout({ children }: { children: React.ReactNode }) {
         data-showcase-chrome
       >
         <div className="showcase-brand">
-          <p className="showcase-brand__title">EvergreenDesignSystem</p>
+          <p className="showcase-brand__title">{copy.brandTitle}</p>
           <p className="showcase-brand__sub">{copy.brandSub}</p>
         </div>
 

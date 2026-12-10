@@ -27,6 +27,7 @@ export type ShowcaseCopy = {
   localeSearchPlaceholder: string;
   themeLight: string;
   themeDark: string;
+  brandTitle: string;
   brandSub: string;
   componentsTitle: string;
   componentsLead: string;
@@ -49,7 +50,8 @@ const COPY_ZH: ShowcaseCopy = {
   localeSearchPlaceholder: "搜索",
   themeLight: "浅色",
   themeDark: "深色",
-  brandSub: "@Desktop",
+  brandTitle: "Marker System",
+  brandSub: "（Desktop-zhu）",
   componentsTitle: "组件",
   componentsLead: "Marker System（Desktop）组件文档，侧栏与 eds-desktop 组件库结构一致。",
   tokensTitle: "Tokens",
@@ -71,7 +73,8 @@ const COPY_EN: ShowcaseCopy = {
   localeSearchPlaceholder: "Search",
   themeLight: "Light",
   themeDark: "Dark",
-  brandSub: "@Desktop",
+  brandTitle: "Marker System",
+  brandSub: "(Desktop-zhu)",
   componentsTitle: "Components",
   componentsLead:
     "Marker System (Desktop) component docs — structure aligned with eds-desktop.",
