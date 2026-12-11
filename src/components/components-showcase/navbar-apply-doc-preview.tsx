@@ -50,6 +50,35 @@ function ApplicationNavGlyph({ name }: { name: string }) {
   );
 }
 
+function DocNavModuleLabel({
+  label,
+  focused,
+}: {
+  label: string;
+  focused?: boolean;
+}) {
+  const words = label.trim().split(/\s+/);
+  const twoLine = words.length === 2;
+
+  return (
+    <p
+      className={cn(
+        "cregis-nav-module-label-text component-doc__navbar-apply-label",
+        focused && "cregis-nav-module-label-text--active",
+      )}
+    >
+      {twoLine ? (
+        <>
+          <span className="block">{words[0]}</span>
+          <span className="block">{words[1]}</span>
+        </>
+      ) : (
+        label
+      )}
+    </p>
+  );
+}
+
 const CSPN_APP_ENTRY: CregisNavBarModulePreset = {
   label: "CSPN",
   icon: "eds-application-CSPN",
@@ -101,14 +130,7 @@ function DocNavModule({
         </button>
       </div>
       {showLabel ? (
-        <p
-          className={cn(
-            "cregis-nav-module-label-text",
-            focused && "cregis-nav-module-label-text--active",
-          )}
-        >
-          {item.label}
-        </p>
+        <DocNavModuleLabel label={item.label} focused={focused} />
       ) : null}
     </div>
   );
