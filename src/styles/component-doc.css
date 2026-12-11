@@ -36,8 +36,29 @@
 }
 
 .component-doc__navbar-apply-stage {
-  min-height: 360px;
-  max-height: 380px;
+  min-height: 380px;
+  max-height: 420px;
+}
+
+.component-doc__navbar-apply-hint {
+  font: var(--text-body-sm);
+  color: var(--text-tertiary);
+  padding-inline: var(--scale-2);
+}
+
+.component-doc__navbar-apply-col:not(:hover):not(:focus-within)
+  .component-doc__navbar-apply-module-extra {
+  display: none;
+}
+
+.component-doc__navbar-apply-col:hover .component-doc__navbar-apply-module-region,
+.component-doc__navbar-apply-col:focus-within
+  .component-doc__navbar-apply-module-region {
+  overflow-y: auto;
+}
+
+.component-doc__navbar-apply-app-entry.component-doc__navbar-apply-module-extra {
+  align-items: center;
 }
 
 .component-doc__navbar-apply-row {

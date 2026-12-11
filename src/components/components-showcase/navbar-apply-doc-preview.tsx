@@ -60,18 +60,28 @@ function DocNavModule({
   item,
   showLabel,
   appEntry,
+  focused,
+  className,
 }: {
   item: CregisNavBarModulePreset;
   showLabel: boolean;
   appEntry?: boolean;
+  focused?: boolean;
+  className?: string;
 }) {
   return (
-    <div className="cregis-nav-module-item" data-name="NavBar-Module">
+    <div
+      className={cn("cregis-nav-module-item", className)}
+      data-name="NavBar-Module"
+    >
       <div className="cregis-nav-module-icon-host">
         <button
           type="button"
           tabIndex={-1}
-          className="cregis-nav-module-icon-button motion-none"
+          className={cn(
+            "cregis-nav-module-icon-button motion-none",
+            focused && "cregis-nav-module-icon-button--focused",
+          )}
           aria-label={item.label}
         >
           <span
@@ -91,7 +101,14 @@ function DocNavModule({
         </button>
       </div>
       {showLabel ? (
-        <p className="cregis-nav-module-label-text">{item.label}</p>
+        <p
+          className={cn(
+            "cregis-nav-module-label-text",
+            focused && "cregis-nav-module-label-text--active",
+          )}
+        >
+          {item.label}
+        </p>
       ) : null}
     </div>
   );
@@ -118,6 +135,7 @@ function NavBarApplyDocColumn({
       )}
       aria-label="Apply_NavBar@Cregis"
       data-name="Apply_NavBar@Cregis"
+      tabIndex={0}
     >
       <div className="cregis-nav-corporation">
         <div
@@ -133,24 +151,28 @@ function NavBarApplyDocColumn({
         </div>
       </div>
 
-      <div className="cregis-nav-module-region">
+      <div className="cregis-nav-module-region component-doc__navbar-apply-module-region">
         <div className="cregis-nav-module-content">
-          {modules.map((item) => (
+          {modules.map((item, index) => (
             <DocNavModule
               key={item.label}
               item={item}
               showLabel={showModuleLabels}
+              focused={index === 0}
+              className={cn(
+                index > 0 && "component-doc__navbar-apply-module-extra",
+              )}
             />
           ))}
           {cspnEntry ? (
-            <>
+            <div className="component-doc__navbar-apply-module-extra component-doc__navbar-apply-app-entry flex w-full flex-col items-center">
               <div className="cregis-nav-module-region-divider" role="separator" />
               <DocNavModule
                 item={CSPN_APP_ENTRY}
                 showLabel={Boolean(cspnShowLabel)}
                 appEntry
               />
-            </>
+            </div>
           ) : null}
         </div>
       </div>
@@ -185,10 +207,14 @@ function NavBarApplyDocColumn({
 
 export function NavBarApplyDocPreview() {
   return (
-    <div
-      className="component-doc__navbar-apply-row"
-      data-name="Apply_NavBar@Cregis"
-    >
+    <div className="component-doc__navbar-apply-wrap flex w-full flex-col items-center gap-3">
+      <p className="component-doc__navbar-apply-hint m-0 max-w-[640px] text-center">
+        文档预览：默认仅显示首个主导航模块；悬停列展开全部模块（含 CSPN 应用入口）。
+      </p>
+      <div
+        className="component-doc__navbar-apply-row"
+        data-name="Apply_NavBar@Cregis"
+      >
       <NavBarApplyDocColumn
         modules={NAV_MODULES_EN}
         wide
@@ -212,6 +238,7 @@ export function NavBarApplyDocPreview() {
         cspnEntry
         cspnShowLabel
       />
+      </div>
     </div>
   );
 }
