@@ -9,6 +9,14 @@ import {
 } from "@/lib/cregis-nav-bar-preset";
 import { cn } from "@/lib/cn";
 
+/** Figma `56:3559` Apply_NavBar@Cregis — Language × Split variants (72px). */
+const FIGMA_APPLY_COLUMNS = [
+  { language: "ENG" as const, split: false, nodeId: "56:3623" },
+  { language: "ENG" as const, split: true, nodeId: "56:3601" },
+  { language: "CHS" as const, split: false, nodeId: "56:3582" },
+  { language: "CHS" as const, split: true, nodeId: "56:3560" },
+];
+
 const NAV_MODULES_EN: readonly CregisNavBarModulePreset[] = [
   { label: "Wallet", icon: "eds-wallet", focusIcon: "eds-wallet-fill" },
   { label: "Tasks", icon: "eds-circulation", focusIcon: "eds-circulation-fill" },
@@ -36,6 +44,12 @@ const NAV_MODULES_EN: readonly CregisNavBarModulePreset[] = [
   },
 ];
 
+const CSPN_APP_ENTRY: CregisNavBarModulePreset = {
+  label: "CSPN",
+  icon: "eds-application-21",
+  focusIcon: "eds-application-21",
+};
+
 function ApplicationNavGlyph({ name }: { name: string }) {
   if (name in NAV_ICON_MARKUP) {
     return <EdsNavIcon name={name} size="md" appEntry />;
@@ -45,72 +59,30 @@ function ApplicationNavGlyph({ name }: { name: string }) {
     <img
       src={`/eds/icons/${encodeURIComponent(name)}.svg`}
       alt=""
-      className="size-6 max-h-6 max-w-6"
+      className="size-5 max-h-5 max-w-5"
     />
   );
 }
-
-function DocNavModuleLabel({
-  label,
-  focused,
-}: {
-  label: string;
-  focused?: boolean;
-}) {
-  const words = label.trim().split(/\s+/);
-  const twoLine = words.length === 2;
-
-  return (
-    <p
-      className={cn(
-        "cregis-nav-module-label-text component-doc__navbar-apply-label",
-        focused && "cregis-nav-module-label-text--active",
-      )}
-    >
-      {twoLine ? (
-        <>
-          <span className="block">{words[0]}</span>
-          <span className="block">{words[1]}</span>
-        </>
-      ) : (
-        label
-      )}
-    </p>
-  );
-}
-
-const CSPN_APP_ENTRY: CregisNavBarModulePreset = {
-  label: "CSPN",
-  icon: "eds-application-CSPN",
-  focusIcon: "eds-application-CSPN",
-};
 
 function DocNavModule({
   item,
   showLabel,
   appEntry,
-  focused,
-  className,
 }: {
   item: CregisNavBarModulePreset;
   showLabel: boolean;
   appEntry?: boolean;
-  focused?: boolean;
-  className?: string;
 }) {
   return (
     <div
-      className={cn("cregis-nav-module-item", className)}
+      className="component-doc__navbar-apply-module cregis-nav-module-item"
       data-name="NavBar-Module"
     >
       <div className="cregis-nav-module-icon-host">
         <button
           type="button"
           tabIndex={-1}
-          className={cn(
-            "cregis-nav-module-icon-button motion-none",
-            focused && "cregis-nav-module-icon-button--focused",
-          )}
+          className="cregis-nav-module-icon-button motion-none"
           aria-label={item.label}
         >
           <span
@@ -130,36 +102,36 @@ function DocNavModule({
         </button>
       </div>
       {showLabel ? (
-        <DocNavModuleLabel label={item.label} focused={focused} />
+        <p className="cregis-nav-module-label-text component-doc__navbar-apply-label">
+          {item.label}
+        </p>
       ) : null}
     </div>
   );
 }
 
 function NavBarApplyDocColumn({
-  modules,
-  wide,
-  showModuleLabels,
-  cspnEntry,
-  cspnShowLabel,
+  language,
+  split,
+  nodeId,
 }: {
-  modules: readonly CregisNavBarModulePreset[];
-  wide: boolean;
-  showModuleLabels: boolean;
-  cspnEntry?: boolean;
-  cspnShowLabel?: boolean;
+  language: "ENG" | "CHS";
+  split: boolean;
+  nodeId: string;
 }) {
+  const modules =
+    language === "ENG" ? NAV_MODULES_EN : CREGIS_NAV_BAR_MODULES;
+  const variant = `Language=${language}, Split=${split ? "Yes" : "No"}`;
+
   return (
     <nav
-      className={cn(
-        "cregis-nav-root eds-nav-bar component-doc__navbar-apply-col shrink-0",
-        wide && "component-doc__navbar-apply-col--wide",
-      )}
+      className="cregis-nav-root eds-nav-bar component-doc__navbar-apply-col"
       aria-label="Apply_NavBar@Cregis"
       data-name="Apply_NavBar@Cregis"
-      tabIndex={0}
+      data-figma-variant={variant}
+      data-node-id={nodeId}
     >
-      <div className="cregis-nav-corporation">
+      <div className="cregis-nav-corporation component-doc__navbar-apply-corporation">
         <div
           className="cregis-nav-system-buttons eds-nav-bar-system-buttons"
           aria-hidden
@@ -173,35 +145,39 @@ function NavBarApplyDocColumn({
         </div>
       </div>
 
-      <div className="cregis-nav-module-region component-doc__navbar-apply-module-region">
-        <div className="cregis-nav-module-content">
-          {modules.map((item, index) => (
-            <DocNavModule
-              key={item.label}
-              item={item}
-              showLabel={showModuleLabels}
-              focused={index === 0}
-              className={cn(
-                index > 0 && "component-doc__navbar-apply-module-extra",
-              )}
-            />
+      <div
+        className="cregis-nav-module-region component-doc__navbar-apply-module-region"
+        data-name="Module Combo"
+      >
+        <div className="cregis-nav-module-content component-doc__navbar-apply-module-combo">
+          {modules.map((item) => (
+            <DocNavModule key={item.label} item={item} showLabel />
           ))}
-          {cspnEntry ? (
-            <div className="component-doc__navbar-apply-module-extra component-doc__navbar-apply-app-entry flex w-full flex-col items-center">
-              <div className="cregis-nav-module-region-divider" role="separator" />
-              <DocNavModule
-                item={CSPN_APP_ENTRY}
-                showLabel={Boolean(cspnShowLabel)}
-                appEntry
+          {split ? (
+            <>
+              <div
+                className="component-doc__navbar-apply-split-divider cregis-nav-module-region-divider"
+                role="separator"
+                data-name="Divider"
               />
-            </div>
+              <DocNavModule item={CSPN_APP_ENTRY} showLabel appEntry />
+            </>
           ) : null}
         </div>
       </div>
 
-      <div className="cregis-nav-individuals">
-        <div className="cregis-nav-individuals-divider" role="separator" />
-        <div className="cregis-nav-bottom-icons">
+      <div
+        className="cregis-nav-individuals component-doc__navbar-apply-individuals"
+        data-name="Individuals"
+      >
+        {split ? (
+          <div
+            className="cregis-nav-individuals-divider"
+            role="separator"
+            data-name="Divider"
+          />
+        ) : null}
+        <div className="cregis-nav-bottom-icons" data-name="Bottom iCon">
           {CREGIS_NAV_BAR_BOTTOM_UTILITIES.map((utility) => (
             <button
               key={utility.label}
@@ -218,7 +194,11 @@ function NavBarApplyDocColumn({
           ))}
         </div>
         <div className="cregis-nav-avatar-host" data-name="NavBar-Avatar">
-          <span className="cregis-nav-avatar" aria-hidden>
+          <span
+            className="cregis-nav-avatar component-doc__navbar-apply-avatar"
+            data-name="web3-avatar-1"
+            aria-hidden
+          >
             N
           </span>
         </div>
@@ -229,38 +209,19 @@ function NavBarApplyDocColumn({
 
 export function NavBarApplyDocPreview() {
   return (
-    <div className="component-doc__navbar-apply-wrap flex w-full flex-col items-center gap-3">
-      <p className="component-doc__navbar-apply-hint m-0 max-w-[640px] text-center">
-        文档预览：默认仅显示首个主导航模块；悬停列展开全部模块（含 CSPN 应用入口）。
-      </p>
-      <div
-        className="component-doc__navbar-apply-row"
-        data-name="Apply_NavBar@Cregis"
-      >
-      <NavBarApplyDocColumn
-        modules={NAV_MODULES_EN}
-        wide
-        showModuleLabels
-      />
-      <NavBarApplyDocColumn
-        modules={NAV_MODULES_EN}
-        wide
-        showModuleLabels
-        cspnEntry
-      />
-      <NavBarApplyDocColumn
-        modules={CREGIS_NAV_BAR_MODULES}
-        wide
-        showModuleLabels
-      />
-      <NavBarApplyDocColumn
-        modules={CREGIS_NAV_BAR_MODULES}
-        wide={false}
-        showModuleLabels={false}
-        cspnEntry
-        cspnShowLabel
-      />
-      </div>
+    <div
+      className="component-doc__navbar-apply-row"
+      data-name="Apply_NavBar@Cregis"
+      data-figma-parent="56:3559"
+    >
+      {FIGMA_APPLY_COLUMNS.map((col) => (
+        <NavBarApplyDocColumn
+          key={col.nodeId}
+          language={col.language}
+          split={col.split}
+          nodeId={col.nodeId}
+        />
+      ))}
     </div>
   );
 }
