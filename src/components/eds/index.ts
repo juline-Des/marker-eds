@@ -21,12 +21,14 @@ export {
   EdsEndFeedbackCard,
 } from "./feedback";
 export { PopupDetail } from "./popup-detail";
+export { ApplySkidCregis } from "./skid";
 export {
   ModuleDropdown,
   FlotationTrigger,
   FlotationApplyPreview,
   TooltipSurface,
   PopupDialogDetailPreview,
+  ApplyPopupCregisDetail,
 } from "./overlay";
 export {
   ThemeProvider,

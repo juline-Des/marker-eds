@@ -113,3 +113,37 @@
   transform: scale(0.55);
   transform-origin: top center;
 }
+
+/* DC · Apply_Popup@Cregis `66:30161` */
+.eds-popup-apply {
+  position: relative;
+  display: flex;
+  width: 1280px;
+  height: 800px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.eds-popup-apply__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--material-base-primary, #020304) 50%, transparent);
+}
+
+.eds-popup-apply__box {
+  position: relative;
+  z-index: 1;
+  max-height: 620px;
+  max-width: 880px;
+  min-height: 320px;
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: var(--box-page);
+  box-shadow:
+    0 var(--depth-deep) var(--blur-deep) var(--effect-vulvar-shadow),
+    0 0 0 0.5px var(--effect-vulvar-shadow-glow);
+}

@@ -21,8 +21,11 @@ import { AvatarDoc } from "./avatar-doc";
 import {
   ContainerDocPage,
   DataListDocPage,
+  LayoutDocPage,
   NavBarDocPage,
   PaginationDocPage,
+  PopupDocPage,
+  SkidDocPage,
   TextareaDocPage,
 } from "./figma-template-doc-pages";
 import { FIGMA_PENDING_DOCS } from "./figma-bulk-doc-config";
@@ -123,14 +126,11 @@ export function ComponentDetail({ slug }: { slug: string }) {
     case "flotation-slot":
       return <FlotationSlotDocPage />;
     case "layout":
-      return (
-        <PlaceholderDocPage
-          title="Layout"
-          lead={entry?.item.description}
-          demoHref="/cregis-earn"
-          demoLabel="Layout@Cregis 示例（/cregis-earn）"
-        />
-      );
+      return <LayoutDocPage />;
+    case "skid":
+      return <SkidDocPage />;
+    case "popup":
+      return <PopupDocPage />;
     case "input-combo-input":
     case "input-verify-input":
     case "input-search":

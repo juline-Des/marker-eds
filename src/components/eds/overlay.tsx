@@ -2,6 +2,7 @@
 
 import { Tag } from "@/components/eds/tag";
 import { EdsInlineIcon } from "@/components/eds/eds-inline-icon";
+import { PopupDetail } from "@/components/eds/popup-detail";
 import { cn } from "@/lib/cn";
 import "@/styles/eds-overlay.css";
 import "@/styles/eds-popup-detail.css";
@@ -111,6 +112,23 @@ export function PopupDialogDetailPreview({ className }: { className?: string }) 
             Connect to EDS
           </p>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** DC · Apply_Popup@Cregis Uses=Detail `66:30161` — 模板文档 Preview（1280×800 框）。 */
+export function ApplyPopupCregisDetail({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn("eds-popup-apply", className)}
+      data-name="Apply_Popup@Cregis"
+      data-figma-ref="66:30161"
+      data-uses="Detail"
+    >
+      <div className="eds-popup-apply__bg" data-name="Popup-BG." aria-hidden />
+      <div className="eds-popup-apply__box" data-name="Popup-Box">
+        <PopupDetail language="CHS" />
       </div>
     </div>
   );

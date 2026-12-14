@@ -1,0 +1,112 @@
+/* DD · Apply_Skid@Cregis `66:29947` */
+
+.eds-skid {
+  position: relative;
+  width: 352px;
+  height: 800px;
+  overflow: hidden;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--box-page);
+  box-shadow:
+    0 var(--depth-deep, 8px) var(--blur-deep, 48px) var(--effect-vulvar-shadow, rgb(2 3 4 / 25%)),
+    0 0 0 0.5px var(--effect-vulvar-shadow-glow, rgb(2 3 4 / 12%));
+}
+
+.eds-skid__page-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  min-width: 352px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--box-page);
+}
+
+.eds-skid__edge {
+  width: 1px;
+  height: 100%;
+  flex-shrink: 0;
+  background: var(--stroke-divider-module);
+}
+
+.eds-skid__title {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 1px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 var(--radius-md) 0 0;
+}
+
+.eds-skid__heading {
+  display: flex;
+  height: 60px;
+  max-height: 60px;
+  min-height: 60px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-2) 0 var(--spacing-4);
+}
+
+.eds-skid__title-text {
+  margin: 0;
+  font-size: var(--body-size-large);
+  font-weight: 500;
+  line-height: var(--body-line-height-large);
+  color: var(--text-primary);
+}
+
+.eds-skid__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-1) var(--spacing-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: default;
+}
+
+.eds-skid__rule {
+  width: 100%;
+  height: 1px;
+  background: var(--stroke-divider-page);
+}
+
+.eds-skid__slot {
+  position: absolute;
+  inset: 61px 0 61px 1px;
+  overflow: auto;
+}
+
+.eds-skid[data-button="No"] .eds-skid__slot {
+  bottom: 0;
+}
+
+.eds-skid__action {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 1px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding-bottom: var(--spacing-5);
+  border-radius: 0 0 var(--radius-md) 0;
+  backdrop-filter: blur(calc(var(--blur-shallow) / 2));
+}
+
+.eds-skid__action-inner {
+  display: flex;
+  width: 100%;
+  padding: 0 var(--spacing-4);
+}
+
+.eds-skid__confirm {
+  flex: 1;
+  width: 100%;
+}

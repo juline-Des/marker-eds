@@ -2,9 +2,12 @@
 
 import { NavBarApplyDocPreview } from "@/components/components-showcase/navbar-apply-doc-preview";
 import { DataList, type DataListSize } from "@/components/eds/data-list";
+import { ApplyPopupCregisDetail } from "@/components/eds/overlay";
 import { Paginer } from "@/components/eds/paginer";
+import { ApplySkidCregis } from "@/components/eds/skid";
 import { Textarea } from "@/components/eds/input";
 import { Text } from "@/components/eds/typography";
+import { LayoutAtCregis } from "@/components/templates/layout-at-cregis";
 import { cn } from "@/lib/cn";
 
 export function ContainerDocPreview({ pageBg }: { pageBg: string }) {
@@ -117,5 +120,47 @@ export function TextareaDocPreview({
       className={full ? "w-full max-w-[480px]" : "w-[319px]"}
       defaultValue=""
     />
+  );
+}
+
+/** DB · Layout@Cregis `187:7788` — 只读外壳 Preview；仅 Page Slot。 */
+export function LayoutDocPreview() {
+  return (
+    <div className="component-doc__layout-stage">
+      <div className="component-doc__layout-scale">
+        <LayoutAtCregis>
+          <div
+            className="flex h-full w-full items-center justify-center"
+            data-name="Page Slot"
+          >
+            <Text variant="body-md" as="p" className="text-[var(--text-secondary)]">
+              Page Slot
+            </Text>
+          </div>
+        </LayoutAtCregis>
+      </div>
+    </div>
+  );
+}
+
+/** DD · Apply_Skid@Cregis `66:29947` */
+export function SkidDocPreview({ state }: { state: Record<string, unknown> }) {
+  return (
+    <div className="component-doc__skid-stage">
+      <div className="component-doc__skid-scale">
+        <ApplySkidCregis button={state.button !== false} />
+      </div>
+    </div>
+  );
+}
+
+/** DC · Apply_Popup@Cregis Uses=Detail `66:30161` */
+export function PopupDocPreview() {
+  return (
+    <div className="component-doc__popup-apply-stage">
+      <div className="component-doc__popup-scale">
+        <ApplyPopupCregisDetail />
+      </div>
+    </div>
   );
 }
