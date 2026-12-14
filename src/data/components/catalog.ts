@@ -151,7 +151,7 @@ export const componentCatalog: ComponentCatalogSection[] = [
             description: "System 状态标签 · BE。",
             status: "implemented",
           },
-          planned("streamer", "Streamer"),
+          { ...planned("streamer", "Streamer"), status: "implemented" },
         ],
       },
       {
@@ -159,10 +159,22 @@ export const componentCatalog: ComponentCatalogSection[] = [
         label: "浮层",
         labelEn: "Overlay",
         items: [
-          planned("tooltip", "Tooltip"),
-          planned("popover", "Popover"),
-          planned("flotation", "Flotation"),
-          planned("dialog", "Dialog"),
+          { ...planned("tooltip", "Tooltip"), status: "implemented" },
+          { ...planned("popover", "Popover"), status: "implemented" },
+          {
+            ...planned("flotation", "Flotation"),
+            status: "implemented",
+            children: catalogFamilyBodyAndScenes(
+              catalogBody("flotation", "本体", "flotation"),
+              "flotation-scenes",
+              [
+                { id: "flotation-trigger", label: "触发器" },
+                { id: "flotation-container", label: "容器" },
+                { id: "flotation-slot", label: "插槽" },
+              ],
+            ),
+          },
+          { ...planned("dialog", "Dialog"), status: "implemented" },
         ],
       },
       {
@@ -170,11 +182,17 @@ export const componentCatalog: ComponentCatalogSection[] = [
         label: "反馈",
         labelEn: "Feedback",
         items: [
-          planned("toast", "Toast"),
-          planned("message", "Message"),
-          planned("reddot", "Reddot"),
-          planned("end-feedback-card", "EndFeedbackCard"),
-          planned("form-submission", "FormSubmission"),
+          { ...planned("toast", "Toast"), status: "implemented" },
+          { ...planned("message", "Message"), status: "implemented" },
+          { ...planned("reddot", "Reddot"), status: "implemented" },
+          {
+            ...planned("end-feedback-card", "EndFeedbackCard"),
+            status: "implemented",
+          },
+          {
+            ...planned("form-submission", "FormSubmission"),
+            status: "implemented",
+          },
         ],
       },
       {
@@ -214,8 +232,16 @@ export const componentCatalog: ComponentCatalogSection[] = [
         items: [
           planned("tool-bar", "ToolBar"),
           planned("batch-bar", "BatchBar"),
-          planned("data-list", "DataList"),
-          planned("pagination", "Pagination"),
+          {
+            ...planned("data-list", "DataList"),
+            description: "数据列表。",
+            status: "implemented",
+          },
+          {
+            ...planned("pagination", "Pagination"),
+            description: "分页器。",
+            status: "implemented",
+          },
           planned("filter", "Filter"),
         ],
       },
@@ -223,13 +249,34 @@ export const componentCatalog: ComponentCatalogSection[] = [
         id: "organism-verify",
         label: "安全",
         labelEn: "Verify",
-        items: [planned("verify", "Verify")],
+        items: [
+          {
+            ...planned("verify", "Verify"),
+            description: "安全校验。",
+            children: catalogFamilyBodyAndScenes(
+              catalogBody("verify", "本体", "verify"),
+              "verify-scenes",
+              [
+                {
+                  id: "verify-scene-pending",
+                  label: "场景（待 Figma）",
+                },
+              ],
+            ),
+          },
+        ],
       },
       {
         id: "organism-detail",
         label: "详情",
         labelEn: "Detail",
-        items: [planned("detail", "Detail")],
+        items: [
+          {
+            ...planned("detail", "Detail"),
+            description: "页面详情。",
+            status: "implemented",
+          },
+        ],
       },
     ],
   },

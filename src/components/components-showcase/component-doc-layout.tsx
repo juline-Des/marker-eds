@@ -245,6 +245,7 @@ export function ComponentDocLayout({
         </div>
       </div>
 
+      {visibleControls.length ? (
       <section className="component-doc__customize">
         <h2 className="component-doc__customize-title">定制</h2>
         <div className={cn("component-doc__customize-grid", customizeGridClassName)}>
@@ -299,8 +300,11 @@ export function ComponentDocLayout({
           ))}
         </div>
       </section>
+      ) : null}
 
-      <PropsTable title="Props" sectionId={propsSectionId} rows={propRows} />
+      {propRows.length ? (
+        <PropsTable title="Props" sectionId={propsSectionId} rows={propRows} />
+      ) : null}
       {eventRows?.length ? (
         <PropsTable title="Events" rows={eventRows} />
       ) : null}
