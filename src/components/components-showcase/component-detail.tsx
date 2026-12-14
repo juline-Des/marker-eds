@@ -20,6 +20,7 @@ import { DividerDocPage } from "./divider-doc-page";
 import { AvatarDoc } from "./avatar-doc";
 import {
   ContainerDocPage,
+  DataListDocPage,
   NavBarDocPage,
   TextareaDocPage,
 } from "./figma-template-doc-pages";
@@ -58,6 +59,8 @@ export function ComponentDetail({ slug }: { slug: string }) {
       return <NavBarDocPage />;
     case "container":
       return <ContainerDocPage />;
+    case "data-list":
+      return <DataListDocPage />;
     case "layout":
       return (
         <PlaceholderDocPage

@@ -1,4 +1,5 @@
 const SHOWCASE_PAGE_COMPONENT_TAG: Record<string, string> = {
+  "data-list": "EgDataList",
   "input-input": "EgInput",
   "input-combo-input": "EgComboInput",
   "input-verify-input": "EgVerifyInput",

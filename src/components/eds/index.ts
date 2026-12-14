@@ -10,6 +10,7 @@ export {
   type DividerType,
 } from "./divider";
 export { Avatar, type AvatarProps, type AvatarSize } from "./avatar";
+export { DataList, type DataListProps, type DataListSize } from "./data-list";
 export {
   ThemeProvider,
   useEdsTheme,

@@ -1,6 +1,7 @@
 "use client";
 
 import { NavBarApplyDocPreview } from "@/components/components-showcase/navbar-apply-doc-preview";
+import { DataList, type DataListSize } from "@/components/eds/data-list";
 import { Textarea } from "@/components/eds/input";
 import { Text } from "@/components/eds/typography";
 import { cn } from "@/lib/cn";
@@ -43,6 +44,34 @@ function PageEdgeDivider() {
       data-name="Divider"
       aria-hidden
     />
+  );
+}
+
+export function DataListDocPreview({
+  state,
+}: {
+  state: Record<string, unknown>;
+}) {
+  const rowRaw = String(state.rowCount ?? "").trim();
+  const rowCountParsed = rowRaw ? Number(rowRaw) : NaN;
+  const rowCount =
+    Number.isFinite(rowCountParsed) && rowCountParsed > 0
+      ? rowCountParsed
+      : undefined;
+  const totalRaw = String(state.totalResults ?? "8").trim();
+  const totalResults = totalRaw ? Number(totalRaw) : 8;
+
+  return (
+    <div className="component-doc__data-list-stage flex w-full justify-center">
+      <DataList
+        size={(state.size as DataListSize) ?? "Xl"}
+        showToolbar={state.showToolbar !== false}
+        showPaginer={state.showPaginer !== false}
+        toolbarTitle={String(state.toolbarTitle ?? "Item")}
+        totalResults={Number.isFinite(totalResults) ? totalResults : 8}
+        rowCount={rowCount}
+      />
+    </div>
   );
 }
 

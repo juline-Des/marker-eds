@@ -9,9 +9,18 @@ import {
 } from "@/components/components-showcase/component-doc-layout";
 import {
   ContainerDocPreview,
+  DataListDocPreview,
   NavBarDocPreview,
   TextareaDocPreview,
 } from "@/components/components-showcase/figma-doc-previews";
+import {
+  DATA_LIST_MARKER_IMPORT,
+  DATA_LIST_PAGE_LEAD,
+  dataListCustomizeControls,
+  dataListCustomizeDefaults,
+  dataListPropRows,
+  dataListSlotRows,
+} from "@/components/components-showcase/data-list-doc-data";
 
 const CONTAINER_IMPORT = `import { EgContainer } from '@eds/desktop-components';`;
 const NAVBAR_IMPORT = `import { EgNavBar } from '@eds/desktop-components';`;
@@ -88,6 +97,31 @@ export function NavBarDocPage() {
         docClassName="component-doc--navbar-apply-preview"
         usageSnippetOverride="<EgNavBar />"
         renderPreview={() => <NavBarDocPreview />}
+      />
+    </ComponentsDocLayout>
+  );
+}
+
+export function DataListDocPage() {
+  return (
+    <ComponentsDocLayout
+      title="DataList"
+      lead={DATA_LIST_PAGE_LEAD}
+      compactHeader
+    >
+      <ComponentDocLayout
+        componentTag="DataList"
+        importCode={DATA_LIST_MARKER_IMPORT}
+        customizeControls={dataListCustomizeControls}
+        customizeDefaults={dataListCustomizeDefaults}
+        propRows={dataListPropRows}
+        slotRows={dataListSlotRows}
+        propsSectionId="data-list-props"
+        previewHostClassName="flex w-full items-start justify-center overflow-hidden"
+        compactPreview
+        docClassName="component-doc--data-list-preview"
+        snippetOmitKeys={["rowCount"]}
+        renderPreview={(state) => <DataListDocPreview state={state} />}
       />
     </ComponentsDocLayout>
   );

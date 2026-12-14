@@ -214,7 +214,11 @@ export const componentCatalog: ComponentCatalogSection[] = [
         items: [
           planned("tool-bar", "ToolBar"),
           planned("batch-bar", "BatchBar"),
-          planned("data-list", "DataList"),
+          {
+            ...planned("data-list", "DataList"),
+            description: "数据列表。",
+            status: "implemented",
+          },
           planned("pagination", "Pagination"),
           planned("filter", "Filter"),
         ],
