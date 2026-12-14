@@ -11,8 +11,16 @@ import {
   ContainerDocPreview,
   DataListDocPreview,
   NavBarDocPreview,
+  PaginerDocPreview,
   TextareaDocPreview,
 } from "@/components/components-showcase/figma-doc-previews";
+import {
+  PAGINATION_MARKER_IMPORT,
+  PAGINATION_PAGE_LEAD,
+  paginationCustomizeControls,
+  paginationCustomizeDefaults,
+  paginationPropRows,
+} from "@/components/components-showcase/pagination-doc-data";
 import {
   DATA_LIST_MARKER_IMPORT,
   DATA_LIST_PAGE_LEAD,
@@ -97,6 +105,29 @@ export function NavBarDocPage() {
         docClassName="component-doc--navbar-apply-preview"
         usageSnippetOverride="<EgNavBar />"
         renderPreview={() => <NavBarDocPreview />}
+      />
+    </ComponentsDocLayout>
+  );
+}
+
+export function PaginationDocPage() {
+  return (
+    <ComponentsDocLayout
+      title="Pagination"
+      lead={PAGINATION_PAGE_LEAD}
+      compactHeader
+    >
+      <ComponentDocLayout
+        componentTag="EgPaginer"
+        importCode={PAGINATION_MARKER_IMPORT}
+        customizeControls={paginationCustomizeControls}
+        customizeDefaults={paginationCustomizeDefaults}
+        propRows={paginationPropRows}
+        propsSectionId="pagination-props"
+        previewHostClassName="flex w-full items-start justify-center overflow-hidden"
+        compactPreview
+        docClassName="component-doc--paginer-preview"
+        renderPreview={(state) => <PaginerDocPreview state={state} />}
       />
     </ComponentsDocLayout>
   );

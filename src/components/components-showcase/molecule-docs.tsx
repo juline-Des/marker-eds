@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ButtonShowcase } from "@/components/gallery/button-showcase";
 import { DemoCard, Section } from "@/components/gallery/doc-shell";
@@ -7,6 +9,7 @@ import { Button } from "@/components/eds/button";
 import { Tag } from "@/components/eds/tag";
 import { Text } from "@/components/eds/typography";
 import { ComponentsDocLayout } from "./components-doc-layout";
+import { ComponentDocLayout } from "./component-doc-layout";
 
 export function ButtonDocPage() {
   return (
@@ -25,14 +28,26 @@ export function InputDocPage() {
   return <InputDocPageContent />;
 }
 
+const TAG_IMPORT = `import { Tag } from "@/components/eds/tag";`;
+
 export function TagDocPage() {
   return (
     <ComponentsDocLayout
       title="Tag"
       lead="System 状态标签：Subtle / Solid 样式（BE）。"
+      compactHeader
     >
-      <Section id="tag" title="预览">
-        <DemoCard>
+      <ComponentDocLayout
+        componentTag="EgTag"
+        importCode={TAG_IMPORT}
+        customizeControls={[]}
+        customizeDefaults={{}}
+        propRows={[]}
+        propsSectionId="tag-props"
+        previewHostClassName="flex w-full items-center justify-center"
+        compactPreview
+        usageSnippetOverride={`<Tag intent="brand">Brand</Tag>`}
+        renderPreview={() => (
           <div className="flex flex-wrap gap-2">
             <Tag intent="brand">Brand</Tag>
             <Tag intent="success">Success</Tag>
@@ -43,8 +58,8 @@ export function TagDocPage() {
               Solid
             </Tag>
           </div>
-        </DemoCard>
-      </Section>
+        )}
+      />
     </ComponentsDocLayout>
   );
 }

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/eds/button";
 import { cn } from "@/lib/cn";
+import { Paginer } from "@/components/eds/paginer";
 import "@/styles/eds-data-list.css";
 
 export type DataListSize = "Xl" | "Md";
@@ -201,51 +202,7 @@ export function DataList({
       </div>
 
       {showPaginer ? (
-        <div className="eds-data-list__paginer" data-name="Apply_Paginer@Cregis">
-          <div className="eds-data-list__paginer-inner">
-            <div className="eds-data-list__paginer-left">
-              <div className="eds-data-list__paginer-nav">
-                <button type="button" tabIndex={-1} className="eds-data-list__paginer-page-btn">
-                  <EdsInlineIcon name="eds-arrow-go-first" />
-                </button>
-                <button type="button" tabIndex={-1} className="eds-data-list__paginer-page-btn">
-                  <EdsInlineIcon name="eds-arrow-left-mini-ios" />
-                </button>
-                <button
-                  type="button"
-                  tabIndex={-1}
-                  className="eds-data-list__paginer-page-btn eds-data-list__paginer-page-btn--active"
-                >
-                  1
-                </button>
-                <button type="button" tabIndex={-1} className="eds-data-list__paginer-page-btn">
-                  <EdsInlineIcon name="eds-arrow-right-mini-ios" />
-                </button>
-                <button type="button" tabIndex={-1} className="eds-data-list__paginer-page-btn">
-                  <EdsInlineIcon name="eds-arrow-go-last" />
-                </button>
-              </div>
-              <div className="eds-data-list__paginer-total">
-                <span>Total</span>
-                <span>{totalResults}</span>
-                <span>Results</span>
-                <button type="button" tabIndex={-1} className="eds-data-list__header-trigger">
-                  <EdsInlineIcon name="eds-arrow-down-mini-ios" size={12} />
-                </button>
-              </div>
-            </div>
-            <div className="eds-data-list__paginer-stats">
-              <span>
-                <span className="eds-data-list__paginer-stat-label">Item </span>
-                <span className="eds-data-list__paginer-stat-value">0</span>
-              </span>
-              <span>
-                <span className="eds-data-list__paginer-stat-label">Item </span>
-                <span className="eds-data-list__paginer-stat-value">0</span>
-              </span>
-            </div>
-          </div>
-        </div>
+        <Paginer totalResults={totalResults} className="eds-data-list__paginer-slot" />
       ) : null}
     </section>
   );

@@ -161,7 +161,18 @@ export const componentCatalog: ComponentCatalogSection[] = [
         items: [
           planned("tooltip", "Tooltip"),
           planned("popover", "Popover"),
-          planned("flotation", "Flotation"),
+          {
+            ...planned("flotation", "Flotation"),
+            children: catalogFamilyBodyAndScenes(
+              catalogBody("flotation", "本体", "flotation"),
+              "flotation-scenes",
+              [
+                { id: "flotation-trigger", label: "触发器" },
+                { id: "flotation-container", label: "容器" },
+                { id: "flotation-slot", label: "插槽" },
+              ],
+            ),
+          },
           planned("dialog", "Dialog"),
         ],
       },
@@ -219,7 +230,11 @@ export const componentCatalog: ComponentCatalogSection[] = [
             description: "数据列表。",
             status: "implemented",
           },
-          planned("pagination", "Pagination"),
+          {
+            ...planned("pagination", "Pagination"),
+            description: "分页器。",
+            status: "implemented",
+          },
           planned("filter", "Filter"),
         ],
       },
@@ -227,7 +242,22 @@ export const componentCatalog: ComponentCatalogSection[] = [
         id: "organism-verify",
         label: "安全",
         labelEn: "Verify",
-        items: [planned("verify", "Verify")],
+        items: [
+          {
+            ...planned("verify", "Verify"),
+            description: "安全校验。",
+            children: catalogFamilyBodyAndScenes(
+              catalogBody("verify", "本体", "verify"),
+              "verify-scenes",
+              [
+                {
+                  id: "verify-scene-pending",
+                  label: "场景（待 Figma）",
+                },
+              ],
+            ),
+          },
+        ],
       },
       {
         id: "organism-detail",

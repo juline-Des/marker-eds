@@ -22,8 +22,11 @@ import {
   ContainerDocPage,
   DataListDocPage,
   NavBarDocPage,
+  PaginationDocPage,
   TextareaDocPage,
 } from "./figma-template-doc-pages";
+import { FIGMA_PENDING_DOCS } from "./figma-bulk-doc-config";
+import { FigmaPendingDocPage } from "./figma-pending-doc-page";
 
 export function ComponentDetail({ slug }: { slug: string }) {
   const childPage = findCatalogChildPage(slug);
@@ -35,6 +38,18 @@ export function ComponentDetail({ slug }: { slug: string }) {
     slug;
   const pageLead =
     childPage?.parent.item.description ?? entry?.item.description;
+
+  const pendingSpec = FIGMA_PENDING_DOCS[slug];
+  if (pendingSpec) {
+    return (
+      <FigmaPendingDocPage
+        title={pendingSpec.title}
+        lead={pendingSpec.lead ?? pageLead}
+        componentTag={pendingSpec.componentTag}
+        figmaPageLabel={pendingSpec.figmaPageLabel}
+      />
+    );
+  }
 
   switch (slug) {
     case "icons":
@@ -61,6 +76,8 @@ export function ComponentDetail({ slug }: { slug: string }) {
       return <ContainerDocPage />;
     case "data-list":
       return <DataListDocPage />;
+    case "pagination":
+      return <PaginationDocPage />;
     case "layout":
       return (
         <PlaceholderDocPage
