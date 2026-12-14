@@ -78,6 +78,14 @@
   --component-doc-preview-height: 120px;
 }
 
+.component-doc--popup-detail-preview {
+  --component-doc-preview-height: 520px;
+}
+
+.component-doc--popup-dialog-preview {
+  --component-doc-preview-height: 480px;
+}
+
 .component-doc__paginer-stage {
   width: 100%;
   max-width: 991px;

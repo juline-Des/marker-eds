@@ -27,6 +27,22 @@ import {
 } from "./figma-template-doc-pages";
 import { FIGMA_PENDING_DOCS } from "./figma-bulk-doc-config";
 import { FigmaPendingDocPage } from "./figma-pending-doc-page";
+import {
+  DetailDocPage,
+  DialogDocPage,
+  EndFeedbackCardDocPage,
+  FlotationContainerDocPage,
+  FlotationDocPage,
+  FlotationSlotDocPage,
+  FlotationTriggerDocPage,
+  FormSubmissionDocPage,
+  MessageDocPage,
+  PopoverDocPage,
+  ReddotDocPage,
+  StreamerDocPage,
+  ToastDocPage,
+  TooltipDocPage,
+} from "./wave2-doc-pages";
 
 export function ComponentDetail({ slug }: { slug: string }) {
   const childPage = findCatalogChildPage(slug);
@@ -78,6 +94,34 @@ export function ComponentDetail({ slug }: { slug: string }) {
       return <DataListDocPage />;
     case "pagination":
       return <PaginationDocPage />;
+    case "detail":
+      return <DetailDocPage />;
+    case "toast":
+      return <ToastDocPage />;
+    case "form-submission":
+      return <FormSubmissionDocPage />;
+    case "message":
+      return <MessageDocPage />;
+    case "reddot":
+      return <ReddotDocPage />;
+    case "end-feedback-card":
+      return <EndFeedbackCardDocPage />;
+    case "streamer":
+      return <StreamerDocPage />;
+    case "dialog":
+      return <DialogDocPage />;
+    case "popover":
+      return <PopoverDocPage />;
+    case "tooltip":
+      return <TooltipDocPage />;
+    case "flotation":
+      return <FlotationDocPage />;
+    case "flotation-trigger":
+      return <FlotationTriggerDocPage />;
+    case "flotation-container":
+      return <FlotationContainerDocPage />;
+    case "flotation-slot":
+      return <FlotationSlotDocPage />;
     case "layout":
       return (
         <PlaceholderDocPage

@@ -151,7 +151,7 @@ export const componentCatalog: ComponentCatalogSection[] = [
             description: "System 状态标签 · BE。",
             status: "implemented",
           },
-          planned("streamer", "Streamer"),
+          { ...planned("streamer", "Streamer"), status: "implemented" },
         ],
       },
       {
@@ -159,10 +159,11 @@ export const componentCatalog: ComponentCatalogSection[] = [
         label: "浮层",
         labelEn: "Overlay",
         items: [
-          planned("tooltip", "Tooltip"),
-          planned("popover", "Popover"),
+          { ...planned("tooltip", "Tooltip"), status: "implemented" },
+          { ...planned("popover", "Popover"), status: "implemented" },
           {
             ...planned("flotation", "Flotation"),
+            status: "implemented",
             children: catalogFamilyBodyAndScenes(
               catalogBody("flotation", "本体", "flotation"),
               "flotation-scenes",
@@ -173,7 +174,7 @@ export const componentCatalog: ComponentCatalogSection[] = [
               ],
             ),
           },
-          planned("dialog", "Dialog"),
+          { ...planned("dialog", "Dialog"), status: "implemented" },
         ],
       },
       {
@@ -181,11 +182,17 @@ export const componentCatalog: ComponentCatalogSection[] = [
         label: "反馈",
         labelEn: "Feedback",
         items: [
-          planned("toast", "Toast"),
-          planned("message", "Message"),
-          planned("reddot", "Reddot"),
-          planned("end-feedback-card", "EndFeedbackCard"),
-          planned("form-submission", "FormSubmission"),
+          { ...planned("toast", "Toast"), status: "implemented" },
+          { ...planned("message", "Message"), status: "implemented" },
+          { ...planned("reddot", "Reddot"), status: "implemented" },
+          {
+            ...planned("end-feedback-card", "EndFeedbackCard"),
+            status: "implemented",
+          },
+          {
+            ...planned("form-submission", "FormSubmission"),
+            status: "implemented",
+          },
         ],
       },
       {
@@ -263,7 +270,13 @@ export const componentCatalog: ComponentCatalogSection[] = [
         id: "organism-detail",
         label: "详情",
         labelEn: "Detail",
-        items: [planned("detail", "Detail")],
+        items: [
+          {
+            ...planned("detail", "Detail"),
+            description: "页面详情。",
+            status: "implemented",
+          },
+        ],
       },
     ],
   },
