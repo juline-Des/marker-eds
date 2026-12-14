@@ -14,6 +14,62 @@
   --component-doc-preview-height: 280px;
 }
 
+.component-doc--input-preset-preview {
+  --component-doc-preview-height: 620px;
+}
+
+.component-doc--input-preset-preview .component-doc__preview-inner {
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: var(--scale-6);
+}
+
+.input-preset-attrs__section-label {
+  font: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.input-preset-attrs__row-title {
+  font: var(--text-body-sm);
+  color: var(--text-secondary);
+}
+
+/* Figma `56:3559` Apply_NavBar@Cregis — four 72×800 columns, static full module list. */
+.component-doc__navbar-apply-stage {
+  min-height: 360px;
+  max-height: 400px;
+}
+
+.component-doc__navbar-apply-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 20px;
+  transform: scale(0.44);
+  transform-origin: top center;
+}
+
+.component-doc__navbar-apply-col {
+  height: 800px;
+}
+
+.component-doc__navbar-apply-col .cregis-nav-module-region {
+  overflow-y: visible;
+}
+
+.component-doc__navbar-apply-label {
+  max-width: 64px;
+  font-size: var(--bar-size);
+  line-height: var(--bar-line-height);
+  text-align: center;
+  word-break: break-word;
+}
+
+.component-doc--navbar-apply-preview {
+  --component-doc-preview-height: 380px;
+}
+
 .component-doc__preview-host--input {
   width: 100%;
   max-width: 942px;
@@ -172,6 +228,16 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--scale-4);
+}
+
+.component-doc__customize-grid--cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .component-doc__customize-grid--cols-5 {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
 }
 
 .component-doc__field {

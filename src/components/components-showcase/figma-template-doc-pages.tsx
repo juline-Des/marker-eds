@@ -1,0 +1,121 @@
+"use client";
+
+import docPropRows from "@/data/figma/doc-prop-rows.json";
+import { ComponentsDocLayout } from "@/components/components-showcase/components-doc-layout";
+import {
+  ComponentDocLayout,
+  type DocCustomizeControl,
+  type DocPropRow,
+} from "@/components/components-showcase/component-doc-layout";
+import {
+  ContainerDocPreview,
+  NavBarDocPreview,
+  TextareaDocPreview,
+} from "@/components/components-showcase/figma-doc-previews";
+
+const CONTAINER_IMPORT = `import { EgContainer } from '@eds/desktop-components';`;
+const NAVBAR_IMPORT = `import { EgNavBar } from '@eds/desktop-components';`;
+const TEXTAREA_IMPORT = `import { Textarea } from "@/components/eds/input";`;
+
+const containerCustomizeControls: DocCustomizeControl[] = [
+  {
+    kind: "select",
+    key: "pageBg",
+    label: "背景位置",
+    options: [
+      { value: "none", label: "无" },
+      { value: "right", label: "右侧" },
+      { value: "center", label: "居中" },
+    ],
+  },
+];
+
+const textareaCustomizeControls: DocCustomizeControl[] = [
+  {
+    kind: "select",
+    key: "widthMode",
+    label: "宽度",
+    options: [
+      { value: "fixed", label: "固定" },
+      { value: "full", label: "全宽" },
+    ],
+  },
+  { kind: "text", key: "placeholder", label: "占位符" },
+  { kind: "boolean", key: "disabled", label: "禁用" },
+  { kind: "boolean", key: "readonly", label: "只读" },
+];
+
+export function ContainerDocPage() {
+  return (
+    <ComponentsDocLayout
+      title="Container"
+      lead="标准内容宽度页面容器。"
+      compactHeader
+    >
+      <ComponentDocLayout
+        componentTag="EgContainer"
+        importCode={CONTAINER_IMPORT}
+        customizeControls={containerCustomizeControls}
+        customizeDefaults={{ pageBg: "none" }}
+        propRows={docPropRows.containerPropRows as DocPropRow[]}
+        propsSectionId="container-props"
+        previewHostClassName="flex w-full items-center justify-center"
+        compactPreview
+        renderPreview={(state) => (
+          <ContainerDocPreview pageBg={String(state.pageBg ?? "none")} />
+        )}
+      />
+    </ComponentsDocLayout>
+  );
+}
+
+export function NavBarDocPage() {
+  return (
+    <ComponentsDocLayout
+      title="NavBar"
+      lead="桌面端水平导航条。"
+      compactHeader
+    >
+      <ComponentDocLayout
+        componentTag="EgNavBar"
+        importCode={NAVBAR_IMPORT}
+        customizeControls={[]}
+        customizeDefaults={{}}
+        propRows={docPropRows.navBarPropRows as DocPropRow[]}
+        propsSectionId="navbar-props"
+        previewHostClassName="flex w-full items-center justify-center"
+        compactPreview
+        docClassName="component-doc--navbar-apply-preview"
+        usageSnippetOverride="<EgNavBar />"
+        renderPreview={() => <NavBarDocPreview />}
+      />
+    </ComponentsDocLayout>
+  );
+}
+
+export function TextareaDocPage() {
+  return (
+    <ComponentsDocLayout
+      title="Textarea"
+      lead="多行文本输入，支持粘贴与清空。"
+      compactHeader
+    >
+      <ComponentDocLayout
+        componentTag="Textarea"
+        importCode={TEXTAREA_IMPORT}
+        customizeControls={textareaCustomizeControls}
+        customizeDefaults={{
+          placeholder: "请输入",
+          widthMode: "full",
+          disabled: false,
+          readonly: false,
+        }}
+        propRows={docPropRows.textareaPropRows as DocPropRow[]}
+        propsSectionId="textarea-props"
+        previewHostClassName="flex w-full items-center justify-center"
+        compactPreview
+        renderPreview={(state) => <TextareaDocPreview state={state} />}
+      />
+    </ComponentsDocLayout>
+  );
+}
