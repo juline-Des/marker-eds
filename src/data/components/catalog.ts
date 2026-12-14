@@ -293,11 +293,19 @@ export const componentCatalog: ComponentCatalogSection[] = [
       {
         slug: "layout",
         label: "Layout",
-        description: "Layout@Cregis 应用外壳。",
-        status: "planned",
+        description: "Layout@Cregis 应用外壳（只读 Page Slot）。",
+        status: "implemented",
       },
-      planned("popup", "Popup"),
-      planned("skid", "Skid"),
+      {
+        ...planned("popup", "Popup"),
+        description: "弹窗模板（DC · Apply_Popup@Cregis）。",
+        status: "implemented",
+      },
+      {
+        ...planned("skid", "Skid"),
+        description: "侧滑面板（DD · Apply_Skid@Cregis）。",
+        status: "implemented",
+      },
     ],
   },
 ];

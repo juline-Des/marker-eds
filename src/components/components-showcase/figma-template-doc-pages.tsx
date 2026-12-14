@@ -10,8 +10,11 @@ import {
 import {
   ContainerDocPreview,
   DataListDocPreview,
+  LayoutDocPreview,
   NavBarDocPreview,
   PaginerDocPreview,
+  PopupDocPreview,
+  SkidDocPreview,
   TextareaDocPreview,
 } from "@/components/components-showcase/figma-doc-previews";
 import {
@@ -29,8 +32,23 @@ import {
   dataListPropRows,
   dataListSlotRows,
 } from "@/components/components-showcase/data-list-doc-data";
+import {
+  CONTAINER_IMPORT,
+  CONTAINER_PAGE_LEAD,
+  LAYOUT_IMPORT,
+  LAYOUT_PAGE_LEAD,
+  LAYOUT_USAGE,
+  layoutSlotRows,
+  POPUP_IMPORT,
+  POPUP_PAGE_LEAD,
+  SKID_IMPORT,
+  SKID_PAGE_LEAD,
+  skidCustomizeControls,
+  skidCustomizeDefaults,
+  skidPropRows,
+  skidSlotRows,
+} from "@/components/components-showcase/structure-doc-data";
 
-const CONTAINER_IMPORT = `import { EgContainer } from '@eds/desktop-components';`;
 const NAVBAR_IMPORT = `import { EgNavBar } from '@eds/desktop-components';`;
 const TEXTAREA_IMPORT = `import { Textarea } from "@/components/eds/input";`;
 
@@ -66,7 +84,7 @@ export function ContainerDocPage() {
   return (
     <ComponentsDocLayout
       title="Container"
-      lead="标准内容宽度页面容器。"
+      lead={CONTAINER_PAGE_LEAD}
       compactHeader
     >
       <ComponentDocLayout
@@ -81,6 +99,67 @@ export function ContainerDocPage() {
         renderPreview={(state) => (
           <ContainerDocPreview pageBg={String(state.pageBg ?? "none")} />
         )}
+      />
+    </ComponentsDocLayout>
+  );
+}
+
+export function LayoutDocPage() {
+  return (
+    <ComponentsDocLayout title="Layout" lead={LAYOUT_PAGE_LEAD} compactHeader>
+      <ComponentDocLayout
+        componentTag="LayoutAtCregis"
+        importCode={LAYOUT_IMPORT}
+        customizeControls={[]}
+        customizeDefaults={{}}
+        propRows={[]}
+        slotRows={layoutSlotRows}
+        propsSectionId="layout-props"
+        previewHostClassName="flex w-full items-start justify-center overflow-hidden"
+        compactPreview
+        docClassName="component-doc--layout-preview"
+        usageSnippetOverride={LAYOUT_USAGE}
+        renderPreview={() => <LayoutDocPreview />}
+      />
+    </ComponentsDocLayout>
+  );
+}
+
+export function SkidDocPage() {
+  return (
+    <ComponentsDocLayout title="Skid" lead={SKID_PAGE_LEAD} compactHeader>
+      <ComponentDocLayout
+        componentTag="ApplySkidCregis"
+        importCode={SKID_IMPORT}
+        customizeControls={skidCustomizeControls}
+        customizeDefaults={skidCustomizeDefaults}
+        propRows={skidPropRows}
+        slotRows={skidSlotRows}
+        propsSectionId="skid-props"
+        previewHostClassName="flex w-full items-start justify-center overflow-hidden"
+        compactPreview
+        docClassName="component-doc--skid-preview"
+        renderPreview={(state) => <SkidDocPreview state={state} />}
+      />
+    </ComponentsDocLayout>
+  );
+}
+
+export function PopupDocPage() {
+  return (
+    <ComponentsDocLayout title="Popup" lead={POPUP_PAGE_LEAD} compactHeader>
+      <ComponentDocLayout
+        componentTag="ApplyPopupCregis"
+        importCode={POPUP_IMPORT}
+        customizeControls={[]}
+        customizeDefaults={{}}
+        propRows={[]}
+        propsSectionId="popup-props"
+        previewHostClassName="flex w-full items-start justify-center overflow-hidden"
+        compactPreview
+        docClassName="component-doc--popup-apply-preview"
+        usageSnippetOverride='<ApplyPopupCregis uses="Detail" />'
+        renderPreview={() => <PopupDocPreview />}
       />
     </ComponentsDocLayout>
   );
