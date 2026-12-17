@@ -1,0 +1,213 @@
+/* CE Combo — List=L / List=S / List=Status / List=Operation */
+
+.eds-list-l,
+.eds-list-s,
+.eds-list-status,
+.eds-list-operation {
+  display: flex;
+  box-sizing: border-box;
+  background: var(--material-hide);
+}
+
+.eds-list-l {
+  flex-direction: column;
+  justify-content: center;
+  height: 66px;
+  padding: 0 var(--spacing-6);
+  gap: 0;
+}
+
+.eds-list-l--end {
+  align-items: flex-end;
+}
+
+.eds-list-l--start {
+  align-items: flex-start;
+}
+
+.eds-list-l__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.eds-list-l__row--end {
+  justify-content: flex-end;
+}
+
+.eds-list-l__primary {
+  font: var(--text-body-md);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eds-list-l__secondary {
+  font: var(--text-footnote);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eds-list-l__row--end .eds-list-l__primary,
+.eds-list-l__row--end .eds-list-l__secondary {
+  text-align: right;
+}
+
+.eds-list-l__coin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.eds-list-l__copy {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.eds-list-s {
+  align-items: center;
+  height: 46px;
+  padding: 0 var(--spacing-6);
+}
+
+.eds-list-s--start {
+  justify-content: flex-start;
+}
+
+.eds-list-s--center {
+  justify-content: center;
+}
+
+.eds-list-s--end {
+  justify-content: flex-end;
+}
+
+.eds-list-s__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.eds-list-s__row--end {
+  justify-content: flex-end;
+}
+
+.eds-list-s__row--center {
+  justify-content: center;
+}
+
+.eds-list-s__text {
+  font: var(--text-body-md);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.eds-list-s__coin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.eds-list-s__copy {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.eds-list-status {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  padding: 0 var(--spacing-6);
+}
+
+.eds-list-status--large {
+  height: 66px;
+}
+
+.eds-list-status--small {
+  height: 46px;
+}
+
+/* BE Status Success — Figma List=Status sample「交易成功」 */
+.eds-list-status__tag {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  gap: var(--spacing-1);
+  padding: 3px var(--spacing-2-5);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: #b5f4c7;
+  font: var(--eds-body-small-strong-weight) var(--eds-body-small-strong-size) /
+    var(--eds-body-small-strong-line-height) var(--eds-font-family);
+  color: #096122;
+  white-space: nowrap;
+}
+
+.eds-list-operation {
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+  padding: 0 var(--spacing-6);
+}
+
+.eds-list-operation--large {
+  height: 66px;
+}
+
+.eds-list-operation--small {
+  height: 46px;
+}
+
+.eds-list-operation--more {
+  width: 186px;
+}
+
+.eds-list-operation--one {
+  width: 113px;
+}
+
+/* Combo gallery (CE doc) */
+.eds-data-list-combo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+  align-items: flex-start;
+  width: 100%;
+}
+
+.eds-data-list-combo-gallery__frame {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--spacing-5);
+  border: 1px dashed color-mix(in srgb, var(--eds-base) 24%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--box-page);
+}
+
+.eds-data-list-combo-gallery__label {
+  margin: 0 0 var(--spacing-3);
+  font: var(--text-footnote);
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.eds-data-list-combo-gallery__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
