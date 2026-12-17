@@ -1,5 +1,6 @@
 import { EdsNavIcon } from "@/components/cregis-earn/eds-nav-icon";
 import {
+  CREGIS_NAV_ACTIVE_APP,
   CREGIS_NAV_ACTIVE_MODULE,
   CREGIS_NAV_BAR_APP_ENTRIES,
   CREGIS_NAV_BAR_BOTTOM_UTILITIES,
@@ -103,7 +104,13 @@ export function ApplyNavBarCregis() {
             ))}
             <div className="cregis-nav-module-region-divider" role="separator" />
             {CREGIS_NAV_BAR_APP_ENTRIES.map((item) => (
-              <NavModuleItem key={item.label} item={item} focused={false} appEntry />
+              <NavModuleItem
+                key={item.label}
+                item={item}
+                focused={item.label === CREGIS_NAV_ACTIVE_APP}
+                activePage={item.label === CREGIS_NAV_ACTIVE_APP}
+                appEntry
+              />
             ))}
           </div>
         </div>
@@ -129,7 +136,7 @@ export function ApplyNavBarCregis() {
           </div>
           <div className="cregis-nav-avatar-host" data-name="NavBar-Avatar">
             <span className="cregis-nav-avatar" aria-hidden>
-              A
+              N
             </span>
           </div>
         </div>

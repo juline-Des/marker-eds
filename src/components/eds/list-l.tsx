@@ -8,15 +8,21 @@ import "@/styles/eds-data-list-cells.css";
 /** Figma `List=L` — preserve file spellings `Lift` / `Rignt` / `Right`. */
 export type ListLAlign = "Lift" | "Right" | "Rignt";
 
+export type ListLPrimaryTone = "default" | "brand" | "danger";
+
 export type ListLProps = {
   list?: ListLAlign;
   icon?: boolean;
   text?: boolean;
   coin?: boolean;
+  /** Crypto icon file stem when `coin` — e.g. `eds-usdt-tether usd`. */
+  coinName?: string;
   /** Primary line — Figma Body sample. */
   primary?: string;
   /** Secondary line — Figma Footnote sample when `text`. */
   secondary?: string;
+  /** Amount / status coloring — Figma `text/brand-primary` or `stroke/color-danger`. */
+  primaryTone?: ListLPrimaryTone;
   className?: string;
 };
 
@@ -46,8 +52,10 @@ export function ListL({
   icon = true,
   text = true,
   coin = false,
+  coinName = "eds-usdc-usdcoin",
   primary,
   secondary,
+  primaryTone = "default",
   className,
 }: ListLProps) {
   const end = isEndAlign(list);
@@ -86,8 +94,16 @@ export function ListL({
         className={cn("eds-list-l__row", end && "eds-list-l__row--end")}
         data-name="List"
       >
-        {coin ? <CryptoCoin /> : null}
-        <span className="eds-list-l__primary">{primaryText}</span>
+        {coin ? <CryptoCoin name={coinName} /> : null}
+        <span
+          className={cn(
+            "eds-list-l__primary",
+            primaryTone === "brand" && "eds-list-l__primary--brand",
+            primaryTone === "danger" && "eds-list-l__primary--danger",
+          )}
+        >
+          {primaryText}
+        </span>
         {icon ? <EdsInlineIcon name="eds-copy" size={12} /> : null}
       </div>
       {showDual && secondaryText ? (

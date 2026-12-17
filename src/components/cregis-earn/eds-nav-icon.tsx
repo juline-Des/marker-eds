@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { NAV_ICON_MARKUP } from "@/lib/nav-icon-markup.generated";
+import { edsIconUrl } from "@/lib/crypto-icon-url";
 
 const ICON_PX = { sm: 16, md: 20, lg: 24 } as const;
 
@@ -14,9 +15,21 @@ export function EdsNavIcon({
   appEntry?: boolean;
 }) {
   const record = NAV_ICON_MARKUP[name];
-  if (!record) return null;
-
   const px = ICON_PX[size];
+
+  if (!record) {
+    return (
+      <span
+        className={`eds-nav-icon eds-nav-icon--${size}`}
+        style={{ "--eds-icon-display-px": px, width: px, height: px } as CSSProperties}
+        aria-hidden
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" src={edsIconUrl(name)} width={px} height={px} className="block size-full" />
+      </span>
+    );
+  }
+
   const token = record.colorMode === "token" && !appEntry;
 
   return (

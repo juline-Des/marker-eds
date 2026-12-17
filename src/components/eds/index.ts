@@ -11,7 +11,12 @@ export {
 } from "./divider";
 export { Avatar, type AvatarProps, type AvatarSize } from "./avatar";
 export { DataList, type DataListProps, type DataListSize } from "./data-list";
-export { ListL, type ListLAlign, type ListLProps } from "./list-l";
+export {
+  ListL,
+  type ListLAlign,
+  type ListLPrimaryTone,
+  type ListLProps,
+} from "./list-l";
 export { ListS, type ListSAlign, type ListSProps } from "./list-s";
 export {
   ListStatus,

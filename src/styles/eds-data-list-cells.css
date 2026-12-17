@@ -44,6 +44,14 @@
   text-overflow: ellipsis;
 }
 
+.eds-list-l__primary--brand {
+  color: var(--text-brand-primary);
+}
+
+.eds-list-l__primary--danger {
+  color: var(--eds-danger);
+}
+
 .eds-list-l__secondary {
   font: var(--text-footnote);
   color: var(--text-secondary);
