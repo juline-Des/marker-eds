@@ -74,7 +74,7 @@ function ToolBarMarket() {
           <img
             alt=""
             className="absolute inset-0 block size-full max-w-none"
-            src={edsIconUrl("eds-application-Remittance")}
+            src={edsIconUrl("eds-application-21")}
           />
         </span>
         <p

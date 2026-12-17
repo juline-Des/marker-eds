@@ -10,7 +10,8 @@ type MenuLeaf = {
 const ITEMS: MenuLeaf[] = [
   { label: "理财账户", icon: "eds-coin-plate", active: true },
   { label: "理财产品", icon: "eds-financial" },
-  { label: "当前持仓", icon: "eds-add" },
+  /** Figma layer still named `eds-add`; rendered SVG is `eds-text-logs-policy`. */
+  { label: "当前持仓", icon: "eds-text-logs-policy" },
   { label: "汇款地址", icon: "eds-address-books" },
 ];
 
