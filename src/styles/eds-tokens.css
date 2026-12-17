@@ -25,7 +25,8 @@
   --icon-lg: var(--scale-5);
   --icon-xl: var(--scale-6);
 
-  --scale-17: 17px;
+  /* Figma Primitives/Scale-17 → 68px (was wrongly 17px, crushing NavBar module width) */
+  --scale-17: 68px;
 
   --avatar-lg: var(--scale-8);
 
@@ -179,7 +180,8 @@
   --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
   --box-page: var(--eds-page);
   --box-menu: var(--eds-menu);
-  --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
+  /* Figma Stroke/Divider Page `#0203041a` (~10%) */
+  --stroke-divider-page: color-mix(in srgb, var(--eds-base) 10%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);

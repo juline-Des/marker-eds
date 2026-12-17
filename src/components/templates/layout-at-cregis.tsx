@@ -67,7 +67,12 @@ function ToolBarMarket() {
       className="z-10 absolute left-[73px] top-0 h-[61px] w-[1207px] overflow-hidden bg-[var(--box-page)]"
       data-name="Apply_ToolBar@Market"
     >
-      <DividerLine src={img.dividerToolBar} className="absolute bottom-0 left-0 h-px w-full" />
+      {/* Figma Stroke/Divider Page — not hardcoded black SVG */}
+      <div
+        className="absolute bottom-0 left-0 h-px min-h-px max-h-px w-full min-w-[24px] bg-[var(--stroke-divider-page)]"
+        data-name="Divider"
+        role="separator"
+      />
       <div className="absolute left-[16px] top-[16px] flex items-center gap-[8px]" data-name="Raw">
         <span className="relative size-[28px] shrink-0" data-name="eds-application-Remittance">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,15 +104,6 @@ function ToolBarMarket() {
           <img alt="" className="size-[16px]" src={edsIconUrl("eds-close")} />
         </span>
       </div>
-    </div>
-  );
-}
-
-function DividerLine({ src, className }: { src: string; className?: string }) {
-  return (
-    <div className={`relative min-h-px max-h-px min-w-[24px] ${className ?? ""}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt="" className="absolute inset-0 block size-full max-w-none" src={src} />
     </div>
   );
 }
