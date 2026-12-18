@@ -210,10 +210,18 @@
   cursor: default;
 }
 
-/* Figma EA- Cregis Earn · 交易记录行：Event/Hover */
+/* Figma EA- Cregis Earn · 交易记录行：Event/Hover；eds-copy 仅悬停露出 */
+.cregis-earn-page__row .eds-list-l__copy {
+  display: none;
+}
+
 @media (hover: hover) {
   .cregis-earn-page__row:hover {
     background-color: var(--event-hover);
+  }
+
+  .cregis-earn-page__row:hover .eds-list-l__copy {
+    display: block;
   }
 }
 

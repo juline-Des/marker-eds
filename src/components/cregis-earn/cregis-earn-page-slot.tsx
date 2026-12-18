@@ -168,7 +168,7 @@ export function CregisEarnPageSlot() {
         >
           <ListL
             className="cregis-earn-page__cell cregis-earn-page__cell--orders"
-            icon={false}
+            icon
             text
             coin={false}
             primary={row.txId}
@@ -199,7 +199,8 @@ export function CregisEarnPageSlot() {
           />
           <ListL
             className="cregis-earn-page__cell cregis-earn-page__cell--hash"
-            icon={false}
+            icon={row.hash !== "——"}
+            secondaryIcon={false}
             text
             coin={false}
             primary={row.hash}

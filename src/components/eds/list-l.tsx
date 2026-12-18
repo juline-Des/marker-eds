@@ -13,6 +13,11 @@ export type ListLPrimaryTone = "default" | "brand" | "danger";
 export type ListLProps = {
   list?: ListLAlign;
   icon?: boolean;
+  /**
+   * Secondary-line eds-copy when `text` dual. Defaults to `icon`
+   * (Figma Icon=Yes on TX/ORD). Pass `false` for hash+time cells.
+   */
+  secondaryIcon?: boolean;
   text?: boolean;
   coin?: boolean;
   /** Crypto icon file stem when `coin` — e.g. `eds-usdt-tether usd`. */
@@ -50,6 +55,7 @@ function CryptoCoin({ name = "eds-usdc-usdcoin" }: { name?: string }) {
 export function ListL({
   list = "Lift",
   icon = true,
+  secondaryIcon,
   text = true,
   coin = false,
   coinName = "eds-usdc-usdcoin",
@@ -60,6 +66,7 @@ export function ListL({
 }: ListLProps) {
   const end = isEndAlign(list);
   const showDual = text && !coin;
+  const showSecondaryIcon = secondaryIcon ?? icon;
   const primaryText =
     primary ??
     (showDual
@@ -104,7 +111,9 @@ export function ListL({
         >
           {primaryText}
         </span>
-        {icon ? <EdsInlineIcon name="eds-copy" size={12} /> : null}
+        {icon ? (
+          <EdsInlineIcon className="eds-list-l__copy" name="eds-copy" size={12} />
+        ) : null}
       </div>
       {showDual && secondaryText ? (
         <div
@@ -112,7 +121,9 @@ export function ListL({
           data-name="List"
         >
           <span className="eds-list-l__secondary">{secondaryText}</span>
-          {icon ? <EdsInlineIcon name="eds-copy" size={12} /> : null}
+          {showSecondaryIcon ? (
+            <EdsInlineIcon className="eds-list-l__copy" name="eds-copy" size={12} />
+          ) : null}
         </div>
       ) : null}
     </div>
