@@ -5,16 +5,19 @@ import { LayoutAtCregis } from "@/components/templates/layout-at-cregis";
 export const metadata = {
   title: "Cregis Earn · EA- 理财账户",
   description:
-    "Figma EA- Cregis Earn 理财账户 — Layout@Cregis shell with Marker/eds Page Slot.",
+    "EA- Cregis Earn 展示页 — Layout@Cregis + EgContainer 壳，Page Slot 注入 Marker/eds 业务 UI（对齐 work-cregis-desktop 链接形态）。",
 }
 
 export default function CregisEarnPage() {
   return (
     <div className="cregis-earn-shell">
-      <div className="cregis-app-preview">
-        <LayoutAtCregis>
-          <CregisEarnPageSlot />
-        </LayoutAtCregis>
+      <div className="cregis-app-stage">
+        <div className="cregis-app-preview">
+          <LayoutAtCregis>
+            <CregisEarnPageSlot />
+          </LayoutAtCregis>
+        </div>
+        {/* work-cregis-desktop GH Pages chrome — sits beside the window, not over Page Slot */}
         <ShellDebugRail />
       </div>
     </div>

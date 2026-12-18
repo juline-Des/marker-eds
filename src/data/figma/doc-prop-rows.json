@@ -48,7 +48,7 @@
       "name": "pageBg",
       "type": "'none' | 'right' | 'center'",
       "defaultValue": "'none'",
-      "description": "Container-Page BG 装饰条位置。"
+      "description": "Container-Page BG 装饰条位置。Figma：居中无圆角；右侧有圆角。底色须用 `--box-container`（80% 不透明度）。"
     }
   ],
   "navBarPropRows": [

@@ -29,23 +29,25 @@
 }
 
 .eds-divider--type-page {
-  background: transparent;
+  /* stroke-divider-page token；用 1px + scale(0.5) 保证 hairline，避免 border 0.5px 被浏览器撑成实心 1px（偏黑） */
+  border: none;
+  background: var(--stroke-divider-page);
 }
 
 .eds-divider--type-page.eds-divider--horizontal {
-  height: 0;
-  min-height: 0;
+  height: 1px;
+  min-height: 1px;
   max-height: none;
-  border: 0 solid var(--stroke-divider-page);
-  border-top-width: var(--stroke-xs);
+  transform: scaleY(0.5);
+  transform-origin: center top;
 }
 
 .eds-divider--type-page.eds-divider--vertical {
-  width: 0;
-  min-width: 0;
+  width: 1px;
+  min-width: 1px;
   max-width: none;
-  border: 0 solid var(--stroke-divider-page);
-  border-left-width: var(--stroke-xs);
+  transform: scaleX(0.5);
+  transform-origin: left center;
 }
 
 .eds-divider--type-navigator {
@@ -72,8 +74,10 @@
   background: transparent;
 }
 
-.eds-divider--type-page.eds-divider--horizontal.eds-divider--hide,
-.eds-divider--type-page.eds-divider--vertical.eds-divider--hide,
+.eds-divider--type-page.eds-divider--hide {
+  background: transparent;
+}
+
 .eds-divider--type-navigator.eds-divider--horizontal.eds-divider--hide,
 .eds-divider--type-navigator.eds-divider--vertical.eds-divider--hide {
   border-color: transparent;

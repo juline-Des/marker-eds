@@ -1,6 +1,11 @@
 "use client";
 
 import { NavBarApplyDocPreview } from "@/components/components-showcase/navbar-apply-doc-preview";
+import { CregisEarnPageSlot } from "@/components/cregis-earn/cregis-earn-page-slot";
+import {
+  EgContainer,
+  type EgContainerPageBg,
+} from "@/components/eds/container";
 import { DataList, type DataListSize } from "@/components/eds/data-list";
 import { ApplyPopupCregisDetail } from "@/components/eds/overlay";
 import { Paginer } from "@/components/eds/paginer";
@@ -8,26 +13,20 @@ import { ApplySkidCregis } from "@/components/eds/skid";
 import { Textarea } from "@/components/eds/input";
 import { Text } from "@/components/eds/typography";
 import { LayoutAtCregis } from "@/components/templates/layout-at-cregis";
-import { cn } from "@/lib/cn";
 
 export function ContainerDocPreview({ pageBg }: { pageBg: string }) {
+  const bg = (pageBg === "right" || pageBg === "center" ? pageBg : "none") as EgContainerPageBg;
   return (
-    <div
-      className="component-doc__container-preview relative h-[200px] w-full max-w-[480px] overflow-hidden rounded-[var(--radius-md)] bg-[var(--box-container)] shadow-[inset_0_0_0_1px_var(--stroke-divider-module)] backdrop-blur-[calc(var(--blur-shallow)/2)]"
-      data-name="Container"
+    <EgContainer
+      pageBg={bg}
+      className="component-doc__container-preview !h-[200px] !w-full max-w-[480px] shadow-[inset_0_0_0_1px_var(--stroke-divider-module)]"
     >
-      {pageBg !== "none" ? (
+      <div className="relative flex h-full items-stretch p-4">
         <div
-          className={cn(
-            "pointer-events-none absolute inset-y-0 w-[38%] bg-gradient-to-l from-[var(--material-brand-weaken)] to-transparent opacity-90",
-            pageBg === "center" ? "left-1/2 -translate-x-1/2" : "right-0",
-          )}
-          data-name="Container-Page BG."
+          className="mr-4 w-px shrink-0 self-stretch bg-[var(--stroke-divider-page)]"
+          data-name="Divider"
           aria-hidden
         />
-      ) : null}
-      <div className="relative flex h-full items-stretch p-4">
-        <PageEdgeDivider />
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--box-page)] px-6 py-4">
           <Text variant="body-md-strong" as="p" className="text-[var(--text-primary)]">
             页面标题
@@ -37,17 +36,7 @@ export function ContainerDocPreview({ pageBg }: { pageBg: string }) {
           </Text>
         </div>
       </div>
-    </div>
-  );
-}
-
-function PageEdgeDivider() {
-  return (
-    <div
-      className="mr-4 w-px shrink-0 self-stretch bg-[var(--stroke-divider-page)]"
-      data-name="Divider"
-      aria-hidden
-    />
+    </EgContainer>
   );
 }
 
@@ -123,20 +112,13 @@ export function TextareaDocPreview({
   );
 }
 
-/** DB · Layout@Cregis `187:7788` — 只读外壳 Preview；仅 Page Slot。 */
+/** DB · Layout@Cregis — 只读外壳 Preview；Page Slot 注入 EA- Cregis Earn。 */
 export function LayoutDocPreview() {
   return (
     <div className="component-doc__layout-stage">
       <div className="component-doc__layout-scale">
         <LayoutAtCregis>
-          <div
-            className="flex h-full w-full items-center justify-center"
-            data-name="Page Slot"
-          >
-            <Text variant="body-md" as="p" className="text-[var(--text-secondary)]">
-              Page Slot
-            </Text>
-          </div>
+          <CregisEarnPageSlot />
         </LayoutAtCregis>
       </div>
     </div>

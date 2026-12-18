@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import docPropRows from "@/data/figma/doc-prop-rows.json";
 import { ComponentsDocLayout } from "@/components/components-showcase/components-doc-layout";
 import {
@@ -41,6 +42,8 @@ import {
 } from "@/components/components-showcase/data-list-doc-data";
 import { Section } from "@/components/gallery/doc-shell";
 import {
+  CONTAINER_DEMO_HREF,
+  CONTAINER_DEMO_LABEL,
   CONTAINER_IMPORT,
   CONTAINER_PAGE_LEAD,
   LAYOUT_IMPORT,
@@ -56,6 +59,22 @@ import {
   skidPropRows,
   skidSlotRows,
 } from "@/components/components-showcase/structure-doc-data";
+
+function ShowcaseDemoLink() {
+  return (
+    <p className="mt-2">
+      <Link
+        href={CONTAINER_DEMO_HREF}
+        className="font-medium text-[var(--text-brand)] hover:underline"
+      >
+        {CONTAINER_DEMO_LABEL}
+      </Link>
+      <span className="ml-2 text-[length:var(--footnote-size)] text-[var(--text-base-secondary)]">
+        （对齐 work-cregis-desktop 展示页链接形态）
+      </span>
+    </p>
+  );
+}
 
 const NAVBAR_IMPORT = `import { EgNavBar } from '@eds/desktop-components';`;
 const TEXTAREA_IMPORT = `import { Textarea } from "@/components/eds/input";`;
@@ -93,6 +112,7 @@ export function ContainerDocPage() {
     <ComponentsDocLayout
       title="Container"
       lead={CONTAINER_PAGE_LEAD}
+      afterLead={<ShowcaseDemoLink />}
       compactHeader
     >
       <ComponentDocLayout
@@ -114,7 +134,12 @@ export function ContainerDocPage() {
 
 export function LayoutDocPage() {
   return (
-    <ComponentsDocLayout title="Layout" lead={LAYOUT_PAGE_LEAD} compactHeader>
+    <ComponentsDocLayout
+      title="Layout"
+      lead={LAYOUT_PAGE_LEAD}
+      afterLead={<ShowcaseDemoLink />}
+      compactHeader
+    >
       <ComponentDocLayout
         componentTag="LayoutAtCregis"
         importCode={LAYOUT_IMPORT}

@@ -11,7 +11,7 @@ const LAUNCHERS = [
 export function ShellDebugRail() {
   return (
     <div
-      className="pointer-events-none absolute bottom-[var(--spacing-4)] right-[var(--spacing-4)] z-[30] flex flex-col items-center gap-[var(--spacing-2)]"
+      className="pointer-events-none relative z-[30] mb-[var(--spacing-4)] flex shrink-0 flex-col items-center gap-[var(--spacing-2)]"
       aria-hidden
       data-shell-debug-ui
     >
