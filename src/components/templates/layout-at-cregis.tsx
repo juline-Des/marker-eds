@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ApplyNavBarCregis } from "@/components/cregis-earn/apply-nav-bar-cregis";
 import { ModuleMenuEarn } from "@/components/cregis-earn/module-menu-earn";
+import { EgContainer } from "@/components/eds/container";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 import { layoutAtCregisAssets as img } from "./layout-at-cregis-assets";
 
@@ -8,6 +9,7 @@ import { layoutAtCregisAssets as img } from "./layout-at-cregis-assets";
  * Read-only `Layout@Cregis` shell — Figma EA- Cregis Earn `295:11584`
  * (`Type=Navigation, ToolBar=Yes, Paginer=No`).
  * Only `Page Slot` accepts `children`.
+ * Outer shell uses DA `EgContainer`（80% `--box-container`，禁止自创透明度）。
  */
 export function LayoutAtCregis({ children }: { children?: ReactNode }) {
   return (
@@ -17,7 +19,11 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
       data-figma-variant="Type=Navigation, ToolBar=Yes, Paginer=No"
       data-node-id="295:11584"
     >
-      <LayerBackdrop />
+      <EgContainer
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+        pageBg="none"
+      />
 
       <div
         className="absolute left-[72px] top-0 flex h-[800px] min-w-[20px] w-[1208px] items-center overflow-hidden rounded-br-[var(--radius-md)] rounded-tr-[var(--radius-md)] bg-[var(--box-page)]"
@@ -38,16 +44,6 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
         {children}
       </div>
     </div>
-  );
-}
-
-function LayerBackdrop() {
-  return (
-    <div
-      aria-hidden
-      className="z-0 absolute inset-0 rounded-[var(--radius-lg)] bg-[var(--box-container)] backdrop-blur-[calc(var(--blur-shallow)/2)]"
-      data-name="Container"
-    />
   );
 }
 
@@ -73,7 +69,10 @@ function ToolBarMarket() {
         data-name="Divider"
         role="separator"
       />
-      <div className="absolute left-[16px] top-[16px] flex items-center gap-[8px]" data-name="Raw">
+      <div
+        className="absolute left-[var(--spacing-4)] top-[var(--spacing-4)] flex items-center gap-[var(--spacing-2)]"
+        data-name="Raw"
+      >
         <span className="relative size-[28px] shrink-0" data-name="eds-application-Remittance">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -90,11 +89,11 @@ function ToolBarMarket() {
         </p>
       </div>
       <div
-        className="absolute right-[16px] top-[14px] flex h-[32px] items-center gap-[var(--spacing-1)]"
+        className="absolute right-[var(--spacing-4)] top-[14px] flex h-[32px] items-center gap-[var(--spacing-1)]"
         data-name="Functional Combo"
       >
         <span
-          className="flex h-[28px] items-center gap-[8px] rounded-[60px] border border-solid border-[var(--material-base-quaternary)] px-[10px]"
+          className="flex h-[28px] items-center gap-[var(--spacing-2)] rounded-[var(--radius-full)] border border-solid border-[var(--material-base-quaternary)] px-[10px]"
           aria-hidden
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

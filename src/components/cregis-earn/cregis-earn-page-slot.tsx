@@ -51,9 +51,21 @@ const TX_ROWS: EarnTxRow[] = [
     hash: "0xf3dc…9418e4",
     time: "2027-10-23  12:22:54",
   },
+  {
+    txId: "TX202407...0004",
+    orderId: "ORD20240...1004",
+    type: "到期兑付",
+    coin: "USDC",
+    coinName: "eds-usdc-usdcoin",
+    amount: "- 30,000.00",
+    amountTone: "danger",
+    hash: "0xf3dc…9418e4",
+    time: "2027-10-23  12:22:54",
+  },
 ];
 
-const ROW_TOPS = [259, 325, 391] as const;
+/** Page Slot 相对坐标：Figma List tops 320/386/452/518 − Page Slot top 61 */
+const ROW_TOPS = [259, 325, 391, 457] as const;
 
 function TableHeaderCell({
   labels,

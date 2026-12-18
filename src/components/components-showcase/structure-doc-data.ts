@@ -1,7 +1,10 @@
 import type { DocCustomizeControl, DocPropRow } from "./component-doc-layout";
 
-export const CONTAINER_PAGE_LEAD = "标准内容宽度页面容器。";
-export const CONTAINER_IMPORT = `import { EgContainer } from '@eds/desktop-components';`;
+export const CONTAINER_PAGE_LEAD =
+  "标准内容宽度页面容器。Figma：开发时不透明度须为 80%（`--box-container`）。";
+export const CONTAINER_IMPORT = `import { EgContainer } from "@/components/eds/container";`;
+export const CONTAINER_DEMO_HREF = "/cregis-earn";
+export const CONTAINER_DEMO_LABEL = "查看展示页 · EA- Cregis Earn";
 
 export const LAYOUT_PAGE_LEAD =
   "Layout@Cregis 应用外壳（只读）；仅 Page Slot 注入业务内容。";

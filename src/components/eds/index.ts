@@ -10,6 +10,11 @@ export {
   type DividerType,
 } from "./divider";
 export { Avatar, type AvatarProps, type AvatarSize } from "./avatar";
+export {
+  EgContainer,
+  type EgContainerPageBg,
+  type EgContainerProps,
+} from "./container";
 export { DataList, type DataListProps, type DataListSize } from "./data-list";
 export {
   ListL,
