@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { MODULE_MENU_ICON_MARKUP } from "@/lib/module-menu-icon-markup.generated";
 import { NAV_ICON_MARKUP } from "@/lib/nav-icon-markup.generated";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 
@@ -14,7 +15,7 @@ export function EdsNavIcon({
   /** Application brand assets — no token recoloring. */
   appEntry?: boolean;
 }) {
-  const record = NAV_ICON_MARKUP[name];
+  const record = NAV_ICON_MARKUP[name] ?? MODULE_MENU_ICON_MARKUP[name];
   const px = ICON_PX[size];
 
   if (!record) {

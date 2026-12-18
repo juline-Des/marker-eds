@@ -1,5 +1,5 @@
+import { EdsNavIcon } from "@/components/cregis-earn/eds-nav-icon";
 import { Divider } from "@/components/eds/divider";
-import { edsIconUrl } from "@/lib/crypto-icon-url";
 
 type MenuLeaf = {
   label: string;
@@ -16,28 +16,20 @@ const ITEMS: MenuLeaf[] = [
   { label: "汇款地址", icon: "eds-address-books" },
 ];
 
-function MenuIcon({ name }: { name: string }) {
-  return (
-    <span className="relative size-[16px] shrink-0">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt="" className="absolute inset-0 block size-full max-w-none" src={edsIconUrl(name)} />
-    </span>
-  );
-}
-
 function ModuleMenuItem({ item }: { item: MenuLeaf }) {
   const active = item.active;
   return (
     <div
       className={`cregis-module-menu-item motion-ease is-paint flex w-[184px] shrink-0 items-center gap-[var(--spacing-2)] overflow-hidden rounded-[var(--radius-sm)] p-[var(--spacing-2)] ${
         active
-          ? "cregis-module-menu-item--active motion-none bg-[var(--event-focus-brand)]"
-          : "h-[38px] bg-[var(--material-hide)]"
+          ? "cregis-module-menu-item--active motion-none bg-[var(--event-focus-brand)] text-[var(--text-same-white-primary)]"
+          : "h-[38px] bg-[var(--material-hide)] text-[var(--text-base-primary)]"
       }`}
       data-name="Module Menu-Item"
     >
       <div className="flex min-w-0 flex-1 items-center gap-[var(--spacing-2)]">
-        <MenuIcon name={item.icon} />
+        {/* Figma 16px 图标：线宽/颜色见 cregis-earn-page.css（stroke-lg + stroke-base-secondary） */}
+        <EdsNavIcon name={item.icon} size="sm" />
         <p
           className={`max-w-[144px] truncate text-[length:var(--body-size-medium)] leading-[var(--body-line-height-medium)] ${
             active ? "text-[var(--text-same-white-primary)]" : "text-[var(--text-base-primary)]"
