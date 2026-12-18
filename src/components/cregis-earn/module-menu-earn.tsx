@@ -1,3 +1,4 @@
+import { Divider } from "@/components/eds/divider";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 
 type MenuLeaf = {
@@ -66,11 +67,7 @@ export function ModuleMenuEarn(_props?: { dividerEdgeSrc?: string }) {
           className="flex w-full shrink-0 flex-col items-center justify-center gap-[12px]"
           data-name="Crumb"
         >
-          <div
-            className="relative h-px max-h-px min-h-px w-[184px] shrink-0 bg-[var(--stroke-divider-page)]"
-            data-name="Divider"
-            role="separator"
-          />
+          <Divider type="page" direction="horizontal" className="w-[184px] shrink-0" />
           <div
             className="flex w-full shrink-0 flex-col items-start gap-px px-[8px]"
             data-name="UnTitle"
@@ -82,12 +79,10 @@ export function ModuleMenuEarn(_props?: { dividerEdgeSrc?: string }) {
         </div>
       </div>
 
-      {/* Figma Stroke/Divider Page — not black SVG stroke */}
-      <div
-        className="absolute left-[199px] top-0 h-[740px] w-px min-w-px max-w-px bg-[var(--stroke-divider-page)]"
-        data-name="Divider"
-        role="separator"
-        aria-hidden
+      <Divider
+        type="page"
+        direction="vertical"
+        className="absolute left-[199px] top-0 h-[740px] shrink-0"
       />
     </div>
   );

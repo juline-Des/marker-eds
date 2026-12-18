@@ -50,11 +50,14 @@ function NavModuleItem({
           </span>
         </button>
       </div>
-      <p
-        className={`cregis-nav-module-label-text${activePage ? " cregis-nav-module-label-text--active" : ""}${appEntry ? " cregis-nav-module-label-text--app" : ""}`}
-      >
-        {item.label}
-      </p>
+      {/* Figma Text 包裹层：flex + justify-center，文案相对图标水平居中 */}
+      <div className="cregis-nav-module-label" data-name="Text">
+        <p
+          className={`cregis-nav-module-label-text${activePage ? " cregis-nav-module-label-text--active" : ""}${appEntry ? " cregis-nav-module-label-text--app" : ""}`}
+        >
+          {item.label}
+        </p>
+      </div>
     </div>
   );
 }

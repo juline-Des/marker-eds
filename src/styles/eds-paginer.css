@@ -3,7 +3,8 @@
   min-width: 615px;
   max-width: 991px;
   background: var(--box-page);
-  border-top: var(--stroke-xs) solid var(--stroke-divider-page);
+  /* 顶部分割线用 AD Divider Page（见组件内 Divider），不用 border 叠成偏黑实线 */
+  border-top: none;
 }
 
 .eds-paginer__inner {

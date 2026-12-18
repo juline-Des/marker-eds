@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ApplyNavBarCregis } from "@/components/cregis-earn/apply-nav-bar-cregis";
 import { ModuleMenuEarn } from "@/components/cregis-earn/module-menu-earn";
 import { EgContainer } from "@/components/eds/container";
+import { Divider } from "@/components/eds/divider";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 
 /**
@@ -47,14 +48,8 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
 }
 
 function PageEdgeDivider() {
-  return (
-    <div
-      className="relative h-[800px] w-px min-w-px max-w-px shrink-0 bg-[var(--stroke-divider-page)]"
-      data-name="Divider"
-      role="separator"
-      aria-hidden
-    />
-  );
+  /* AD · Divider Type=Page — stroke-xs + stroke-divider-page（非 1px 实心黑线） */
+  return <Divider type="page" direction="vertical" className="h-[800px] shrink-0" />;
 }
 
 /** Figma `Apply_ToolBar@Market` on EA- Cregis Earn. */
@@ -64,11 +59,10 @@ function ToolBarMarket() {
       className="z-10 absolute left-[73px] top-0 h-[61px] w-[1207px] overflow-hidden bg-[var(--box-page)]"
       data-name="Apply_ToolBar@Market"
     >
-      {/* Figma Stroke/Divider Page — not hardcoded black SVG */}
-      <div
-        className="absolute bottom-0 left-0 h-px min-h-px max-h-px w-full min-w-[24px] bg-[var(--stroke-divider-page)]"
-        data-name="Divider"
-        role="separator"
+      <Divider
+        type="page"
+        direction="horizontal"
+        className="absolute bottom-0 left-0 min-w-[24px] w-full"
       />
       <div
         className="absolute left-[var(--spacing-4)] top-[var(--spacing-4)] flex items-center gap-[var(--spacing-2)]"
@@ -99,7 +93,10 @@ function ToolBarMarket() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="" className="size-[14px]" src={edsIconUrl("eds-market-pin")} />
-          <span className="h-[12px] w-px bg-[var(--stroke-divider-page)]" />
+          <span
+            className="h-[12px] w-px shrink-0 origin-center scale-x-50 bg-[var(--stroke-divider-page)]"
+            aria-hidden
+          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="" className="size-[16px]" src={edsIconUrl("eds-close")} />
         </span>

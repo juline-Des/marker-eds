@@ -88,7 +88,9 @@
   width: 1px;
   height: 12px;
   margin: 0 var(--spacing-2);
+  border: none;
   background: var(--stroke-divider-page);
+  transform: scaleX(0.5);
   flex-shrink: 0;
 }
 
@@ -107,7 +109,10 @@
   top: 226px;
   width: 1007px;
   height: 1px;
+  border: none;
   background: var(--stroke-divider-page);
+  transform: scaleY(0.5);
+  transform-origin: center top;
 }
 
 .cregis-earn-page__table-head-bg {
@@ -165,7 +170,9 @@
 .cregis-earn-page__th-pipe {
   width: 1px;
   height: 10px;
+  border: none;
   background: var(--stroke-divider-page);
+  transform: scaleX(0.5);
   flex-shrink: 0;
 }
 

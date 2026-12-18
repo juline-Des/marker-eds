@@ -1,5 +1,6 @@
 "use client";
 
+import { Divider } from "@/components/eds/divider";
 import { cn } from "@/lib/cn";
 import "@/styles/eds-paginer.css";
 
@@ -36,6 +37,7 @@ export function Paginer({
       data-name="Apply_Paginer@Cregis"
       data-figma-ref="66:21017"
     >
+      <Divider type="page" direction="horizontal" className="min-w-[24px] w-full shrink-0" />
       <div className="eds-paginer__inner">
         <div className="eds-paginer__left">
           <div className="eds-paginer__nav">
