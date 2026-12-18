@@ -71,8 +71,9 @@ export function EarnTxDetailPopup({
   return (
     <div
       className={cn("earn-tx-detail-popup", className)}
-      data-name="Apply_Popup@Cregis"
-      data-figma-ref="375:6412"
+      data-name="理财账户/详情"
+      data-figma-ref="375:5916"
+      data-popup="Apply_Popup@Cregis"
       role="presentation"
     >
       <button

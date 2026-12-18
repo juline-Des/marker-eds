@@ -21,7 +21,7 @@ export type EarnTxRow = {
 };
 
 /** Figma EA- Cregis Earn · 理财账户 sample rows (368:21307 / 369:23243 / 369:23284). */
-const TX_ROWS: EarnTxRow[] = [
+export const EARN_TX_ROWS: EarnTxRow[] = [
   {
     txId: "TX202407...0001",
     orderId: "ORD20240...1001",
@@ -177,7 +177,7 @@ export function CregisEarnPageSlot({
         <TableHeaderCell className="cregis-earn-page__th--op" labels={["操作"]} end />
       </div>
 
-      {TX_ROWS.map((row, index) => (
+      {EARN_TX_ROWS.map((row, index) => (
         <div
           key={row.txId}
           className="cregis-earn-page__row motion-ease is-paint"
