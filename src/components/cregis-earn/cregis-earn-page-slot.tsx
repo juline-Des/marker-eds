@@ -110,10 +110,8 @@ export function CregisEarnPageSlot() {
           <span className="cregis-earn-page__summary-dot" aria-hidden />
           <p className="cregis-earn-page__summary-title">总资产</p>
         </div>
-        <p className="cregis-earn-page__summary-value">
-          <span>100,000.00</span>
-          <span className="cregis-earn-page__summary-unit"> USDT</span>
-        </p>
+        {/* Figma 2-Headline：整段「100,000.00 USDT」同一 Bold，勿拆 span 以免字重级联不一致 */}
+        <p className="cregis-earn-page__summary-value">100,000.00 USDT</p>
         <div className="cregis-earn-page__summary-meta" data-name="Date">
           <div className="cregis-earn-page__summary-stat" data-name="List">
             {/* eslint-disable-next-line @next/next/no-img-element */}
