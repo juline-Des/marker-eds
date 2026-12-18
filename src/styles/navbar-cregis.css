@@ -41,7 +41,12 @@
   pointer-events: none;
 }
 
-/* Layout@Cregis（Earn）：HP 标注去掉 Nav|Module 竖线，不画 ::after */
+/* Layout@Cregis（Earn）：HP 标注去掉 Nav|Module 竖线 */
+.eds-layout-host .cregis-nav-root {
+  /* 与 Page 同底，避免 menu(#fafafa)|page(#fff) 色差被看成竖线 */
+  background: var(--box-page);
+}
+
 .eds-layout-host .cregis-nav-root::after {
   content: none;
   display: none;
