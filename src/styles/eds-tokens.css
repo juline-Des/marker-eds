@@ -180,6 +180,7 @@
   --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
   --box-page: var(--eds-page);
   --box-menu: var(--eds-menu);
+  --box-popup: var(--eds-popup);
   /* Figma Stroke/Divider Page `#0203041a` (~10%) */
   --stroke-divider-page: color-mix(in srgb, var(--eds-base) 10%, transparent);
   --material-hide: transparent;
@@ -243,6 +244,7 @@
   --box-container: color-mix(in srgb, var(--eds-container) 80%, transparent);
   --box-page: var(--eds-page);
   --box-menu: var(--eds-menu);
+  --box-popup: var(--eds-popup);
   --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);

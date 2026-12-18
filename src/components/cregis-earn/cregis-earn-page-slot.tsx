@@ -162,7 +162,7 @@ export function CregisEarnPageSlot() {
       {TX_ROWS.map((row, index) => (
         <div
           key={row.txId}
-          className="cregis-earn-page__row"
+          className="cregis-earn-page__row motion-ease is-paint"
           style={{ top: ROW_TOPS[index] }}
           data-name="List"
         >

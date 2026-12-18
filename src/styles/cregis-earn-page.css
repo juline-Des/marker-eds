@@ -5,6 +5,13 @@
   filter: brightness(0) invert(1);
 }
 
+/* Figma Module Menu-Item ON_HOVER → Event/Hover */
+@media (hover: hover) {
+  .cregis-module-menu-item:not(.cregis-module-menu-item--active):hover {
+    background-color: var(--event-hover);
+  }
+}
+
 .cregis-earn-page {
   position: relative;
   box-sizing: border-box;
@@ -197,6 +204,17 @@
   align-items: flex-start;
   gap: 42px;
   width: 1007px;
+  height: 66px;
+  box-sizing: border-box;
+  background: var(--material-hide);
+  cursor: default;
+}
+
+/* Figma EA- Cregis Earn · 交易记录行：Event/Hover */
+@media (hover: hover) {
+  .cregis-earn-page__row:hover {
+    background-color: var(--event-hover);
+  }
 }
 
 .cregis-earn-page__cell {
