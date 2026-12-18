@@ -41,10 +41,9 @@
   pointer-events: none;
 }
 
-/* Layout@Cregis（Earn）：HP 标注去掉 Nav|Module 竖线 */
+/* Layout@Cregis：Nav 用 box-menu 底色；右缘竖线由 PageEdge Divider 承担，避免与 ::after 叠双线 */
 .eds-layout-host .cregis-nav-root {
-  /* 与 Page 同底，避免 menu(#fafafa)|page(#fff) 色差被看成竖线 */
-  background: var(--box-page);
+  background: var(--box-menu);
 }
 
 .eds-layout-host .cregis-nav-root::after {
