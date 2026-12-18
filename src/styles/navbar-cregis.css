@@ -41,9 +41,15 @@
   pointer-events: none;
 }
 
-/* Layout@Cregis 的 Divider 在 Container-Page BG. 左缘；避免与 Nav ::after 叠成双线 */
+/* Layout@Cregis（Earn）：HP 标注去掉 Nav|Module 竖线 */
+.eds-layout-host .cregis-nav-root {
+  /* 与 Page 同底，避免 menu(#fafafa)|page(#fff) 色差被看成竖线 */
+  background: var(--box-page);
+}
+
 .eds-layout-host .cregis-nav-root::after {
   content: none;
+  display: none;
 }
 
 .cregis-nav-corporation {
@@ -169,19 +175,24 @@
   width: 100%;
   max-width: var(--scale-17); /* Figma max-w 68px */
   overflow: visible;
+  text-align: center;
 }
 
 .cregis-nav-module-icon-host {
   position: relative;
-  display: inline-flex;
+  display: flex;
   flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 .cregis-nav-module-icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: calc(var(--scale-1) + var(--scale-025)) calc(var(--scale-2) + var(--scale-025));
+  margin-inline: auto;
+  padding: calc(var(--scale-1) + var(--scale-025));
   border: none;
   border-radius: var(--radius-sm);
   background: var(--material-hide);
@@ -243,22 +254,23 @@
   display: inline-flex;
 }
 
-/* Figma NavBar-Module › Text：flex wrap + justify-center，保证图标下文字水平居中 */
+/* Nav 图标+文字相对 Nav 列水平居中（HP 蓝框） */
 .cregis-nav-module-label {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
   align-content: flex-start;
+  align-self: stretch;
   width: 100%;
   overflow: clip;
 }
 
 .cregis-nav-module-label-text {
-  flex: 1 0 0;
-  min-width: 1px;
+  display: block;
+  width: 100%;
   max-width: 64px;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   text-align: center;
   font-size: var(--bar-size);
@@ -270,7 +282,7 @@
 
 /* Figma app entry Text: whitespace-nowrap（单行，避免「Earn」被 Individuals 分割线裁切） */
 .cregis-nav-module-label-text--app {
-  flex: 0 0 auto;
+  width: auto;
   max-width: 64px;
   overflow: hidden;
   white-space: nowrap;
