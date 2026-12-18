@@ -28,7 +28,7 @@ function ModuleMenuItem({ item }: { item: MenuLeaf }) {
       data-name="Module Menu-Item"
     >
       <div className="flex min-w-0 flex-1 items-center gap-[var(--spacing-2)]">
-        {/* 16px 显示：用 Nav stroke 补偿（32 稿 × stroke-lg / 16），对齐 Figma 1.4 线宽 */}
+        {/* Figma 16px 图标：线宽/颜色见 cregis-earn-page.css（stroke-lg + stroke-base-secondary） */}
         <EdsNavIcon name={item.icon} size="sm" />
         <p
           className={`max-w-[144px] truncate text-[length:var(--body-size-medium)] leading-[var(--body-line-height-medium)] ${
