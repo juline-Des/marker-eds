@@ -1,0 +1,60 @@
+/* ShellDebugRail — Model / Wnd. / Dev / QA circular launchers */
+
+.shell-debug-rail {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+  pointer-events: auto;
+}
+
+.shell-debug-rail__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-05);
+  width: var(--graphic-sm);
+  height: var(--graphic-sm);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--box-popup);
+  color: var(--text-base-secondary);
+  /* Soft elevation matching work-cregis-desktop chrome / HP attachment */
+  box-shadow:
+    0 var(--scale-1) var(--scale-3) 0 var(--shadow-vulvar),
+    0 0 0 0.5px var(--shadow-vulvar-glow);
+  cursor: default;
+}
+
+.shell-debug-rail__icon {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--text-base-secondary);
+  line-height: 0;
+}
+
+.shell-debug-rail__label {
+  color: var(--text-base-secondary);
+}
+
+@media (hover: hover) {
+  .shell-debug-rail__btn:hover {
+    background-color: color-mix(in srgb, var(--eds-popup) 92%, var(--eds-base));
+    box-shadow:
+      0 var(--scale-2) var(--scale-6) 0 var(--shadow-vulvar),
+      0 0 0 0.5px var(--shadow-vulvar-glow);
+  }
+
+  .shell-debug-rail__btn:hover .shell-debug-rail__icon,
+  .shell-debug-rail__btn:hover .shell-debug-rail__label {
+    color: var(--text-base-primary);
+  }
+}

@@ -1,6 +1,14 @@
 "use client";
 
-export function EdsInlineIcon({ name, size = 16 }: { name: string; size?: number }) {
+export function EdsInlineIcon({
+  name,
+  size = 16,
+  className,
+}: {
+  name: string;
+  size?: number;
+  className?: string;
+}) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -8,7 +16,7 @@ export function EdsInlineIcon({ name, size = 16 }: { name: string; size?: number
       alt=""
       width={size}
       height={size}
-      className="block shrink-0"
+      className={className ? `block shrink-0 ${className}` : "block shrink-0"}
     />
   );
 }

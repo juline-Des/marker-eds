@@ -118,7 +118,8 @@
   height: var(--scale-10);
   border: var(--stroke-xl) solid transparent;
   border-radius: var(--radius-sm);
-  background: var(--material-same-white-tertiary);
+  /* Figma NavBar-Corporation：实心白底（稿面 fallback white；勿用 20% tertiary） */
+  background: var(--eds-same-white);
   color: var(--text-base-primary);
   font-size: 21px;
   font-weight: 700;
