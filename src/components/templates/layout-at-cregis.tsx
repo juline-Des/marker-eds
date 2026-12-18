@@ -3,7 +3,6 @@ import { ApplyNavBarCregis } from "@/components/cregis-earn/apply-nav-bar-cregis
 import { ModuleMenuEarn } from "@/components/cregis-earn/module-menu-earn";
 import { EgContainer } from "@/components/eds/container";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
-import { layoutAtCregisAssets as img } from "./layout-at-cregis-assets";
 
 /**
  * Read-only `Layout@Cregis` shell — Figma EA- Cregis Earn `295:11584`
@@ -33,7 +32,7 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
       </div>
 
       <ApplyNavBarCregis />
-      <ModuleMenuEarn dividerEdgeSrc={img.dividerModuleMenuEdge} />
+      <ModuleMenuEarn />
       <ToolBarMarket />
 
       <div
@@ -49,10 +48,12 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
 
 function PageEdgeDivider() {
   return (
-    <div className="relative h-[800px] w-px min-w-px max-w-px shrink-0" data-name="Divider">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt="" className="absolute inset-0 block size-full max-w-none" src={img.divider} />
-    </div>
+    <div
+      className="relative h-[800px] w-px min-w-px max-w-px shrink-0 bg-[var(--stroke-divider-page)]"
+      data-name="Divider"
+      role="separator"
+      aria-hidden
+    />
   );
 }
 

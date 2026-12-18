@@ -51,7 +51,7 @@ function NavModuleItem({
         </button>
       </div>
       <p
-        className={`cregis-nav-module-label-text${activePage ? " cregis-nav-module-label-text--active" : ""}`}
+        className={`cregis-nav-module-label-text${activePage ? " cregis-nav-module-label-text--active" : ""}${appEntry ? " cregis-nav-module-label-text--app" : ""}`}
       >
         {item.label}
       </p>

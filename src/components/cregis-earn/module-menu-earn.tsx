@@ -49,7 +49,7 @@ function ModuleMenuItem({ item }: { item: MenuLeaf }) {
   );
 }
 
-export function ModuleMenuEarn({ dividerEdgeSrc }: { dividerEdgeSrc: string }) {
+export function ModuleMenuEarn(_props?: { dividerEdgeSrc?: string }) {
   const [active, ...rest] = ITEMS;
 
   return (
@@ -82,10 +82,13 @@ export function ModuleMenuEarn({ dividerEdgeSrc }: { dividerEdgeSrc: string }) {
         </div>
       </div>
 
-      <div className="absolute left-[199px] top-0 h-[740px] w-px min-w-px max-w-px">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" className="absolute inset-0 block size-full max-w-none" src={dividerEdgeSrc} />
-      </div>
+      {/* Figma Stroke/Divider Page — not black SVG stroke */}
+      <div
+        className="absolute left-[199px] top-0 h-[740px] w-px min-w-px max-w-px bg-[var(--stroke-divider-page)]"
+        data-name="Divider"
+        role="separator"
+        aria-hidden
+      />
     </div>
   );
 }

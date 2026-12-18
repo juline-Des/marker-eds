@@ -23,14 +23,14 @@
   width: 959px;
   height: 140px;
   padding: 24px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--eds-base) 4%, transparent);
 }
 
 .cregis-earn-page__summary-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-2);
 }
 
 .cregis-earn-page__summary-dot {
@@ -48,7 +48,7 @@
 }
 
 .cregis-earn-page__summary-value {
-  margin: 8px 0 0;
+  margin: var(--spacing-2) 0 0;
   font: var(--text-headline);
   color: var(--text-base-primary);
 }
@@ -63,7 +63,7 @@
 .cregis-earn-page__summary-stat {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-1);
 }
 
 .cregis-earn-page__summary-stat-icon {
@@ -87,7 +87,7 @@
 .cregis-earn-page__summary-divider {
   width: 1px;
   height: 12px;
-  margin: 0 8px;
+  margin: 0 var(--spacing-2);
   background: var(--stroke-divider-page);
   flex-shrink: 0;
 }

@@ -38,6 +38,11 @@
   pointer-events: none;
 }
 
+/* Layout@Cregis 的 Divider 在 Container-Page BG. 左缘；避免与 Nav ::after 叠成双线 */
+.eds-layout-host .cregis-nav-root::after {
+  content: none;
+}
+
 .cregis-nav-corporation {
   display: flex;
   flex-direction: column;
@@ -250,8 +255,24 @@
   overflow-wrap: anywhere;
 }
 
+/* Figma app entry Text: whitespace-nowrap（单行，避免「Earn」被 Individuals 分割线裁切） */
+.cregis-nav-module-label-text--app {
+  flex-wrap: nowrap;
+  width: auto;
+  max-width: 64px;
+  overflow: hidden;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 .cregis-nav-module-label-text--active {
   color: var(--text-base-primary);
+}
+
+/* Figma Apply_NavBar app entry 文案保持 text-base-secondary */
+.cregis-nav-module-label-text--app.cregis-nav-module-label-text--active {
+  color: var(--text-base-secondary);
 }
 
 .cregis-nav-individuals {
