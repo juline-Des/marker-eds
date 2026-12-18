@@ -1,8 +1,15 @@
-/* ShellDebugRail — Model / Wnd. / Dev / QA circular launchers */
+/* ShellDebugRail — work-cregis-desktop GH Pages chrome (Clean + Model/Wnd./Dev/QA) */
 
 .shell-debug-rail {
+  --shell-debug-rail-hint-offset: var(--spacing-2);
+  --shell-debug-rail-popover-offset: var(--spacing-3);
+  --shell-debug-rail-panel: color-mix(in srgb, var(--eds-popup) 88%, var(--eds-base));
+  --shell-debug-rail-shadow:
+    0 var(--scale-1) var(--scale-3) 0 var(--shadow-vulvar),
+    0 0 0 0.5px var(--shadow-vulvar-glow);
+
   position: relative;
-  z-index: 30;
+  z-index: 40;
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
@@ -10,6 +17,13 @@
   gap: var(--spacing-2);
   margin-bottom: var(--spacing-4);
   pointer-events: auto;
+}
+
+.shell-debug-rail__item {
+  position: relative;
+  display: flex;
+  width: var(--graphic-sm);
+  height: var(--graphic-sm);
 }
 
 .shell-debug-rail__btn {
@@ -20,16 +34,35 @@
   gap: var(--spacing-05);
   width: var(--graphic-sm);
   height: var(--graphic-sm);
+  margin: 0;
   padding: 0;
   border: none;
   border-radius: var(--radius-full);
   background: var(--box-popup);
   color: var(--text-base-secondary);
-  /* Soft elevation matching work-cregis-desktop chrome / HP attachment */
+  box-shadow: var(--shell-debug-rail-shadow);
+  cursor: pointer;
+}
+
+.shell-debug-rail__btn:hover,
+.shell-debug-rail__btn.is-active {
+  background-color: var(--event-hover);
   box-shadow:
-    0 var(--scale-1) var(--scale-3) 0 var(--shadow-vulvar),
+    0 var(--scale-2) var(--scale-6) 0 var(--shadow-vulvar),
     0 0 0 0.5px var(--shadow-vulvar-glow);
-  cursor: default;
+  color: var(--event-hover-base, var(--text-base-primary));
+}
+
+.shell-debug-rail__btn:hover .shell-debug-rail__icon,
+.shell-debug-rail__btn:hover .shell-debug-rail__label,
+.shell-debug-rail__btn.is-active .shell-debug-rail__icon,
+.shell-debug-rail__btn.is-active .shell-debug-rail__label {
+  color: var(--text-base-primary);
+}
+
+.shell-debug-rail__btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--eds-base) 35%, transparent);
+  outline-offset: 2px;
 }
 
 .shell-debug-rail__icon {
@@ -39,22 +72,287 @@
   height: 16px;
   color: var(--text-base-secondary);
   line-height: 0;
+  flex-shrink: 0;
+}
+
+.shell-debug-rail__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .shell-debug-rail__label {
   color: var(--text-base-secondary);
+  text-align: center;
 }
 
-@media (hover: hover) {
-  .shell-debug-rail__btn:hover {
-    background-color: color-mix(in srgb, var(--eds-popup) 92%, var(--eds-base));
-    box-shadow:
-      0 var(--scale-2) var(--scale-6) 0 var(--shadow-vulvar),
-      0 0 0 0.5px var(--shadow-vulvar-glow);
-  }
+/* Hover hint (Clean / Dev) — left of button, matches attachment */
+.shell-debug-rail__hint {
+  position: absolute;
+  right: calc(100% + var(--shell-debug-rail-hint-offset));
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
 
-  .shell-debug-rail__btn:hover .shell-debug-rail__icon,
-  .shell-debug-rail__btn:hover .shell-debug-rail__label {
-    color: var(--text-base-primary);
-  }
+.shell-debug-rail__hint-panel {
+  min-width: 200px;
+  max-width: 260px;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+  background: var(--shell-debug-rail-panel);
+  box-shadow: var(--shell-debug-rail-shadow);
+}
+
+.shell-debug-rail__hint-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  color: var(--text-base-primary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.shell-debug-rail__hint-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+  white-space: nowrap;
+}
+
+.shell-debug-rail__hint-list li::before {
+  content: "○";
+  flex: 0 0 auto;
+  color: var(--text-base-secondary);
+}
+
+.shell-debug-rail__hint-arrow {
+  width: 0;
+  height: 0;
+  margin-left: -1px;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid var(--shell-debug-rail-panel);
+  filter: drop-shadow(1px 0 0 color-mix(in srgb, var(--eds-base) 4%, transparent));
+}
+
+/* Click popovers (Model / Window / QA) — above button */
+.shell-debug-rail__popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--shell-debug-rail-popover-offset));
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: max-content;
+  min-width: 220px;
+  pointer-events: auto;
+}
+
+.shell-debug-rail__popover--wide {
+  min-width: 280px;
+  max-width: 320px;
+}
+
+.shell-debug-rail__popover-panel {
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-3);
+  border-radius: var(--radius-lg);
+  background: var(--box-popup);
+  box-shadow:
+    0 var(--scale-2) var(--scale-6) 0 var(--shadow-vulvar),
+    0 0 0 0.5px var(--shadow-vulvar-glow);
+}
+
+.shell-debug-rail__popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
+}
+
+.shell-debug-rail__popover-title {
+  margin: 0;
+  color: var(--text-base-primary);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.shell-debug-rail__popover-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--eds-base) 6%, var(--eds-popup));
+  cursor: pointer;
+}
+
+.shell-debug-rail__popover-close:hover {
+  background: color-mix(in srgb, var(--eds-base) 10%, var(--eds-popup));
+}
+
+.shell-debug-rail__popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shell-debug-rail__popover-arrow {
+  align-self: center;
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--box-popup);
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--eds-base) 4%, transparent));
+}
+
+.shell-debug-rail__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-base-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shell-debug-rail__row:hover {
+  opacity: 0.75;
+}
+
+.shell-debug-rail__row-value {
+  color: var(--text-base-secondary);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* QA */
+.shell-debug-rail__qa-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: var(--spacing-3);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--eds-base) 6%, var(--eds-popup));
+}
+
+.shell-debug-rail__qa-tab {
+  flex: 1;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-base-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.shell-debug-rail__qa-tab.is-active {
+  background: var(--box-popup);
+  color: var(--text-base-primary);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--eds-base) 8%, transparent);
+}
+
+.shell-debug-rail__qa-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-height: 160px;
+  padding: var(--spacing-6) var(--spacing-3);
+  color: var(--text-base-secondary);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.shell-debug-rail__qa-empty .shell-debug-rail__icon {
+  width: 36px;
+  height: 36px;
+  opacity: 0.35;
+}
+
+.shell-debug-rail__qa-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.shell-debug-rail__qa-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) 0;
+}
+
+.shell-debug-rail__qa-item-title {
+  margin: 0;
+  color: var(--text-base-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.shell-debug-rail__qa-item-desc {
+  margin: 2px 0 0;
+  color: var(--text-base-secondary);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.shell-debug-rail__qa-run {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--eds-base) 8%, var(--eds-popup));
+  color: var(--text-base-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.shell-debug-rail__qa-run:hover {
+  background: color-mix(in srgb, var(--eds-base) 12%, var(--eds-popup));
+}
+
+.shell-debug-rail__qa-meta {
+  margin: var(--spacing-2) 0 0;
+  color: var(--text-base-secondary);
+  font-size: 11px;
+  line-height: 15px;
 }
