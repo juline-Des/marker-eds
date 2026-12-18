@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { ApplyNavBarCregis } from "@/components/cregis-earn/apply-nav-bar-cregis";
 import { ModuleMenuEarn } from "@/components/cregis-earn/module-menu-earn";
 import { EgContainer } from "@/components/eds/container";
-import { Divider } from "@/components/eds/divider";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 
 /**
@@ -10,6 +9,8 @@ import { edsIconUrl } from "@/lib/crypto-icon-url";
  * (`Type=Navigation, ToolBar=Yes, Paginer=No`).
  * Only `Page Slot` accepts `children`.
  * Outer shell uses DA `EgContainer`（80% `--box-container`，禁止自创透明度）。
+ *
+ * HP 标注：不绘制 Nav|Module / Module|Content / ToolBar 底部分割线。
  */
 export function LayoutAtCregis({ children }: { children?: ReactNode }) {
   return (
@@ -26,11 +27,9 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
       />
 
       <div
-        className="absolute left-[72px] top-0 flex h-[800px] min-w-[20px] w-[1208px] items-center overflow-hidden rounded-br-[var(--radius-md)] rounded-tr-[var(--radius-md)] bg-[var(--box-page)]"
+        className="absolute left-[72px] top-0 h-[800px] min-w-[20px] w-[1208px] overflow-hidden rounded-br-[var(--radius-md)] rounded-tr-[var(--radius-md)] bg-[var(--box-page)]"
         data-name="Container-Page BG."
-      >
-        <PageEdgeDivider />
-      </div>
+      />
 
       <ApplyNavBarCregis />
       <ModuleMenuEarn />
@@ -47,11 +46,6 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
   );
 }
 
-function PageEdgeDivider() {
-  /* AD · Divider Type=Page — stroke-xs + stroke-divider-page（非 1px 实心黑线） */
-  return <Divider type="page" direction="vertical" className="h-[800px] shrink-0" />;
-}
-
 /** Figma `Apply_ToolBar@Market` on EA- Cregis Earn. */
 function ToolBarMarket() {
   return (
@@ -59,11 +53,6 @@ function ToolBarMarket() {
       className="z-10 absolute left-[73px] top-0 h-[61px] w-[1207px] overflow-hidden bg-[var(--box-page)]"
       data-name="Apply_ToolBar@Market"
     >
-      <Divider
-        type="page"
-        direction="horizontal"
-        className="absolute bottom-0 left-0 min-w-[24px] w-full"
-      />
       <div
         className="absolute left-[var(--spacing-4)] top-[var(--spacing-4)] flex items-center gap-[var(--spacing-2)]"
         data-name="Raw"
