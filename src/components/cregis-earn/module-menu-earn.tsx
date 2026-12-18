@@ -78,6 +78,12 @@ export function ModuleMenuEarn(_props?: { dividerEdgeSrc?: string }) {
           </div>
         </div>
       </div>
+
+      <Divider
+        type="page"
+        direction="vertical"
+        className="absolute left-[199px] top-0 h-[740px] shrink-0"
+      />
     </div>
   );
 }

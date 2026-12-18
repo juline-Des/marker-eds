@@ -49,8 +49,20 @@
 
 .cregis-earn-page__summary-value {
   margin: var(--spacing-2) 0 0;
+  /* Figma 2-Headline · EDS_Text Bold：金额与 USDT 同字重 */
   font: var(--text-headline);
+  font-weight: var(--eds-display-weight);
   color: var(--text-base-primary);
+}
+
+.cregis-earn-page__summary-value span {
+  font: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.cregis-earn-page__summary-unit {
+  font-weight: var(--eds-display-weight);
 }
 
 .cregis-earn-page__summary-meta {
@@ -74,7 +86,9 @@
 
 .cregis-earn-page__summary-stat-label,
 .cregis-earn-page__summary-stat-value {
+  /* Figma 6-Footnote Regular：标签与金额/币种同字重 */
   font: var(--text-footnote);
+  font-weight: 400;
   color: var(--text-base-secondary);
   margin: 0;
   white-space: nowrap;
