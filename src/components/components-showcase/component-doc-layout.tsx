@@ -69,7 +69,7 @@ function isControlVisible(
   return control.visibleWhen ? control.visibleWhen(state) : true;
 }
 
-function PropsTable({
+export function PropsTable({
   title,
   sectionId,
   rows,

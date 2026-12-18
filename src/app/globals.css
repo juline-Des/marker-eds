@@ -2,8 +2,10 @@
 @import "../styles/eds-tokens.css";
 @import "../styles/eds-motion.css";
 @import "../styles/cregis-shell.css";
+@import "../styles/cregis-earn-page.css";
 @import "../styles/wallet-assets.css";
 @import "../styles/navbar-cregis.css";
+@import "../styles/eds-data-list-cells.css";
 
 @theme inline {
   --font-sans: var(--eds-font-family);

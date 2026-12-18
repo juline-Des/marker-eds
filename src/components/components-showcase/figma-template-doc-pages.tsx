@@ -4,6 +4,7 @@ import docPropRows from "@/data/figma/doc-prop-rows.json";
 import { ComponentsDocLayout } from "@/components/components-showcase/components-doc-layout";
 import {
   ComponentDocLayout,
+  PropsTable,
   type DocCustomizeControl,
   type DocPropRow,
 } from "@/components/components-showcase/component-doc-layout";
@@ -24,14 +25,21 @@ import {
   paginationCustomizeDefaults,
   paginationPropRows,
 } from "@/components/components-showcase/pagination-doc-data";
+import { DataListComboGallery } from "@/components/components-showcase/data-list-combo-gallery";
 import {
+  DATA_LIST_COMBO_IMPORT,
   DATA_LIST_MARKER_IMPORT,
   DATA_LIST_PAGE_LEAD,
   dataListCustomizeControls,
   dataListCustomizeDefaults,
   dataListPropRows,
   dataListSlotRows,
+  listLPropRows,
+  listOperationPropRows,
+  listSPropRows,
+  listStatusPropRows,
 } from "@/components/components-showcase/data-list-doc-data";
+import { Section } from "@/components/gallery/doc-shell";
 import {
   CONTAINER_IMPORT,
   CONTAINER_PAGE_LEAD,
@@ -232,6 +240,38 @@ export function DataListDocPage() {
         docClassName="component-doc--data-list-preview"
         snippetOmitKeys={["rowCount"]}
         renderPreview={(state) => <DataListDocPreview state={state} />}
+      />
+
+      <Section
+        id="data-list-combo"
+        title="Combo"
+        description="Figma CE Combo（367:12673）：List=L / List=S / List=Status / List=Operation。"
+      >
+        <p className="mb-4 font-mono text-[12px] leading-[18px] text-[var(--text-tertiary)]">
+          {DATA_LIST_COMBO_IMPORT}
+        </p>
+        <DataListComboGallery />
+      </Section>
+
+      <PropsTable
+        title="List=L Props"
+        sectionId="list-l-props"
+        rows={listLPropRows}
+      />
+      <PropsTable
+        title="List=S Props"
+        sectionId="list-s-props"
+        rows={listSPropRows}
+      />
+      <PropsTable
+        title="List=Status Props"
+        sectionId="list-status-props"
+        rows={listStatusPropRows}
+      />
+      <PropsTable
+        title="List=Operation Props"
+        sectionId="list-operation-props"
+        rows={listOperationPropRows}
       />
     </ComponentsDocLayout>
   );

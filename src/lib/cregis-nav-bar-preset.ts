@@ -35,9 +35,10 @@ export const CREGIS_NAV_BAR_MODULES: readonly CregisNavBarModulePreset[] = [
 
 export const CREGIS_NAV_BAR_APP_ENTRIES: readonly CregisNavBarModulePreset[] = [
   {
-    label: "UniChain",
-    icon: "eds-application-22",
-    focusIcon: "eds-application-22",
+    label: "Cregis Earn",
+    /** Figma layer `eds-application-Remittance`; rendered SVG id `eds-application-21`. */
+    icon: "eds-application-21",
+    focusIcon: "eds-application-21",
   },
 ];
 
@@ -51,5 +52,6 @@ export const CREGIS_NAV_BAR_BOTTOM_UTILITIES = [
   },
 ] as const;
 
-/** First module focused on Wallet › Assets (reference home). */
-export const CREGIS_NAV_ACTIVE_MODULE = "钱包";
+/** EA- Cregis Earn focuses the app entry, not a primary module. */
+export const CREGIS_NAV_ACTIVE_MODULE = "";
+export const CREGIS_NAV_ACTIVE_APP = "Cregis Earn";

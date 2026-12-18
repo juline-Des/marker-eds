@@ -3,10 +3,10 @@ import { CregisEarnPageSlot } from "@/components/cregis-earn/cregis-earn-page-sl
 import { LayoutAtCregis } from "@/components/templates/layout-at-cregis";
 
 export const metadata = {
-  title: "Cregis Earn · Layout@Cregis",
+  title: "Cregis Earn · EA- 理财账户",
   description:
-    "Cregis Desktop shell demo — Layout@Cregis aligned with work-cregis-desktop reference.",
-};
+    "Figma EA- Cregis Earn 理财账户 — Layout@Cregis shell with Marker/eds Page Slot.",
+}
 
 export default function CregisEarnPage() {
   return (

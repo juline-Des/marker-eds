@@ -1,0 +1,247 @@
+/* EA- Cregis Earn · Page Slot business UI (Figma 368:21310) */
+
+/* Active Module Menu-Item icons → face white on brand (Figma Apply_ModuleMenu) */
+.cregis-module-menu-item--active img {
+  filter: brightness(0) invert(1);
+}
+
+.cregis-earn-page {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--box-page);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-page__summary {
+  position: absolute;
+  left: 24px;
+  top: 23px;
+  box-sizing: border-box;
+  width: 959px;
+  height: 140px;
+  padding: 24px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--eds-base) 4%, transparent);
+}
+
+.cregis-earn-page__summary-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cregis-earn-page__summary-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--eds-brand);
+  flex-shrink: 0;
+}
+
+.cregis-earn-page__summary-title {
+  font: var(--text-body-sm-strong);
+  color: var(--text-base-primary);
+  margin: 0;
+}
+
+.cregis-earn-page__summary-value {
+  margin: 8px 0 0;
+  font: var(--text-headline);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-page__summary-meta {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 18px;
+}
+
+.cregis-earn-page__summary-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cregis-earn-page__summary-stat-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.cregis-earn-page__summary-stat-label,
+.cregis-earn-page__summary-stat-value {
+  font: var(--text-footnote);
+  color: var(--text-base-secondary);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.cregis-earn-page__summary-stat-value--brand {
+  color: var(--text-brand-primary);
+}
+
+.cregis-earn-page__summary-divider {
+  width: 1px;
+  height: 12px;
+  margin: 0 8px;
+  background: var(--stroke-divider-page);
+  flex-shrink: 0;
+}
+
+.cregis-earn-page__section-title {
+  position: absolute;
+  left: 24px;
+  top: 192px;
+  margin: 0;
+  font: var(--text-body-sm-strong);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-page__table-rule {
+  position: absolute;
+  left: 0;
+  top: 226px;
+  width: 1007px;
+  height: 1px;
+  background: var(--stroke-divider-page);
+}
+
+.cregis-earn-page__table-head-bg {
+  position: absolute;
+  left: 0;
+  top: 227px;
+  width: 1007px;
+  height: var(--scale-8);
+  background: color-mix(in srgb, var(--eds-data-table) 90%, transparent);
+}
+
+.cregis-earn-page__table-header {
+  position: absolute;
+  left: 0;
+  top: 226px;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  width: 1007px;
+  height: 32px;
+}
+
+.cregis-earn-page__th {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 6px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cregis-earn-page__th--end {
+  justify-content: flex-end;
+}
+
+.cregis-earn-page__th-raw {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cregis-earn-page__th-raw--end {
+  justify-content: flex-end;
+}
+
+.cregis-earn-page__th-label {
+  margin: 0;
+  font: var(--text-footnote);
+  font-weight: 500;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.cregis-earn-page__th-pipe {
+  width: 1px;
+  height: 10px;
+  background: var(--stroke-divider-page);
+  flex-shrink: 0;
+}
+
+.cregis-earn-page__row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 42px;
+  width: 1007px;
+}
+
+.cregis-earn-page__cell {
+  flex-shrink: 0;
+}
+
+.cregis-earn-page__cell--orders {
+  width: 181px;
+}
+
+.cregis-earn-page__cell--type {
+  width: 119px;
+}
+
+.cregis-earn-page__cell--coin {
+  width: 107px;
+}
+
+.cregis-earn-page__cell--amount {
+  width: 115px;
+}
+
+.cregis-earn-page__cell--hash {
+  width: 162px;
+}
+
+.cregis-earn-page__cell--op {
+  width: 113px;
+}
+
+.cregis-earn-page__th--orders {
+  width: 181px;
+}
+
+.cregis-earn-page__th--type {
+  width: 119px;
+}
+
+.cregis-earn-page__th--coin {
+  width: 107px;
+}
+
+.cregis-earn-page__th--amount {
+  width: 115px;
+}
+
+.cregis-earn-page__th--hash {
+  width: 162px;
+}
+
+.cregis-earn-page__th--op {
+  width: 113px;
+}
+
+.cregis-earn-page__paginer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1007px;
+  min-width: 639px;
+  max-width: none;
+  border-bottom-right-radius: var(--radius-md);
+}
+
+/* Figma Apply_Paginer@Cregis active page uses Material/Decor Primary */
+.cregis-earn-page__paginer .eds-paginer__page-btn--active {
+  background: var(--material-decor-primary);
+  color: var(--text-face-primary);
+}
