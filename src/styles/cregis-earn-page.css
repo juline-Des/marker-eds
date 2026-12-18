@@ -1,9 +1,6 @@
 /* EA- Cregis Earn · Page Slot business UI (Figma 368:21310) */
 
-/* Active Module Menu-Item icons → face white on brand (Figma Apply_ModuleMenu) */
-.cregis-module-menu-item--active img {
-  filter: brightness(0) invert(1);
-}
+/* Active Module Menu-Item：图标走 currentColor（EdsNavIcon token），不再用 img invert */
 
 /* Figma Module Menu-Item ON_HOVER → Event/Hover */
 @media (hover: hover) {
