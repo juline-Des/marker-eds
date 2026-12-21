@@ -185,6 +185,7 @@
   --stroke-divider-page: color-mix(in srgb, var(--eds-base) 10%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  --material-base-tertiary: color-mix(in srgb, var(--eds-base) 40%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
   --material-decor-primary: var(--eds-decor);
   --material-brand-quaternary: color-mix(in srgb, var(--eds-brand) 20%, transparent);
@@ -248,6 +249,7 @@
   --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  --material-base-tertiary: color-mix(in srgb, var(--eds-base) 40%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
   --material-decor-primary: var(--eds-same-white);
   --text-base-primary: var(--text-primary);

@@ -404,6 +404,8 @@
   width: 12px;
   height: 12px;
   display: block;
+  flex-shrink: 0;
+  color: var(--material-base-tertiary);
 }
 
 .cregis-earn-product__facts {
