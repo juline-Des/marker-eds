@@ -325,7 +325,12 @@
   height: 295px;
   border-radius: 8px;
   border: 1px solid var(--stroke-outline-subtle);
-  /* Screenshots of Figma `375:1040` show every card on Material/Card Subtle. */
+  background: var(--box-page);
+}
+
+/* Figma 首卡 Material/Card Subtle 是鼠标经过态，默认卡片保持描边。 */
+.cregis-earn-product:hover {
+  border-color: transparent;
   background: color-mix(in srgb, var(--eds-base) 4%, transparent);
 }
 
