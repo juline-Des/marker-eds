@@ -25,6 +25,24 @@ export type EarnTxDetailData = {
   showEdsLink?: boolean;
 };
 
+/** Figma 字段图标：Stroke/Base Secondary `#020304` @ 60%。库内 SVG 是实色，用 mask 上色。 */
+function FieldIcon({ name, size }: { name: string; size: number }) {
+  const src = `/eds/icons/${encodeURIComponent(name)}.svg`;
+  return (
+    <span
+      className="earn-tx-detail-popup__field-icon"
+      style={{
+        width: size,
+        height: size,
+        WebkitMaskImage: `url("${src}")`,
+        maskImage: `url("${src}")`,
+      }}
+      aria-hidden
+      data-name={name}
+    />
+  );
+}
+
 function CopyButton({ value }: { value: string }) {
   return (
     <button
@@ -36,7 +54,7 @@ function CopyButton({ value }: { value: string }) {
         void navigator.clipboard?.writeText(value);
       }}
     >
-      <EdsInlineIcon name="eds-copy" size={12} />
+      <FieldIcon name="eds-copy" size={12} />
     </button>
   );
 }
@@ -52,7 +70,7 @@ function ShareButton({ value }: { value: string }) {
         void navigator.clipboard?.writeText(value);
       }}
     >
-      <EdsInlineIcon name="eds-share" size={12} />
+      <FieldIcon name="eds-share" size={12} />
     </button>
   );
 }
@@ -61,7 +79,7 @@ function DetailItem({ field }: { field: EarnTxDetailField }) {
   return (
     <div className="eds-popup-detail__item" data-name="Apply_Item@Cregis">
       <div className="eds-popup-detail__item-label" data-name="Popup Detail-Title">
-        <EdsInlineIcon name={field.icon ?? "eds-list-bullet"} size={16} />
+        <FieldIcon name={field.icon ?? "eds-list-bullet"} size={16} />
         <span>{field.label}</span>
       </div>
       <div className="eds-popup-detail__item-value" data-name="Popup Detail-Value">
