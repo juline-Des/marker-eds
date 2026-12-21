@@ -445,8 +445,6 @@
   left: 12px;
   top: 41px;
   width: 245px;
-  height: 1px;
-  background: var(--stroke-divider-page);
   pointer-events: none;
 }
 

@@ -50,6 +50,15 @@
   transform-origin: left center;
 }
 
+/* Figma Page Horizontal Dash=Yes：stroke 0.5、dash 1 / gap 1、#020304 @ 10% */
+.eds-divider--type-page.eds-divider--horizontal.eds-divider--dash {
+  background: repeating-linear-gradient(
+    to right,
+    var(--stroke-divider-page) 0 1px,
+    transparent 1px 2px
+  );
+}
+
 .eds-divider--type-navigator {
   background: transparent;
 }

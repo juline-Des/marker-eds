@@ -15,6 +15,7 @@ const customizeDefaults = {
   type: "module",
   direction: "horizontal",
   hide: false,
+  dash: false,
 } as const;
 
 const customizeControls: DocCustomizeControl[] = [
@@ -38,6 +39,7 @@ const customizeControls: DocCustomizeControl[] = [
     ],
   },
   { kind: "boolean", key: "hide", label: "隐藏" },
+  { kind: "boolean", key: "dash", label: "虚线" },
 ];
 
 const propRows: DocPropRow[] = [
@@ -61,6 +63,13 @@ const propRows: DocPropRow[] = [
     defaultValue: "false",
     description:
       "为 true 时保留占位不显示线条（如 Combo 可选顶部分隔）。",
+  },
+  {
+    name: "dash",
+    type: "boolean",
+    defaultValue: "false",
+    description:
+      "Figma Page Horizontal `Dash=Yes`。仅 type=page 且水平时生效：0.5px 线宽，1px 实线 + 1px 间隔。",
   },
 ];
 
@@ -90,9 +99,10 @@ export function DividerDocPage() {
           const direction = state.direction as DividerDirection;
           const type = state.type as DividerType;
           const hide = Boolean(state.hide);
+          const dash = Boolean(state.dash);
           return (
             <div className={previewHostClass(direction)}>
-              <Divider type={type} direction={direction} hide={hide} />
+              <Divider type={type} direction={direction} hide={hide} dash={dash} />
             </div>
           );
         }}

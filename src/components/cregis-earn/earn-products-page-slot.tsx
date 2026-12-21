@@ -1,5 +1,6 @@
 "use client";
 
+import { Divider } from "@/components/eds/divider";
 import { Paginer } from "@/components/eds/paginer";
 import { cryptoIconUrl, edsIconUrl } from "@/lib/crypto-icon-url";
 import "@/styles/cregis-earn-page.css";
@@ -159,14 +160,18 @@ function ProductCard({ product }: { product: EarnProduct }) {
 
       <div className="cregis-earn-product__facts">
         <ProductRow label="·  锁仓期限" value={product.lockDays} unit="天" unitGap={0} />
-        <span className="cregis-earn-product__fact-rule" data-name="Divider" />
+        <Divider type="page" dash className="cregis-earn-product__fact-rule" />
         <ProductRow
           label="·  最低起投"
           value={product.minAmount}
           unit={product.coin}
           unitGap={4}
         />
-        <span className="cregis-earn-product__fact-rule cregis-earn-product__fact-rule--second" data-name="Divider" />
+        <Divider
+          type="page"
+          dash
+          className="cregis-earn-product__fact-rule cregis-earn-product__fact-rule--second"
+        />
         <ProductRow
           label="·  剩余额度"
           value={product.remaining}
