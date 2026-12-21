@@ -297,3 +297,190 @@
   background: var(--material-decor-primary);
   color: var(--text-face-primary);
 }
+
+/* EA- Cregis Earn · 理财产品 Page Slot (Figma 375:1040) */
+.cregis-earn-products {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--box-page);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-products__grid {
+  position: absolute;
+  left: 24px;
+  top: 23px;
+  display: grid;
+  grid-template-columns: repeat(3, 309px);
+  gap: 20px;
+}
+
+.cregis-earn-product {
+  position: relative;
+  box-sizing: border-box;
+  width: 309px;
+  height: 295px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke-outline-subtle);
+  /* Screenshots of Figma `375:1040` show every card on Material/Card Subtle. */
+  background: color-mix(in srgb, var(--eds-base) 4%, transparent);
+}
+
+.cregis-earn-product__title {
+  position: relative;
+  height: 42px;
+}
+
+.cregis-earn-product__coin {
+  position: absolute;
+  left: 20px;
+  top: 13px;
+  width: 16px;
+  height: 16px;
+}
+
+.cregis-earn-product__name {
+  position: absolute;
+  left: 42px;
+  top: 12px;
+  width: 247px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--text-body-sm);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-product__title-rule {
+  position: absolute;
+  left: 0;
+  top: 42px;
+  width: 309px;
+  height: 1px;
+  background: var(--stroke-divider-page);
+}
+
+.cregis-earn-product__apy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 60px;
+  padding: 16px 20px;
+}
+
+.cregis-earn-product__apy-value {
+  margin: 0;
+  font-family: var(--eds-font-family);
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--text-brand-primary);
+  white-space: nowrap;
+}
+
+.cregis-earn-product__apy-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cregis-earn-product__apy-label {
+  font: var(--text-footnote);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.cregis-earn-product__apy-info {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.cregis-earn-product__facts {
+  position: relative;
+  margin: 0 20px;
+  width: 269px;
+}
+
+.cregis-earn-product__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 269px;
+  height: 42px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--box-menu);
+}
+
+.cregis-earn-product__row-label {
+  margin: 0;
+  font: var(--text-body-sm);
+  color: var(--text-base-secondary);
+  white-space: pre;
+}
+
+.cregis-earn-product__row-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font: var(--text-body-sm);
+  color: var(--text-base-primary);
+  white-space: nowrap;
+}
+
+.cregis-earn-product__fact-rule {
+  position: absolute;
+  left: 12px;
+  top: 41px;
+  width: 245px;
+  height: 1px;
+  background: var(--stroke-divider-page);
+  pointer-events: none;
+}
+
+.cregis-earn-product__fact-rule--second {
+  top: 83px;
+}
+
+.cregis-earn-product__cta {
+  position: absolute;
+  left: 20px;
+  top: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 269px;
+  height: 30px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--material-decor-primary);
+  color: var(--text-face-primary);
+  font: var(--text-body-sm-strong);
+  cursor: pointer;
+}
+
+.cregis-earn-product__cta--sold {
+  background: color-mix(in srgb, var(--eds-decor) 20%, transparent);
+  color: var(--text-face-primary);
+  cursor: default;
+}
+
+.cregis-module-menu {
+  pointer-events: auto;
+}
+
+.cregis-module-menu-item {
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
