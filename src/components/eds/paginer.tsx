@@ -20,17 +20,27 @@ function EdsInlineIcon({ name, size = 16 }: { name: string; size?: number }) {
 export type PaginerProps = {
   totalResults?: number;
   activePage?: number;
+  pageCount?: number;
   showStatistics?: boolean;
   className?: string;
+  onPageChange?: (page: number) => void;
 };
 
 /** Figma `CD` · `Apply_Paginer@Cregis` default ENG variant. */
 export function Paginer({
   totalResults = 8,
   activePage = 1,
+  pageCount = 1,
   showStatistics = true,
   className,
+  onPageChange,
 }: PaginerProps) {
+  const go = (page: number) => {
+    if (!onPageChange) return;
+    const next = Math.min(Math.max(page, 1), Math.max(pageCount, 1));
+    if (next !== activePage) onPageChange(next);
+  };
+
   return (
     <div
       className={cn("eds-paginer", className)}
@@ -41,23 +51,42 @@ export function Paginer({
       <div className="eds-paginer__inner">
         <div className="eds-paginer__left">
           <div className="eds-paginer__nav">
-            <button type="button" tabIndex={-1} className="eds-paginer__page-btn">
+            <button
+              type="button"
+              className="eds-paginer__page-btn"
+              aria-label="第一页"
+              onClick={() => go(1)}
+            >
               <EdsInlineIcon name="eds-arrow-go-first" />
             </button>
-            <button type="button" tabIndex={-1} className="eds-paginer__page-btn">
+            <button
+              type="button"
+              className="eds-paginer__page-btn"
+              aria-label="上一页"
+              onClick={() => go(activePage - 1)}
+            >
               <EdsInlineIcon name="eds-arrow-left-mini-ios" />
             </button>
             <button
               type="button"
-              tabIndex={-1}
               className="eds-paginer__page-btn eds-paginer__page-btn--active"
             >
               {activePage}
             </button>
-            <button type="button" tabIndex={-1} className="eds-paginer__page-btn">
+            <button
+              type="button"
+              className="eds-paginer__page-btn"
+              aria-label="下一页"
+              onClick={() => go(activePage + 1)}
+            >
               <EdsInlineIcon name="eds-arrow-right-mini-ios" />
             </button>
-            <button type="button" tabIndex={-1} className="eds-paginer__page-btn">
+            <button
+              type="button"
+              className="eds-paginer__page-btn"
+              aria-label="最后一页"
+              onClick={() => go(pageCount)}
+            >
               <EdsInlineIcon name="eds-arrow-go-last" />
             </button>
           </div>

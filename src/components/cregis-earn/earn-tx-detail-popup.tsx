@@ -8,13 +8,21 @@ import "@/styles/eds-overlay.css";
 import "@/styles/eds-popup-detail.css";
 import "@/styles/earn-tx-detail-popup.css";
 
+export type EarnTxDetailField = {
+  label: string;
+  value: string;
+  /** Icon from /components/icons; omit to keep the default list bullet. */
+  icon?: string;
+  copy?: boolean;
+  share?: boolean;
+};
+
 export type EarnTxDetailData = {
   title: string;
   amount: string;
-  amountTone: "brand" | "danger";
-  txId: string;
-  orderId: string;
-  tripartiteId: string;
+  amountTone: "brand" | "danger" | "default";
+  fields: EarnTxDetailField[];
+  showEdsLink?: boolean;
 };
 
 function CopyButton({ value }: { value: string }) {
@@ -33,16 +41,33 @@ function CopyButton({ value }: { value: string }) {
   );
 }
 
-function DetailItem({ label, value }: { label: string; value: string }) {
+function ShareButton({ value }: { value: string }) {
+  return (
+    <button
+      type="button"
+      className="earn-tx-detail-popup__copy"
+      aria-label="分享"
+      data-name="iCons Container Simple"
+      onClick={() => {
+        void navigator.clipboard?.writeText(value);
+      }}
+    >
+      <EdsInlineIcon name="eds-share" size={12} />
+    </button>
+  );
+}
+
+function DetailItem({ field }: { field: EarnTxDetailField }) {
   return (
     <div className="eds-popup-detail__item" data-name="Apply_Item@Cregis">
       <div className="eds-popup-detail__item-label" data-name="Popup Detail-Title">
-        <EdsInlineIcon name="eds-list-bullet" size={16} />
-        <span>{label}</span>
+        <EdsInlineIcon name={field.icon ?? "eds-list-bullet"} size={16} />
+        <span>{field.label}</span>
       </div>
       <div className="eds-popup-detail__item-value" data-name="Popup Detail-Value">
-        <span>{value}</span>
-        <CopyButton value={value} />
+        <span>{field.value}</span>
+        {field.copy ? <CopyButton value={field.value} /> : null}
+        {field.share ? <ShareButton value={field.value} /> : null}
       </div>
     </div>
   );
@@ -117,9 +142,8 @@ export function EarnTxDetailPopup({
               <p
                 className={cn(
                   "eds-popup-detail__headline-text",
-                  data.amountTone === "brand"
-                    ? "earn-tx-detail-popup__amount--brand"
-                    : "earn-tx-detail-popup__amount--danger",
+                  data.amountTone === "brand" && "earn-tx-detail-popup__amount--brand",
+                  data.amountTone === "danger" && "earn-tx-detail-popup__amount--danger",
                 )}
               >
                 {data.amount}
@@ -129,12 +153,14 @@ export function EarnTxDetailPopup({
           </header>
 
           <div className="eds-popup-detail__section" data-name="Data Combo">
-            <DetailItem label="交易订单号" value={data.txId} />
-            <DetailItem label="申购订单ID" value={data.orderId} />
-            <DetailItem label="三方业务编号" value={data.tripartiteId} />
-            <a className="eds-popup-detail__link" href="#eds" onClick={(e) => e.preventDefault()}>
-              Connect to EDS
-            </a>
+            {data.fields.map((field) => (
+              <DetailItem key={field.label} field={field} />
+            ))}
+            {data.showEdsLink ? (
+              <a className="eds-popup-detail__link" href="#eds" onClick={(e) => e.preventDefault()}>
+                Connect to EDS
+              </a>
+            ) : null}
           </div>
         </section>
       </div>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   CregisEarnPageSlot,
   EARN_TX_ROWS,
+  earnTxDetailFields,
   type EarnTxRow,
 } from "@/components/cregis-earn/cregis-earn-page-slot";
 import {
@@ -19,9 +20,8 @@ function toDetailData(row: EarnTxRow): EarnTxDetailData {
     title: row.type,
     amount: `${row.amount} ${row.coin}`,
     amountTone: row.amountTone,
-    txId: row.txIdFull,
-    orderId: row.orderIdFull,
-    tripartiteId: row.tripartiteId,
+    fields: earnTxDetailFields(row),
+    showEdsLink: row.type === "持仓收益",
   };
 }
 
@@ -46,6 +46,7 @@ function writeDetailUrl(txIdFull: string | null) {
  */
 export function CregisEarnShowcase() {
   const [detail, setDetail] = useState<EarnTxDetailData | null>(null);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     setDetail(detailFromUrl());
@@ -70,7 +71,7 @@ export function CregisEarnShowcase() {
       data-earn-level={detail ? "理财账户/详情" : "理财账户"}
     >
       <LayoutAtCregis>
-        <CregisEarnPageSlot onOpenDetail={openDetail} />
+        <CregisEarnPageSlot onOpenDetail={openDetail} page={page} onPageChange={setPage} />
       </LayoutAtCregis>
       {detail ? <EarnTxDetailPopup data={detail} onClose={closeDetail} /> : null}
     </div>
