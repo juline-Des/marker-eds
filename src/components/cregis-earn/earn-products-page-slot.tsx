@@ -2,7 +2,7 @@
 
 import { Divider } from "@/components/eds/divider";
 import { Paginer } from "@/components/eds/paginer";
-import { cryptoIconUrl, edsIconUrl } from "@/lib/crypto-icon-url";
+import { cryptoIconUrl } from "@/lib/crypto-icon-url";
 import "@/styles/cregis-earn-page.css";
 
 export type EarnProduct = {
@@ -149,12 +149,24 @@ function ProductCard({ product }: { product: EarnProduct }) {
         <p className="cregis-earn-product__apy-value">{product.apy}</p>
         <span className="cregis-earn-product__apy-meta">
           <span className="cregis-earn-product__apy-label">年化收益</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            alt=""
+          {/* Figma eds-information 12px：描边 Material/Base Tertiary，居中，字重 1 */}
+          <svg
             className="cregis-earn-product__apy-info"
-            src={edsIconUrl("eds-information")}
-          />
+            viewBox="0 0 12 12"
+            width="12"
+            height="12"
+            fill="none"
+            aria-hidden
+            data-name="eds-information"
+          >
+            <path
+              d="M6 8.33654V5.61058M6 3.5625V4.125M11.0625 6C11.0625 8.79594 8.79594 11.0625 6 11.0625C3.20406 11.0625 0.9375 8.79594 0.9375 6C0.9375 3.20406 3.20406 0.9375 6 0.9375C8.79594 0.9375 11.0625 3.20406 11.0625 6Z"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </span>
       </div>
 
