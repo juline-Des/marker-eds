@@ -8,6 +8,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
+import { DevInspectOverlay } from "@/components/cregis-earn/dev-inspect-overlay";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 import "@/styles/shell-debug-rail.css";
 
@@ -429,6 +430,8 @@ export function ShellDebugRail() {
           onClick={() => togglePopover("qa")}
         />
       </div>
+
+      <DevInspectOverlay active={devActive} />
     </div>
   );
 }

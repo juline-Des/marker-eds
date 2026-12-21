@@ -1,0 +1,185 @@
+/* Shell Dev inspect — aligned with work-cregis-desktop inspect accents */
+
+.cregis-app-preview[data-dev-inspect-active] {
+  cursor: crosshair;
+}
+
+.cregis-app-preview[data-dev-inspect-active] * {
+  cursor: inherit;
+}
+
+.dev-inspect-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+}
+
+.dev-inspect-overlay__map-frame {
+  position: fixed;
+  box-sizing: border-box;
+  border: 1.2px solid #6f4dff;
+  background: transparent;
+  pointer-events: none;
+}
+
+.dev-inspect-overlay__map-padding {
+  position: fixed;
+  box-sizing: border-box;
+  background: color-mix(in srgb, #22c55e 24%, transparent);
+  pointer-events: none;
+}
+
+.dev-inspect-overlay__map-gap {
+  position: fixed;
+  box-sizing: border-box;
+  background: color-mix(in srgb, #ec008c 40%, transparent);
+  pointer-events: none;
+}
+
+.dev-inspect-overlay__selection {
+  position: fixed;
+  box-sizing: border-box;
+  border: 2px solid var(--dev-inspect-accent, #ff308d);
+  pointer-events: none;
+}
+
+.dev-inspect-overlay__label {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--dev-inspect-accent, #ff308d);
+  color: #fff;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dev-inspect-overlay__size {
+  position: absolute;
+  bottom: -22px;
+  left: 0;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--dev-inspect-accent, #ff308d) 92%, #000);
+  color: #fff;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dev-inspect-overlay__pad {
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, #22c55e 40%, transparent);
+  pointer-events: none;
+}
+
+.dev-inspect-overlay__gap {
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, #ec008c 45%, transparent);
+  pointer-events: none;
+}
+
+.dev-inspect-overlay__spacing-label {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, #020304 72%, transparent);
+  color: #fff;
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.dev-inspect-panel {
+  position: fixed;
+  z-index: 9995;
+  width: 280px;
+  max-height: min(420px, calc(100vh - 24px));
+  overflow: auto;
+  pointer-events: auto;
+  border-radius: var(--radius-md, 12px);
+  background: var(--box-popup, #fff);
+  box-shadow:
+    0 0 0 0.5px color-mix(in srgb, #020304 12%, transparent),
+    0 8px 48px color-mix(in srgb, #020304 28%, transparent);
+  color: var(--text-base-primary, #020304);
+}
+
+.dev-inspect-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--stroke-divider-page, #0203041a);
+}
+
+.dev-inspect-panel__title {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dev-inspect-panel__close {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--text-base-secondary);
+}
+
+.dev-inspect-panel__close:hover {
+  background: var(--event-hover);
+}
+
+.dev-inspect-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.dev-inspect-panel__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dev-inspect-panel__row-label {
+  color: var(--text-base-secondary);
+  flex-shrink: 0;
+}
+
+.dev-inspect-panel__row-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: right;
+  word-break: break-all;
+}
+
+.dev-inspect-panel__hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-base-secondary);
+}
