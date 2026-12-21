@@ -1,31 +1,45 @@
+"use client";
+
 import { EdsNavIcon } from "@/components/cregis-earn/eds-nav-icon";
 import { Divider } from "@/components/eds/divider";
+import "@/styles/cregis-earn-page.css";
+
+export type EarnMenuLabel = "理财账户" | "理财产品" | "当前持仓" | "汇款地址";
 
 type MenuLeaf = {
-  label: string;
+  label: EarnMenuLabel;
   icon: string;
-  active?: boolean;
 };
 
 /** Figma `Market Apply_ModuleMenu@Cregis` on EA- Cregis Earn. */
 const ITEMS: MenuLeaf[] = [
-  { label: "理财账户", icon: "eds-coin-plate", active: true },
+  { label: "理财账户", icon: "eds-coin-plate" },
   { label: "理财产品", icon: "eds-financial" },
   /** Figma layer still named `eds-add`; rendered SVG is `eds-text-logs-policy`. */
   { label: "当前持仓", icon: "eds-text-logs-policy" },
   { label: "汇款地址", icon: "eds-address-books" },
 ];
 
-function ModuleMenuItem({ item }: { item: MenuLeaf }) {
-  const active = item.active;
+function ModuleMenuItem({
+  item,
+  active,
+  onSelect,
+}: {
+  item: MenuLeaf;
+  active: boolean;
+  onSelect?: (label: EarnMenuLabel) => void;
+}) {
   return (
-    <div
+    <button
+      type="button"
       className={`cregis-module-menu-item motion-ease is-paint flex w-[184px] shrink-0 items-center gap-[var(--spacing-2)] overflow-hidden rounded-[var(--radius-sm)] p-[var(--spacing-2)] ${
         active
           ? "cregis-module-menu-item--active motion-none bg-[var(--event-focus-brand)] text-[var(--text-same-white-primary)]"
           : "h-[38px] bg-[var(--material-hide)] text-[var(--text-base-primary)]"
       }`}
       data-name="Module Menu-Item"
+      aria-current={active ? "page" : undefined}
+      onClick={onSelect ? () => onSelect(item.label) : undefined}
     >
       <div className="flex min-w-0 flex-1 items-center gap-[var(--spacing-2)]">
         {/* Figma 16px 图标：线宽/颜色见 cregis-earn-page.css（stroke-lg + stroke-base-secondary） */}
@@ -38,23 +52,34 @@ function ModuleMenuItem({ item }: { item: MenuLeaf }) {
           {item.label}
         </p>
       </div>
-    </div>
+    </button>
   );
 }
 
-export function ModuleMenuEarn(_props?: { dividerEdgeSrc?: string }) {
-  const [active, ...rest] = ITEMS;
+export function ModuleMenuEarn({
+  activeLabel = "理财账户",
+  onSelect,
+}: {
+  dividerEdgeSrc?: string;
+  activeLabel?: EarnMenuLabel;
+  onSelect?: (label: EarnMenuLabel) => void;
+} = {}) {
+  const [first, ...rest] = ITEMS;
 
   return (
     <div
-      className="z-10 absolute left-[73px] top-[60px] h-[740px] w-[200px] bg-[var(--box-page)]"
+      className="cregis-module-menu z-10 absolute left-[73px] top-[60px] h-[740px] w-[200px] bg-[var(--box-page)]"
       data-name="Market Apply_ModuleMenu@Cregis"
     >
       <div
         className="absolute left-0 top-[8px] flex w-[200px] flex-col items-center justify-center gap-[12px]"
         data-name="Item Combo"
       >
-        <ModuleMenuItem item={active} />
+        <ModuleMenuItem
+          item={first}
+          active={activeLabel === first.label}
+          onSelect={onSelect}
+        />
         <div
           className="flex w-full shrink-0 flex-col items-center justify-center gap-[12px]"
           data-name="Crumb"
@@ -65,7 +90,12 @@ export function ModuleMenuEarn(_props?: { dividerEdgeSrc?: string }) {
             data-name="UnTitle"
           >
             {rest.map((item) => (
-              <ModuleMenuItem key={item.label} item={item} />
+              <ModuleMenuItem
+                key={item.label}
+                item={item}
+                active={activeLabel === item.label}
+                onSelect={onSelect}
+              />
             ))}
           </div>
         </div>

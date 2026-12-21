@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { ApplyNavBarCregis } from "@/components/cregis-earn/apply-nav-bar-cregis";
-import { ModuleMenuEarn } from "@/components/cregis-earn/module-menu-earn";
+import {
+  ModuleMenuEarn,
+  type EarnMenuLabel,
+} from "@/components/cregis-earn/module-menu-earn";
 import { EgContainer } from "@/components/eds/container";
 import { Divider } from "@/components/eds/divider";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
@@ -13,7 +16,15 @@ import { edsIconUrl } from "@/lib/crypto-icon-url";
  *
  * HP：恢复 Nav `box-menu` 底色 + Page Divider 分割线（Nav|Module / ToolBar 底）。
  */
-export function LayoutAtCregis({ children }: { children?: ReactNode }) {
+export function LayoutAtCregis({
+  children,
+  menuActive,
+  onMenuSelect,
+}: {
+  children?: ReactNode;
+  menuActive?: EarnMenuLabel;
+  onMenuSelect?: (label: EarnMenuLabel) => void;
+}) {
   return (
     <div
       className="eds-layout-host pointer-events-none relative isolate h-[800px] w-[1280px] shrink-0 overflow-hidden rounded-[var(--radius-lg)]"
@@ -35,7 +46,7 @@ export function LayoutAtCregis({ children }: { children?: ReactNode }) {
       </div>
 
       <ApplyNavBarCregis />
-      <ModuleMenuEarn />
+      <ModuleMenuEarn activeLabel={menuActive} onSelect={onMenuSelect} />
       <ToolBarMarket />
 
       <div

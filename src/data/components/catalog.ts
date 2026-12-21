@@ -70,7 +70,7 @@ export const componentCatalog: ComponentCatalogSection[] = [
       {
         slug: "divider",
         label: "Divider",
-        description: "水平与垂直内容分割线。",
+        description: "水平与垂直内容分割线；Page 水平线可切换虚线。",
         status: "implemented",
       },
     ],

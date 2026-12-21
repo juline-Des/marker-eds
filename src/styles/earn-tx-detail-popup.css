@@ -26,10 +26,14 @@
   position: relative;
   z-index: 1;
   display: flex;
+  /* Figma Tooltip `I375:6412;66:30165` — 详情弹窗固定宽高 880×620，内容 hug 也不收缩 */
   width: 880px;
-  max-width: calc(100% - 48px);
+  height: 620px;
+  min-width: 880px;
+  min-height: 620px;
+  max-width: 880px;
   max-height: 620px;
-  min-height: 299px;
+  flex-shrink: 0;
   flex-direction: column;
   overflow: auto;
   border-radius: var(--radius-lg);
