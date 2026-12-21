@@ -4,9 +4,13 @@ import { Paginer } from "@/components/eds/paginer";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 import "@/styles/cregis-earn-page.css";
 
-type EarnTxRow = {
+export type EarnTxRow = {
   txId: string;
   orderId: string;
+  /** Full ids for detail popup (Figma `375:5916`). */
+  txIdFull: string;
+  orderIdFull: string;
+  tripartiteId: string;
   type: string;
   coin: string;
   coinName: string;
@@ -17,14 +21,17 @@ type EarnTxRow = {
 };
 
 /** Figma EA- Cregis Earn · 理财账户 sample rows (368:21307 / 369:23243 / 369:23284). */
-const TX_ROWS: EarnTxRow[] = [
+export const EARN_TX_ROWS: EarnTxRow[] = [
   {
     txId: "TX202407...0001",
     orderId: "ORD20240...1001",
+    txIdFull: "TX2024071500002",
+    orderIdFull: "ORD20240701002",
+    tripartiteId: "Coinbase_order_800389028",
     type: "持仓收益",
     coin: "USDT",
     coinName: "eds-usdt-tether usd",
-    amount: "+ 11.23",
+    amount: "+ 11.12",
     amountTone: "brand",
     hash: "——",
     time: "2027-10-23  12:22:54",
@@ -32,6 +39,9 @@ const TX_ROWS: EarnTxRow[] = [
   {
     txId: "TX202407...0002",
     orderId: "ORD20240...1002",
+    txIdFull: "TX2024071500003",
+    orderIdFull: "ORD20240701003",
+    tripartiteId: "Coinbase_order_800389029",
     type: "申购锁仓",
     coin: "USDC",
     coinName: "eds-usdc-usdcoin",
@@ -43,6 +53,9 @@ const TX_ROWS: EarnTxRow[] = [
   {
     txId: "TX202407...0003",
     orderId: "ORD20240...1003",
+    txIdFull: "TX2024071500004",
+    orderIdFull: "ORD20240701004",
+    tripartiteId: "Coinbase_order_800389030",
     type: "到期兑付",
     coin: "USDC",
     coinName: "eds-usdc-usdcoin",
@@ -54,6 +67,9 @@ const TX_ROWS: EarnTxRow[] = [
   {
     txId: "TX202407...0004",
     orderId: "ORD20240...1004",
+    txIdFull: "TX2024071500005",
+    orderIdFull: "ORD20240701005",
+    tripartiteId: "Coinbase_order_800389031",
     type: "到期兑付",
     coin: "USDC",
     coinName: "eds-usdc-usdcoin",
@@ -102,7 +118,11 @@ function TableHeaderCell({
  * Page Slot content — Figma `EA- Cregis Earn 理财账户` business frame.
  * Shell (`Layout@Cregis`) stays read-only; cells use Marker/eds `List=L` / `List=Operation` / `Paginer`.
  */
-export function CregisEarnPageSlot() {
+export function CregisEarnPageSlot({
+  onOpenDetail,
+}: {
+  onOpenDetail?: (row: EarnTxRow) => void;
+}) {
   return (
     <div className="cregis-earn-page" data-name="Page Slot" data-figma-ref="368:21310">
       <section className="cregis-earn-page__summary" data-name="Date">
@@ -157,7 +177,7 @@ export function CregisEarnPageSlot() {
         <TableHeaderCell className="cregis-earn-page__th--op" labels={["操作"]} end />
       </div>
 
-      {TX_ROWS.map((row, index) => (
+      {EARN_TX_ROWS.map((row, index) => (
         <div
           key={row.txId}
           className="cregis-earn-page__row motion-ease is-paint"
@@ -209,6 +229,7 @@ export function CregisEarnPageSlot() {
             list="Large"
             number="1"
             primaryLabel="详情"
+            onPrimaryClick={onOpenDetail ? () => onOpenDetail(row) : undefined}
           />
         </div>
       ))}

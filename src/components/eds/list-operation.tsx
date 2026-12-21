@@ -14,6 +14,8 @@ export type ListOperationProps = {
   secondaryLabel?: string;
   /** Decor button label — Figma sample `Button`. */
   primaryLabel?: string;
+  /** When set, primary (Decor) button is interactive. */
+  onPrimaryClick?: () => void;
   className?: string;
 };
 
@@ -26,6 +28,7 @@ export function ListOperation({
   number = "More",
   secondaryLabel = "Button",
   primaryLabel = "Button",
+  onPrimaryClick,
   className,
 }: ListOperationProps) {
   return (
@@ -45,7 +48,13 @@ export function ListOperation({
           {secondaryLabel}
         </Button>
       ) : null}
-      <Button variant="solid" tone="decor" size="md" tabIndex={-1}>
+      <Button
+        variant="solid"
+        tone="decor"
+        size="md"
+        tabIndex={onPrimaryClick ? 0 : -1}
+        onClick={onPrimaryClick}
+      >
         {primaryLabel}
       </Button>
     </div>

@@ -1,0 +1,84 @@
+/* EA- Cregis Earn · 理财账户/详情 Apply_Popup@Cregis `375:6412` */
+
+.earn-tx-detail-popup {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.earn-tx-detail-popup__bg {
+  position: absolute;
+  inset: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  /* Figma Popup-BG. — effect/popup-background #020304 @ 50% */
+  background: color-mix(in srgb, var(--material-base-primary, #020304) 50%, transparent);
+  cursor: pointer;
+}
+
+.earn-tx-detail-popup__box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 880px;
+  max-width: calc(100% - 48px);
+  max-height: 620px;
+  min-height: 299px;
+  flex-direction: column;
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: var(--box-popup, var(--box-page));
+  box-shadow:
+    1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow, #dcdcdc),
+    -1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow, #dcdcdc),
+    0 0 0 0.5px var(--effect-vulvar-shadow-glow, #dcdcdc),
+    0 var(--depth-deep, 8px) var(--blur-deep, 48px) 0 var(--effect-vulvar-shadow, #02030440);
+}
+
+.earn-tx-detail-popup__detail {
+  width: 100%;
+  align-items: stretch;
+  background: transparent;
+}
+
+.earn-tx-detail-popup__detail .eds-popup-detail__title {
+  text-align: left;
+}
+
+.earn-tx-detail-popup__amount--brand {
+  color: var(--text-brand-primary, var(--eds-brand));
+}
+
+.earn-tx-detail-popup__amount--danger {
+  color: var(--text-danger, #e5484d);
+}
+
+.earn-tx-detail-popup__close {
+  cursor: pointer;
+}
+
+.earn-tx-detail-popup__close:hover {
+  background: var(--event-hover);
+}
+
+.earn-tx-detail-popup__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-1);
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-base-secondary);
+}
+
+.earn-tx-detail-popup__copy:hover {
+  background: var(--event-hover);
+}
