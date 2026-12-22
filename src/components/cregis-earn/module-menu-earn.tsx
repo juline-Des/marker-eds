@@ -42,7 +42,7 @@ function ModuleMenuItem({
       onClick={onSelect ? () => onSelect(item.label) : undefined}
     >
       <div className="flex min-w-0 flex-1 items-center gap-[var(--spacing-2)]">
-        {/* Figma 16px 图标：线宽/颜色见 cregis-earn-page.css（stroke-lg + stroke-base-secondary） */}
+        {/* Figma 16px 图标：屏幕线宽 1.4，颜色 stroke-base-secondary，见 cregis-earn-page.css */}
         <EdsNavIcon name={item.icon} size="sm" />
         <p
           className={`max-w-[144px] truncate text-[length:var(--body-size-medium)] leading-[var(--body-line-height-medium)] ${
