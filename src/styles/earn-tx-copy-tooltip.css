@@ -43,7 +43,7 @@
 }
 
 .earn-tx-copy-value:hover .earn-tx-copy-value__text,
-.earn-tx-copy-value--open .earn-tx-copy-value__text,
+.earn-tx-copy-value--open:not(.earn-tx-copy-value--secondary) .earn-tx-copy-value__text,
 .earn-tx-copy-value:hover.earn-tx-copy-value--secondary .earn-tx-copy-value__text,
 .earn-tx-copy-value--open.earn-tx-copy-value--secondary .earn-tx-copy-value__text {
   color: var(--eds-brand);
@@ -61,7 +61,8 @@
   width: max-content;
   padding: var(--spacing-1);
   /* Figma Popup Box Fill + Shadow，AG - Effect `30:338` */
-  border-radius: var(--scale-4);
+  /* HP：悬停展开层圆角 8px */
+  border-radius: var(--radius-sm);
   background:
     linear-gradient(0deg, var(--box-flotation) 0%, var(--box-flotation) 100%),
     var(--effect-flotation-box);
