@@ -67,14 +67,40 @@ export function EarnTxCopyValue({
       if (!trigger || !rect) return;
       const cell = trigger.closest(".eds-list-l")?.getBoundingClientRect();
       const anchorBottom = cell?.bottom ?? rect.bottom;
-      const width = panel?.offsetWidth ?? 0;
-      const height = panel?.offsetHeight ?? 0;
-      const left = align === "end" ? rect.right - width : rect.left;
+      if (panel) panel.style.paddingLeft = "";
+      let width = panel?.offsetWidth ?? 0;
+      let height = panel?.offsetHeight ?? 0;
       const below = anchorBottom + TIP_GAP;
-      const top =
+      let top =
         below + height > window.innerHeight - 8
           ? Math.max(8, rect.top - height - TIP_GAP)
           : below;
+      let left = align === "end" ? rect.right - width : rect.left;
+      if (align === "end" && panel && width > 0) {
+        const radius = Number.parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
+        const host = trigger.closest(".cregis-earn-page");
+        const labels = host?.querySelectorAll(
+          ".eds-list-l__primary, .eds-list-l__secondary, .earn-tx-copy-value__text",
+        );
+        let coverLeft = left;
+        labels?.forEach((node) => {
+          const label = (node as HTMLElement).getBoundingClientRect();
+          const overlapsY = label.bottom > top && label.top < top + height;
+          const sliced = label.left < left && label.right > left;
+          if (overlapsY && sliced) coverLeft = Math.min(coverLeft, label.left - radius);
+        });
+        if (coverLeft < left) {
+          const basePad = Number.parseFloat(getComputedStyle(panel).paddingLeft) || 0;
+          panel.style.paddingLeft = `${basePad + (left - coverLeft)}px`;
+          width = panel.offsetWidth;
+          height = panel.offsetHeight;
+          top =
+            below + height > window.innerHeight - 8
+              ? Math.max(8, rect.top - height - TIP_GAP)
+              : below;
+          left = rect.right - width;
+        }
+      }
       setPos({ top, left });
     };
     place();
