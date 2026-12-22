@@ -21,11 +21,14 @@ export function EarnTxCopyValue({
   full,
   tone = "primary",
   copyLabel,
+  align = "start",
 }: {
   display: string;
   full: string;
   tone?: "primary" | "secondary";
   copyLabel: string;
+  /** 左列字段左对齐，右列交易哈希右对齐。弹窗对应边与字段边对齐，不平移、不居中。 */
+  align?: "start" | "end";
 }) {
   const tipId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -66,15 +69,13 @@ export function EarnTxCopyValue({
       const anchorBottom = cell?.bottom ?? rect.bottom;
       const width = panel?.offsetWidth ?? 0;
       const height = panel?.offsetHeight ?? 0;
-      const host = trigger.closest(".cregis-earn-page")?.getBoundingClientRect();
-      const minLeft = Math.max(8, (host?.left ?? 0) + 8);
-      const maxRight = Math.min(window.innerWidth - 8, (host?.right ?? window.innerWidth) - 8);
-      const left = Math.min(Math.max(minLeft, rect.left), Math.max(minLeft, maxRight - width));
       const below = anchorBottom + TIP_GAP;
       const top =
         below + height > window.innerHeight - 8
           ? Math.max(8, rect.top - height - TIP_GAP)
           : below;
+      const fieldRight = cell?.right ?? rect.right;
+      const left = align === "end" ? fieldRight - width : rect.left;
       setPos({ top, left });
     };
     place();
@@ -84,7 +85,7 @@ export function EarnTxCopyValue({
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
     };
-  }, [open, full]);
+  }, [open, full, align]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -143,6 +144,7 @@ export function EarnTxCopyValue({
               role="tooltip"
               style={{ top: pos.top, left: pos.left, maxWidth: COPY_MAX_WIDTH }}
               data-name="Tooltip"
+              data-align={align}
               onPointerEnter={openTip}
               onPointerLeave={scheduleClose}
             >

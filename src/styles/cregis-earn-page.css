@@ -198,6 +198,24 @@
   flex-shrink: 0;
 }
 
+/* 表头下方到分页上方。8 行高于这块区域，在 Page Slot 内滚动。分页留在区域外。 */
+.cregis-earn-page__rows {
+  position: absolute;
+  left: 0;
+  top: 259px;
+  bottom: 53px;
+  width: 1007px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* 行是绝对定位，补出 8 行高度，滚动才能到最后一行。 */
+.cregis-earn-page__rows::after {
+  content: "";
+  display: block;
+  height: 528px;
+}
+
 .cregis-earn-page__row {
   position: absolute;
   left: 0;
@@ -211,33 +229,14 @@
   cursor: default;
 }
 
-/* Figma EA- Cregis Earn · 交易记录行：Event/Hover；eds-copy 仅悬停或展开选中时露出 */
-.cregis-earn-page__row .eds-list-l__copy {
-  display: none;
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-  color: var(--material-base-secondary);
-}
-
-.cregis-earn-page__row .eds-list-l__copy path {
-  stroke-width: calc(var(--stroke-lg) * 32 / 12);
-}
-
+/* Figma EA- Cregis Earn · 交易记录行：Event/Hover。字段值旁不露复制图标，复制只在悬停弹窗内。 */
 .cregis-earn-page__row:has(.earn-tx-copy-value--open) {
   background-color: var(--event-hover);
-}
-
-.cregis-earn-page__row:has(.earn-tx-copy-value--open) .eds-list-l__copy {
-  display: block;
 }
 
 @media (hover: hover) {
   .cregis-earn-page__row:hover {
     background-color: var(--event-hover);
-  }
-
-  .cregis-earn-page__row:hover .eds-list-l__copy {
-    display: block;
   }
 }
 
