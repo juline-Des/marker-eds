@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Divider } from "@/components/eds/divider";
+import { EarnCopyIcon } from "@/components/cregis-earn/earn-copy-icon";
 import { cn } from "@/lib/cn";
 import "@/styles/eds-overlay.css";
 import "@/styles/eds-popup-detail.css";
@@ -71,7 +72,7 @@ function CopyButton({ value }: { value: string }) {
         void navigator.clipboard?.writeText(value);
       }}
     >
-      <FieldIcon name="eds-copy" size={12} />
+      <EarnCopyIcon className="earn-tx-detail-popup__copy-icon" />
     </button>
   );
 }

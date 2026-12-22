@@ -181,10 +181,19 @@
   --box-page: var(--eds-page);
   --box-menu: var(--eds-menu);
   --box-popup: var(--eds-popup);
+  /* Figma Box/Flotation → Primitives/EDS Popup */
+  --box-flotation: var(--eds-popup);
+  /* Figma Effect/Flotation Box `#e2e4e6` @ 60% */
+  --effect-flotation-box: color-mix(in srgb, var(--eds-flotation) 60%, transparent);
+  /* Figma Effect/Vulvar Shadow `#020304` @ 25% */
+  --effect-vulvar-shadow: color-mix(in srgb, var(--eds-same-black) 25%, transparent);
+  --effect-vulvar-shadow-glow: var(--eds-vulvar-glow);
   /* Figma Stroke/Divider Page `#0203041a` (~10%) */
   --stroke-divider-page: color-mix(in srgb, var(--eds-base) 10%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  /* Figma Material/Base Secondary `#020304` @ 60% */
+  --material-base-secondary: color-mix(in srgb, var(--eds-base) 60%, transparent);
   --material-base-tertiary: color-mix(in srgb, var(--eds-base) 40%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
   --material-decor-primary: var(--eds-decor);
@@ -246,9 +255,18 @@
   --box-page: var(--eds-page);
   --box-menu: var(--eds-menu);
   --box-popup: var(--eds-popup);
+  /* Figma Box/Flotation → Primitives/EDS Popup */
+  --box-flotation: var(--eds-popup);
+  /* Figma Effect/Flotation Box `#232527` @ 60% */
+  --effect-flotation-box: color-mix(in srgb, var(--eds-flotation) 60%, transparent);
+  /* Figma Effect/Vulvar Shadow `#020304` @ 60% */
+  --effect-vulvar-shadow: color-mix(in srgb, var(--eds-same-black) 60%, transparent);
+  --effect-vulvar-shadow-glow: var(--eds-vulvar-glow);
   --stroke-divider-page: color-mix(in srgb, var(--eds-base) 8%, transparent);
   --material-hide: transparent;
   --material-same-white-tertiary: color-mix(in srgb, var(--eds-same-white) 20%, transparent);
+  /* Figma Material/Base Secondary `#ffffff` @ 60% */
+  --material-base-secondary: color-mix(in srgb, var(--eds-base) 60%, transparent);
   --material-base-tertiary: color-mix(in srgb, var(--eds-base) 40%, transparent);
   --material-base-quaternary: color-mix(in srgb, var(--eds-base) 20%, transparent);
   --material-decor-primary: var(--eds-same-white);

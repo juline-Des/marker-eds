@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { EarnCopyIcon } from "@/components/cregis-earn/earn-copy-icon";
 import { cn } from "@/lib/cn";
 import "@/styles/earn-tx-copy-tooltip.css";
 
@@ -13,7 +14,7 @@ const CLOSE_DELAY_MS = 300;
 /**
  * Earn 交易记录：交易订单号 / 申购订单ID / 交易哈希。
  * 鼠标经过展开完整值，对齐 work-cregis-desktop TextOverflowTooltip（可复制，最大宽 640）。
- * 浮层底使用 Container 规则 `--box-container`（80%）。
+ * 浮层底使用 Figma Popup Box。
  */
 export function EarnTxCopyValue({
   display,
@@ -165,14 +166,7 @@ export function EarnTxCopyValue({
                     setCopied(true);
                   }}
                 >
-                  <span
-                    className="earn-tx-copy-tip__copy-icon"
-                    style={{
-                      WebkitMaskImage: 'url("/eds/icons/eds-copy.svg")',
-                      maskImage: 'url("/eds/icons/eds-copy.svg")',
-                    }}
-                    aria-hidden
-                  />
+                  <EarnCopyIcon className="earn-tx-copy-tip__copy-icon" />
                 </button>
               </div>
             </div>,
