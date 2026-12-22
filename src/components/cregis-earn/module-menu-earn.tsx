@@ -59,19 +59,16 @@ function ModuleMenuItem({
 export function ModuleMenuEarn({
   activeLabel = "理财账户",
   onSelect,
-  height = 740,
 }: {
   dividerEdgeSrc?: string;
   activeLabel?: EarnMenuLabel;
   onSelect?: (label: EarnMenuLabel) => void;
-  height?: number;
 } = {}) {
   const [first, ...rest] = ITEMS;
 
   return (
     <div
-      className="cregis-module-menu z-10 absolute left-[73px] top-[60px] w-[200px] bg-[var(--box-page)]"
-      style={{ height }}
+      className="cregis-module-menu z-10 absolute left-[73px] top-[60px] h-[740px] w-[200px] bg-[var(--box-page)]"
       data-name="Market Apply_ModuleMenu@Cregis"
     >
       <div
@@ -107,8 +104,7 @@ export function ModuleMenuEarn({
       <Divider
         type="page"
         direction="vertical"
-        className="absolute left-[199px] top-0 shrink-0"
-        style={{ height }}
+        className="absolute left-[199px] top-0 h-[740px] shrink-0"
       />
     </div>
   );

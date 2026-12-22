@@ -106,12 +106,6 @@
   max-height: var(--app-preview-height);
 }
 
-.cregis-app-preview:has([data-earn-level="理财账户"]),
-.cregis-app-preview:has([data-earn-level="理财账户/详情"]) {
-  height: 1064px;
-  max-height: 1064px;
-}
-
 .cregis-app-preview .eds-layout-host {
   flex: 1 1 auto;
   min-height: 0;

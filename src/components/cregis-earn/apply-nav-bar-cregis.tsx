@@ -65,11 +65,10 @@ function NavModuleItem({
 /**
  * Static `EgCregisNavBar` — Figma `Apply_NavBar@Cregis`, aligned with work-cregis-desktop shell.
  */
-export function ApplyNavBarCregis({ height = 800 }: { height?: number }) {
+export function ApplyNavBarCregis() {
   return (
     <div
-      className="cregis-nav-shell pointer-events-auto absolute left-0 top-0 z-10 w-[72px]"
-      style={{ height }}
+      className="cregis-nav-shell pointer-events-auto absolute left-0 top-0 z-10 h-[800px] w-[72px]"
       data-name="Apply_NavBar@Cregis"
     >
       <nav className="cregis-nav-root eds-nav-bar" aria-label="Application navigation">
