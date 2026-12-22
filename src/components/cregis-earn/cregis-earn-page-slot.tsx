@@ -1,4 +1,3 @@
-import { EarnCopyIcon } from "@/components/cregis-earn/earn-copy-icon";
 import { EarnTxCopyValue } from "@/components/cregis-earn/earn-tx-copy-tooltip";
 import { ListL } from "@/components/eds/list-l";
 import { ListOperation } from "@/components/eds/list-operation";
@@ -363,25 +362,21 @@ export function CregisEarnPageSlot({
             primary={row.txId}
             secondary={row.orderId}
             primaryContent={
-              <>
-                <EarnTxCopyValue
-                  display={row.txId}
-                  full={row.txIdFull}
-                  copyLabel={`复制交易订单号 ${row.txIdFull}`}
-                />
-                <EarnCopyIcon className="eds-list-l__copy" />
-              </>
+              <EarnTxCopyValue
+                display={row.txId}
+                full={row.txIdFull}
+                copyLabel={`复制交易订单号 ${row.txIdFull}`}
+                align="start"
+              />
             }
             secondaryContent={
-              <>
-                <EarnTxCopyValue
-                  display={row.orderId}
-                  full={row.orderIdFull}
-                  tone="secondary"
-                  copyLabel={`复制申购订单ID ${row.orderIdFull}`}
-                />
-                <EarnCopyIcon className="eds-list-l__copy" />
-              </>
+              <EarnTxCopyValue
+                display={row.orderId}
+                full={row.orderIdFull}
+                tone="secondary"
+                copyLabel={`复制申购订单ID ${row.orderIdFull}`}
+                align="start"
+              />
             }
           />
           <ListL
@@ -417,14 +412,12 @@ export function CregisEarnPageSlot({
             secondary={row.time}
             primaryContent={
               row.hashFull ? (
-                <>
-                  <EarnTxCopyValue
-                    display={row.hash}
-                    full={row.hashFull}
-                    copyLabel={`复制交易哈希 ${row.hashFull}`}
-                  />
-                  <EarnCopyIcon className="eds-list-l__copy" />
-                </>
+                <EarnTxCopyValue
+                  display={row.hash}
+                  full={row.hashFull}
+                  copyLabel={`复制交易哈希 ${row.hashFull}`}
+                  align="end"
+                />
               ) : undefined
             }
           />
