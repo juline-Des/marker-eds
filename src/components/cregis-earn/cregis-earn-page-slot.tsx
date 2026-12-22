@@ -1,3 +1,4 @@
+import { EarnTxCopyValue } from "@/components/cregis-earn/earn-tx-copy-tooltip";
 import { ListL } from "@/components/eds/list-l";
 import { ListOperation } from "@/components/eds/list-operation";
 import { Paginer } from "@/components/eds/paginer";
@@ -359,6 +360,21 @@ export function CregisEarnPageSlot({
             coin={false}
             primary={row.txId}
             secondary={row.orderId}
+            primaryContent={
+              <EarnTxCopyValue
+                display={row.txId}
+                full={row.txIdFull}
+                copyLabel={`复制交易订单号 ${row.txIdFull}`}
+              />
+            }
+            secondaryContent={
+              <EarnTxCopyValue
+                display={row.orderId}
+                full={row.orderIdFull}
+                tone="secondary"
+                copyLabel={`复制申购订单ID ${row.orderIdFull}`}
+              />
+            }
           />
           <ListL
             className="cregis-earn-page__cell cregis-earn-page__cell--type"
@@ -391,6 +407,15 @@ export function CregisEarnPageSlot({
             coin={false}
             primary={row.hash}
             secondary={row.time}
+            primaryContent={
+              row.hashFull ? (
+                <EarnTxCopyValue
+                  display={row.hash}
+                  full={row.hashFull}
+                  copyLabel={`复制交易哈希 ${row.hashFull}`}
+                />
+              ) : undefined
+            }
           />
           <ListOperation
             className="cregis-earn-page__cell cregis-earn-page__cell--op"

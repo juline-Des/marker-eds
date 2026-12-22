@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { EdsInlineIcon } from "@/components/eds/eds-inline-icon";
 import { cn } from "@/lib/cn";
 import { cryptoIconPublicUrl } from "@/lib/showcase-crypto";
@@ -24,8 +25,12 @@ export type ListLProps = {
   coinName?: string;
   /** Primary line — Figma Body sample. */
   primary?: string;
+  /** Replaces the primary text node. Used by Earn overflow copy. */
+  primaryContent?: ReactNode;
   /** Secondary line — Figma Footnote sample when `text`. */
   secondary?: string;
+  /** Replaces the secondary text node. Used by Earn overflow copy. */
+  secondaryContent?: ReactNode;
   /** Amount / status coloring — Figma `text/brand-primary` or `stroke/color-danger`. */
   primaryTone?: ListLPrimaryTone;
   className?: string;
@@ -60,7 +65,9 @@ export function ListL({
   coin = false,
   coinName = "eds-usdc-usdcoin",
   primary,
+  primaryContent,
   secondary,
+  secondaryContent,
   primaryTone = "default",
   className,
 }: ListLProps) {
@@ -102,15 +109,17 @@ export function ListL({
         data-name="List"
       >
         {coin ? <CryptoCoin name={coinName} /> : null}
-        <span
-          className={cn(
-            "eds-list-l__primary",
-            primaryTone === "brand" && "eds-list-l__primary--brand",
-            primaryTone === "danger" && "eds-list-l__primary--danger",
-          )}
-        >
-          {primaryText}
-        </span>
+        {primaryContent ?? (
+          <span
+            className={cn(
+              "eds-list-l__primary",
+              primaryTone === "brand" && "eds-list-l__primary--brand",
+              primaryTone === "danger" && "eds-list-l__primary--danger",
+            )}
+          >
+            {primaryText}
+          </span>
+        )}
         {icon ? (
           <EdsInlineIcon className="eds-list-l__copy" name="eds-copy" size={12} />
         ) : null}
@@ -120,7 +129,9 @@ export function ListL({
           className={cn("eds-list-l__row", end && "eds-list-l__row--end")}
           data-name="List"
         >
-          <span className="eds-list-l__secondary">{secondaryText}</span>
+          {secondaryContent ?? (
+            <span className="eds-list-l__secondary">{secondaryText}</span>
+          )}
           {showSecondaryIcon ? (
             <EdsInlineIcon className="eds-list-l__copy" name="eds-copy" size={12} />
           ) : null}
