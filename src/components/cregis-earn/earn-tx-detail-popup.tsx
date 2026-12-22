@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { EdsInlineIcon } from "@/components/eds/eds-inline-icon";
 import { Divider } from "@/components/eds/divider";
 import { cn } from "@/lib/cn";
 import "@/styles/eds-overlay.css";
@@ -22,15 +21,29 @@ export type EarnTxDetailData = {
   amount: string;
   amountTone: "brand" | "danger" | "default";
   fields: EarnTxDetailField[];
-  showEdsLink?: boolean;
 };
 
-/** Figma 字段图标：Stroke/Base Secondary `#020304` @ 60%。库内 SVG 是实色，用 mask 上色。 */
-function FieldIcon({ name, size }: { name: string; size: number }) {
+/**
+ * 库内 SVG 是不透明实色，用 mask 上色。
+ * 字段：Stroke/Base Secondary `#020304` @ 60%；关闭：Material/Base Tertiary @ 40%。
+ */
+function MaskedIcon({
+  name,
+  size,
+  tone,
+}: {
+  name: string;
+  size: number;
+  tone: "field" | "close";
+}) {
   const src = `/eds/icons/${encodeURIComponent(name)}.svg`;
   return (
     <span
-      className="earn-tx-detail-popup__field-icon"
+      className={
+        tone === "close"
+          ? "earn-tx-detail-popup__close-icon"
+          : "earn-tx-detail-popup__field-icon"
+      }
       style={{
         width: size,
         height: size,
@@ -41,6 +54,10 @@ function FieldIcon({ name, size }: { name: string; size: number }) {
       data-name={name}
     />
   );
+}
+
+function FieldIcon({ name, size }: { name: string; size: number }) {
+  return <MaskedIcon name={name} size={size} tone="field" />;
 }
 
 function CopyButton({ value }: { value: string }) {
@@ -147,7 +164,7 @@ export function EarnTxDetailPopup({
                 aria-label="关闭"
                 onClick={onClose}
               >
-                <EdsInlineIcon name="eds-close-circle-fill" size={20} />
+                <MaskedIcon name="eds-close-circle-fill" size={20} tone="close" />
               </button>
             </div>
           </div>
@@ -174,11 +191,6 @@ export function EarnTxDetailPopup({
             {data.fields.map((field) => (
               <DetailItem key={field.label} field={field} />
             ))}
-            {data.showEdsLink ? (
-              <a className="eds-popup-detail__link" href="#eds" onClick={(e) => e.preventDefault()}>
-                Connect to EDS
-              </a>
-            ) : null}
           </div>
         </section>
       </div>

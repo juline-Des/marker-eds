@@ -24,7 +24,6 @@ function toDetailData(row: EarnTxRow): EarnTxDetailData {
     amount: `${row.amount} ${row.coin}`,
     amountTone: row.amountTone,
     fields: earnTxDetailFields(row),
-    showEdsLink: row.type === "持仓收益",
   };
 }
 
