@@ -1,4 +1,4 @@
-/* Earn 交易记录展开/复制。触发态对齐 work-cregis-desktop hover tooltip；浮层底按 Container `--box-container` 80%。 */
+/* Earn 交易记录悬停展开/复制。触发态和展开层对齐 work-cregis-desktop hover tooltip；浮层底按 Container `--box-container` 80%。 */
 
 .earn-tx-copy-value {
   position: relative;
