@@ -211,9 +211,24 @@
   cursor: default;
 }
 
-/* Figma EA- Cregis Earn · 交易记录行：Event/Hover；eds-copy 仅悬停露出 */
+/* Figma EA- Cregis Earn · 交易记录行：Event/Hover；eds-copy 仅悬停或展开选中时露出 */
 .cregis-earn-page__row .eds-list-l__copy {
   display: none;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--material-base-secondary);
+}
+
+.cregis-earn-page__row .eds-list-l__copy path {
+  stroke-width: calc(var(--stroke-lg) * 32 / 12);
+}
+
+.cregis-earn-page__row:has(.earn-tx-copy-value--open) {
+  background-color: var(--event-hover);
+}
+
+.cregis-earn-page__row:has(.earn-tx-copy-value--open) .eds-list-l__copy {
+  display: block;
 }
 
 @media (hover: hover) {

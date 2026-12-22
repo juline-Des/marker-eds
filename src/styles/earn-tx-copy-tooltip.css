@@ -1,4 +1,4 @@
-/* Earn 交易记录展开/复制。触发态对齐 work-cregis-desktop hover tooltip；浮层底按 Container `--box-container` 80%。 */
+/* Earn 交易记录悬停展开/复制。触发态和展开层对齐 work-cregis-desktop hover tooltip；浮层底按 Figma Popup Box。 */
 
 .earn-tx-copy-value {
   position: relative;
@@ -43,7 +43,7 @@
 }
 
 .earn-tx-copy-value:hover .earn-tx-copy-value__text,
-.earn-tx-copy-value--open .earn-tx-copy-value__text,
+.earn-tx-copy-value--open:not(.earn-tx-copy-value--secondary) .earn-tx-copy-value__text,
 .earn-tx-copy-value:hover.earn-tx-copy-value--secondary .earn-tx-copy-value__text,
 .earn-tx-copy-value--open.earn-tx-copy-value--secondary .earn-tx-copy-value__text {
   color: var(--eds-brand);
@@ -60,13 +60,18 @@
   box-sizing: border-box;
   width: max-content;
   padding: var(--spacing-1);
-  border-radius: var(--radius-md);
-  background: var(--box-container);
+  /* Figma Popup Box Fill + Shadow，AG - Effect `30:338` */
+  /* HP：悬停展开层圆角 8px */
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(0deg, var(--box-flotation) 0%, var(--box-flotation) 100%),
+    var(--effect-flotation-box);
+  background-blend-mode: normal, luminosity;
   box-shadow:
-    0 var(--depth-deep, 8px) var(--blur-deep) var(--effect-vulvar-shadow, #02030440),
-    0 0 0 0.5px var(--effect-vulvar-shadow-glow, #dcdcdc);
-  backdrop-filter: blur(calc(var(--blur-shallow) / 2));
-  -webkit-backdrop-filter: blur(calc(var(--blur-shallow) / 2));
+    1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow),
+    -1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow),
+    0 0 0 0.5px var(--effect-vulvar-shadow-glow),
+    0 var(--scale-2) var(--scale-6) 0 var(--effect-vulvar-shadow);
 }
 
 .earn-tx-copy-tip__row {
@@ -105,17 +110,15 @@
 
 .earn-tx-copy-tip__copy-icon {
   display: block;
-  width: 12px;
-  height: 12px;
-  background: var(--text-secondary);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--material-base-secondary);
+}
+
+.earn-tx-copy-tip__copy-icon path {
+  stroke-width: calc(var(--stroke-lg) * 32 / 12);
 }
 
 .earn-tx-copy-tip__copy--copied .earn-tx-copy-tip__copy-icon {
-  background: var(--eds-brand);
+  color: var(--eds-brand);
 }

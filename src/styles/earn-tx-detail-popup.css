@@ -37,7 +37,11 @@
   flex-direction: column;
   overflow: auto;
   border-radius: var(--radius-lg);
-  background: var(--box-popup, var(--box-page));
+  /* Figma Popup Box Fill。详情 Tooltip BG 与 AG Popup Box 同一套底 */
+  background:
+    linear-gradient(0deg, var(--box-flotation) 0%, var(--box-flotation) 100%),
+    var(--effect-flotation-box);
+  background-blend-mode: normal, luminosity;
   box-shadow:
     1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow, #dcdcdc),
     -1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow, #dcdcdc),
@@ -116,6 +120,17 @@
   background: transparent;
   cursor: pointer;
   color: var(--text-base-secondary);
+}
+
+.earn-tx-detail-popup__copy-icon {
+  display: block;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--material-base-secondary);
+}
+
+.earn-tx-detail-popup__copy-icon path {
+  stroke-width: calc(var(--stroke-lg) * 32 / 12);
 }
 
 .earn-tx-detail-popup__copy:hover {
