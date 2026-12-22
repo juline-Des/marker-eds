@@ -11,6 +11,7 @@ export type DividerProps = {
   /** Figma `Dash=Yes`：仅 Page + Horizontal。1px 实、1px 空，0.5px 线宽。 */
   dash?: boolean;
   className?: string;
+  style?: { height?: number | string };
 };
 
 export function Divider({
@@ -19,6 +20,7 @@ export function Divider({
   hide = false,
   dash = false,
   className,
+  style,
 }: DividerProps) {
   const dashed = dash && type === "page" && direction === "horizontal" && !hide;
   return (
@@ -38,6 +40,7 @@ export function Divider({
         hide && "eds-divider--hide",
         className,
       )}
+      style={style}
       aria-orientation={direction === "vertical" ? "vertical" : "horizontal"}
       aria-hidden={hide || undefined}
     />

@@ -104,7 +104,11 @@ export function CregisEarnShowcase() {
             : "理财账户"
       }
     >
-      <LayoutAtCregis menuActive={section} onMenuSelect={selectMenu}>
+      <LayoutAtCregis
+        menuActive={section}
+        onMenuSelect={selectMenu}
+        frameHeight={section === "理财账户" ? 1064 : 800}
+      >
         {section === "理财产品" ? (
           <EarnProductsPageSlot page={productPage} onPageChange={setProductPage} />
         ) : (

@@ -20,14 +20,19 @@ export function LayoutAtCregis({
   children,
   menuActive,
   onMenuSelect,
+  frameHeight = 800,
 }: {
   children?: ReactNode;
   menuActive?: EarnMenuLabel;
   onMenuSelect?: (label: EarnMenuLabel) => void;
+  /** 理财账户 8 行需要高于默认 800，行距仍按 66。 */
+  frameHeight?: number;
 }) {
+  const slotHeight = frameHeight - 61;
   return (
     <div
-      className="eds-layout-host pointer-events-none relative isolate h-[800px] w-[1280px] shrink-0 overflow-hidden rounded-[var(--radius-lg)]"
+      className="eds-layout-host pointer-events-none relative isolate w-[1280px] shrink-0 overflow-hidden rounded-[var(--radius-lg)]"
+      style={{ height: frameHeight }}
       data-name="Layout@Cregis"
       data-figma-variant="Type=Navigation, ToolBar=Yes, Paginer=No"
       data-node-id="295:11584"
@@ -35,22 +40,34 @@ export function LayoutAtCregis({
       <EgContainer
         aria-hidden
         className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+        style={{ height: frameHeight }}
         pageBg="none"
       />
 
       <div
-        className="absolute left-[72px] top-0 flex h-[800px] min-w-[20px] w-[1208px] items-center overflow-hidden rounded-br-[var(--radius-md)] rounded-tr-[var(--radius-md)] bg-[var(--box-page)]"
+        className="absolute left-[72px] top-0 flex min-w-[20px] w-[1208px] items-center overflow-hidden rounded-br-[var(--radius-md)] rounded-tr-[var(--radius-md)] bg-[var(--box-page)]"
+        style={{ height: frameHeight }}
         data-name="Container-Page BG."
       >
-        <Divider type="page" direction="vertical" className="h-[800px] shrink-0" />
+        <Divider
+          type="page"
+          direction="vertical"
+          className="shrink-0"
+          style={{ height: frameHeight }}
+        />
       </div>
 
-      <ApplyNavBarCregis />
-      <ModuleMenuEarn activeLabel={menuActive} onSelect={onMenuSelect} />
+      <ApplyNavBarCregis height={frameHeight} />
+      <ModuleMenuEarn
+        activeLabel={menuActive}
+        onSelect={onMenuSelect}
+        height={frameHeight - 60}
+      />
       <ToolBarMarket />
 
       <div
-        className="pointer-events-auto absolute left-[273px] top-[61px] h-[739px] w-[1007px] overflow-hidden"
+        className="pointer-events-auto absolute left-[273px] top-[61px] w-[1007px] overflow-hidden"
+        style={{ height: slotHeight }}
         data-name="Page Slot"
         data-node-id="187:7790"
       >

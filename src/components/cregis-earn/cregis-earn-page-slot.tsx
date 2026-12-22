@@ -179,7 +179,8 @@ export const EARN_TX_ROWS: EarnTxRow[] = [
   },
 ];
 
-export const EARN_TX_PAGE_SIZE = 4;
+/** 现有 8 条都放在第 1 页。 */
+export const EARN_TX_PAGE_SIZE = 8;
 
 function orderField(label: string, value: string) {
   return { label, value, copy: true };
@@ -240,8 +241,8 @@ export function earnTxDetailFields(row: EarnTxRow) {
   }
 }
 
-/** Page Slot 相对坐标：Figma List tops 320/386/452/518 − Page Slot top 61 */
-const ROW_TOPS = [259, 325, 391, 457] as const;
+/** Page Slot 相对坐标：行高 66，首行 top 320 − Page Slot top 61。8 行都在第 1 页。 */
+const ROW_TOPS = [259, 325, 391, 457, 523, 589, 655, 721] as const;
 
 function TableHeaderCell({
   labels,
