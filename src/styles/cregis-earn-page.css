@@ -1,9 +1,9 @@
 /* EA- Cregis Earn · Page Slot business UI (Figma 368:21310) */
 
 /*
- * Module Menu 图标对齐 Figma 16px 导出稿：
- * - 线宽：stroke-lg (1.4px) 屏幕像素；EdsNavIcon 默认 ×32/displayPx 会把 16px 画成 2.8px（过粗）
- * - 颜色：未选 stroke-base-secondary（稿面 #020304 @ 60%）；选中 same-white
+ * Module Menu 图标对齐 Figma：16px 框内约 13×13，描边与一级菜单同一屏幕线宽 stroke-lg（1.4）。
+ * 线宽走 EdsNavIcon 公式（×32/displayPx），16px 时 SVG stroke 2.8，落到屏幕仍是 1.4px。
+ * 颜色：未选 stroke-base-secondary（稿面 #020304 @ 60%）；选中 same-white。
  */
 .cregis-module-menu-item .eds-nav-icon {
   color: var(--stroke-base-secondary);
@@ -11,10 +11,6 @@
 
 .cregis-module-menu-item--active .eds-nav-icon {
   color: var(--text-same-white-primary);
-}
-
-.cregis-module-menu-item .eds-nav-icon--token .eds-i-s {
-  stroke-width: var(--stroke-lg);
 }
 
 /* Figma Module Menu-Item ON_HOVER → Event/Hover */
