@@ -52,7 +52,20 @@
 }
 
 .earn-tx-detail-popup__detail .eds-popup-detail__title {
+  /* Figma Body Small Strong 13/18。共享样式引用了未定义的 --body-size-small，会回落到 16px */
+  font: var(--text-body-sm-strong);
   text-align: left;
+}
+
+.earn-tx-detail-popup__detail .eds-popup-detail__headline-text {
+  /* Figma Headline 25/32 */
+  font: var(--text-headline);
+}
+
+.earn-tx-detail-popup__detail .eds-popup-detail__item-label,
+.earn-tx-detail-popup__detail .eds-popup-detail__item-value {
+  /* Figma Body Small 13/18。标签层 122×18 */
+  font: var(--text-body-sm);
 }
 
 .earn-tx-detail-popup__amount--brand {
@@ -69,6 +82,28 @@
 
 .earn-tx-detail-popup__close:hover {
   background: var(--event-hover);
+}
+
+.earn-tx-detail-popup__field-icon,
+.earn-tx-detail-popup__close-icon {
+  display: block;
+  flex-shrink: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.earn-tx-detail-popup__field-icon {
+  /* Figma Stroke/Base Secondary `#02030499` */
+  background: var(--stroke-base-secondary);
+}
+
+.earn-tx-detail-popup__close-icon {
+  /* Figma Material/Base Tertiary `#02030466` */
+  background: var(--material-base-tertiary);
 }
 
 .earn-tx-detail-popup__copy {
