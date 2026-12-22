@@ -198,6 +198,24 @@
   flex-shrink: 0;
 }
 
+/* 表头下方到分页上方。8 行高于这块区域，在 Page Slot 内滚动。分页留在区域外。 */
+.cregis-earn-page__rows {
+  position: absolute;
+  left: 0;
+  top: 259px;
+  bottom: 53px;
+  width: 1007px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* 行是绝对定位，补出 8 行高度，滚动才能到最后一行。 */
+.cregis-earn-page__rows::after {
+  content: "";
+  display: block;
+  height: 528px;
+}
+
 .cregis-earn-page__row {
   position: absolute;
   left: 0;

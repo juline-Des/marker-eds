@@ -241,8 +241,8 @@ export function earnTxDetailFields(row: EarnTxRow) {
   }
 }
 
-/** Page Slot 相对坐标：行高 66，首行 top 320 − Page Slot top 61。8 行都在第 1 页。 */
-const ROW_TOPS = [259, 325, 391, 457, 523, 589, 655, 721] as const;
+/** 列表在表头下方滚动。行高 66，首行仍对齐 Page Slot 内 top 259。 */
+const ROW_TOPS = [0, 66, 132, 198, 264, 330, 396, 462] as const;
 
 function TableHeaderCell({
   labels,
@@ -347,90 +347,92 @@ export function CregisEarnPageSlot({
         <TableHeaderCell className="cregis-earn-page__th--op" labels={["操作"]} end />
       </div>
 
-      {visibleRows.map((row, index) => (
-        <div
-          key={row.txId}
-          className="cregis-earn-page__row motion-ease is-paint"
-          style={{ top: ROW_TOPS[index] }}
-          data-name="List"
-        >
-          <ListL
-            className="cregis-earn-page__cell cregis-earn-page__cell--orders"
-            icon={false}
-            secondaryIcon={false}
-            text
-            coin={false}
-            primary={row.txId}
-            secondary={row.orderId}
-            primaryContent={
-              <EarnTxCopyValue
-                display={row.txId}
-                full={row.txIdFull}
-                copyLabel={`复制交易订单号 ${row.txIdFull}`}
-                align="start"
-              />
-            }
-            secondaryContent={
-              <EarnTxCopyValue
-                display={row.orderId}
-                full={row.orderIdFull}
-                tone="secondary"
-                copyLabel={`复制申购订单ID ${row.orderIdFull}`}
-                align="start"
-              />
-            }
-          />
-          <ListL
-            className="cregis-earn-page__cell cregis-earn-page__cell--type"
-            icon={false}
-            text={false}
-            coin={false}
-            primary={row.type}
-          />
-          <ListL
-            className="cregis-earn-page__cell cregis-earn-page__cell--coin"
-            icon={false}
-            text={false}
-            coin
-            coinName={row.coinName}
-            primary={row.coin}
-          />
-          <ListL
-            className="cregis-earn-page__cell cregis-earn-page__cell--amount"
-            icon={false}
-            text={false}
-            coin={false}
-            primary={row.amount}
-            primaryTone={row.amountTone}
-          />
-          <ListL
-            className="cregis-earn-page__cell cregis-earn-page__cell--hash"
-            icon={false}
-            secondaryIcon={false}
-            text
-            coin={false}
-            primary={row.hash}
-            secondary={row.time}
-            primaryContent={
-              row.hashFull ? (
+      <div className="cregis-earn-page__rows" data-name="List Scroll">
+        {visibleRows.map((row, index) => (
+          <div
+            key={row.txId}
+            className="cregis-earn-page__row motion-ease is-paint"
+            style={{ top: ROW_TOPS[index] }}
+            data-name="List"
+          >
+            <ListL
+              className="cregis-earn-page__cell cregis-earn-page__cell--orders"
+              icon={false}
+              secondaryIcon={false}
+              text
+              coin={false}
+              primary={row.txId}
+              secondary={row.orderId}
+              primaryContent={
                 <EarnTxCopyValue
-                  display={row.hash}
-                  full={row.hashFull}
-                  copyLabel={`复制交易哈希 ${row.hashFull}`}
-                  align="end"
+                  display={row.txId}
+                  full={row.txIdFull}
+                  copyLabel={`复制交易订单号 ${row.txIdFull}`}
+                  align="start"
                 />
-              ) : undefined
-            }
-          />
-          <ListOperation
-            className="cregis-earn-page__cell cregis-earn-page__cell--op"
-            list="Large"
-            number="1"
-            primaryLabel="详情"
-            onPrimaryClick={onOpenDetail ? () => onOpenDetail(row) : undefined}
-          />
-        </div>
-      ))}
+              }
+              secondaryContent={
+                <EarnTxCopyValue
+                  display={row.orderId}
+                  full={row.orderIdFull}
+                  tone="secondary"
+                  copyLabel={`复制申购订单ID ${row.orderIdFull}`}
+                  align="start"
+                />
+              }
+            />
+            <ListL
+              className="cregis-earn-page__cell cregis-earn-page__cell--type"
+              icon={false}
+              text={false}
+              coin={false}
+              primary={row.type}
+            />
+            <ListL
+              className="cregis-earn-page__cell cregis-earn-page__cell--coin"
+              icon={false}
+              text={false}
+              coin
+              coinName={row.coinName}
+              primary={row.coin}
+            />
+            <ListL
+              className="cregis-earn-page__cell cregis-earn-page__cell--amount"
+              icon={false}
+              text={false}
+              coin={false}
+              primary={row.amount}
+              primaryTone={row.amountTone}
+            />
+            <ListL
+              className="cregis-earn-page__cell cregis-earn-page__cell--hash"
+              icon={false}
+              secondaryIcon={false}
+              text
+              coin={false}
+              primary={row.hash}
+              secondary={row.time}
+              primaryContent={
+                row.hashFull ? (
+                  <EarnTxCopyValue
+                    display={row.hash}
+                    full={row.hashFull}
+                    copyLabel={`复制交易哈希 ${row.hashFull}`}
+                    align="end"
+                  />
+                ) : undefined
+              }
+            />
+            <ListOperation
+              className="cregis-earn-page__cell cregis-earn-page__cell--op"
+              list="Large"
+              number="1"
+              primaryLabel="详情"
+              onPrimaryClick={onOpenDetail ? () => onOpenDetail(row) : undefined}
+            />
+          </div>
+        ))}
+      </div>
 
       <Paginer
         className="cregis-earn-page__paginer"
