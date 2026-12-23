@@ -160,7 +160,7 @@ export function EarnProductDetailPageSlot({
         <section className="cregis-earn-product-detail__card" data-name="产品详情">
           <Text
             as="h2"
-            variant="body-lg-strong"
+            variant="body-sm-strong"
             className="cregis-earn-product-detail__section-title"
           >
             产品详情
@@ -202,7 +202,7 @@ export function EarnProductDetailPageSlot({
         <section className="cregis-earn-product-detail__card" data-name="输入申购信息">
           <Text
             as="h2"
-            variant="body-lg-strong"
+            variant="body-sm-strong"
             className="cregis-earn-product-detail__section-title"
           >
             输入申购信息

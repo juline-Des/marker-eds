@@ -530,13 +530,27 @@
 }
 
 /* Body Large Strong — Figma AB Text 6:199 · 500 17/24 · --text-body-lg-strong */
-.cregis-earn-product-detail__title,
-.cregis-earn-product-detail__section-title {
+.cregis-earn-product-detail__title {
   margin: 0;
   font-family: var(--eds-font-family);
   font-size: var(--body-size-large);
   line-height: var(--body-line-height-large);
   font-weight: 500;
+  color: var(--text-base-primary);
+}
+
+/* Body Small Strong — Figma AB Text 6:307 · 500 13/18 · --text-body-sm-strong */
+.cregis-earn-product-detail__section-title {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-strong-size);
+  line-height: var(--eds-body-small-strong-line-height);
+  font-weight: var(--eds-body-small-strong-weight);
   color: var(--text-base-primary);
 }
 
@@ -560,7 +574,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 20px 20px 16px;
+  padding: 0 20px 16px;
   border: 1px solid var(--stroke-outline-subtle);
   border-radius: 12px;
   background: var(--box-page);
@@ -570,7 +584,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .cregis-earn-product-detail__row {
