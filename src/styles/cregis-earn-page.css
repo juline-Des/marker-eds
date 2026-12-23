@@ -682,7 +682,7 @@
   display: block;
   width: 12px;
   height: 12px;
-  opacity: 0.4;
+  opacity: 1;
 }
 
 .cregis-earn-product-detail__timeline {
@@ -1010,7 +1010,7 @@
   background: var(--box-menu);
   color: var(--text-base-secondary);
   font-family: var(--eds-font-family);
-  font-size: var(--eds-body-small-size);
+  font-size: var(--footnote-size);
   line-height: var(--eds-body-small-line-height);
   font-weight: var(--eds-body-small-weight);
 }
