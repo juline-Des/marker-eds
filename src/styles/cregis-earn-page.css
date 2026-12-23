@@ -799,11 +799,15 @@
   width: 84px;
 }
 
+/* 共用 12px 右边距后，TRC20 仍要完整显示，不挤占地址宽度 */
+.cregis-earn-product-detail__combo-field--chain .cregis-earn-product-detail__select {
+  gap: 4px;
+  padding-left: 4px;
+}
+
 .cregis-earn-product-detail__address {
   display: flex;
   gap: 6px;
-  /* 默认画板地址输入比钱包输入宽 8px，与 HP 对齐图一致 */
-  width: calc(100% + 8px);
 }
 
 /* Input Size=Md · 38 · Material/Card Moderate · 15 Regular */
@@ -822,7 +826,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 4px 0 8px;
+  /* Input Size=Md 右内边距 12。钱包、TRC20、地址箭头共用，垂直居中 */
+  padding: 0 12px 0 8px;
   border: 0;
   border-radius: var(--radius-sm);
   color: var(--text-base-primary);
@@ -847,17 +852,6 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-}
-
-/* HP 对齐图：钱包箭头距输入框右缘 16px，地址箭头距右缘 8px，均垂直居中 */
-.cregis-earn-product-detail__combo > .cregis-earn-product-detail__combo-field > .cregis-earn-product-detail__select {
-  padding-right: 16px;
-}
-
-.cregis-earn-product-detail__address
-  .cregis-earn-product-detail__combo-field:not(.cregis-earn-product-detail__combo-field--chain)
-  .cregis-earn-product-detail__select {
-  padding-right: 8px;
 }
 
 .cregis-earn-product-detail__menu {
