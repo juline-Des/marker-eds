@@ -53,6 +53,19 @@ const NOTES = [
 const FOOTER =
   "本服务由我们在科摩罗联盟昂儒昂岛（\"昂儒昂岛\"）的许可实体Cregis Financial Services Limited提供，服务的提供受昂儒昂岛法律的管辖。";
 
+const MIN_AMOUNT = 10;
+const BELOW_MIN_TIP = "低于单笔起投金额";
+const SAMPLE_TIP =
+  "示例时间仅供参考，理财订单的实际生命周期，以订单完成签名资金转账成功时刻核算。";
+const REINVEST_TIP = "到期本息自动申购";
+
+function parseAmount(raw: string) {
+  const trimmed = raw.trim();
+  if (!/^\d+(\.\d+)?$/.test(trimmed)) return null;
+  const value = Number(trimmed);
+  return Number.isFinite(value) ? value : null;
+}
+
 function InfoIcon() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -64,6 +77,46 @@ function InfoIcon() {
       height={12}
       data-name="eds-information"
     />
+  );
+}
+
+function InfoNote({ text }: { text: string }) {
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 0 });
+
+  const show = () => {
+    const node = anchorRef.current;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    const width = Math.min(320, window.innerWidth - 16);
+    const left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
+    setPos({ top: rect.bottom + 6, left });
+    setOpen(true);
+  };
+
+  return (
+    <span
+      ref={anchorRef}
+      className="cregis-earn-product-detail__info-note"
+      onMouseEnter={show}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <InfoIcon />
+      {open
+        ? createPortal(
+            <div
+              className="cregis-earn-product-detail__note-tip"
+              data-name="Tooltip"
+              role="tooltip"
+              style={{ top: pos.top, left: pos.left }}
+            >
+              {text}
+            </div>,
+            document.body,
+          )
+        : null}
+    </span>
   );
 }
 
@@ -242,6 +295,9 @@ export function EarnProductDetailPageSlot({
     setWalletQuery("");
   };
 
+  const amountValue = parseAmount(amount);
+  const belowMin = amountValue !== null && amountValue < MIN_AMOUNT;
+
   return (
     <div
       ref={rootRef}
@@ -295,7 +351,7 @@ export function EarnProductDetailPageSlot({
           <div className="cregis-earn-product-detail__example">
             <span className="cregis-earn-product-detail__example-label">
               示例
-              <InfoIcon />
+              <InfoNote text={SAMPLE_TIP} />
             </span>
           </div>
           <div className="cregis-earn-product-detail__timeline" data-name="示例">
@@ -449,9 +505,27 @@ export function EarnProductDetailPageSlot({
                 onChange={(event) => setAmount(event.target.value)}
                 inputMode="decimal"
                 widthMode="full"
-                className="cregis-earn-product-detail__amount"
+                className={`cregis-earn-product-detail__amount${
+                  belowMin ? " cregis-earn-product-detail__amount--error" : ""
+                }`}
                 aria-label="申购金额"
+                aria-invalid={belowMin}
+                aria-describedby={belowMin ? "earn-amount-error" : undefined}
               />
+              {belowMin ? (
+                <div
+                  id="earn-amount-error"
+                  className="cregis-earn-product-detail__amount-error"
+                  data-name="Form Submission"
+                >
+                  <span
+                    className="cregis-earn-product-detail__amount-error-icon"
+                    data-name="eds-warning-fill"
+                    aria-hidden
+                  />
+                  <span>{BELOW_MIN_TIP}</span>
+                </div>
+              ) : null}
             </div>
 
             <div className="cregis-earn-product-detail__yield">
@@ -462,7 +536,7 @@ export function EarnProductDetailPageSlot({
             <div className="cregis-earn-product-detail__reinvest">
               <span className="cregis-earn-product-detail__reinvest-label">
                 自动复投
-                <InfoIcon />
+                <InfoNote text={REINVEST_TIP} />
               </span>
               <button
                 type="button"
