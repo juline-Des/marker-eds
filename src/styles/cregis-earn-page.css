@@ -531,13 +531,48 @@
 }
 
 /* Body Medium Strong — Figma 4-Body Size=15 Weight=Medium · 6:296 · 500 15/22 */
+.cregis-earn-product-detail__title-wrap {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
 .cregis-earn-product-detail__title {
   margin: 0;
+  min-width: 0;
   font-family: var(--eds-font-family);
   font-size: var(--body-size-medium);
   line-height: var(--body-line-height-medium);
   font-weight: 500;
   color: var(--text-base-primary);
+}
+
+/* 详情页产品名称只显示一行，显示不下时弹窗显示全文 */
+.cregis-earn-product-detail__title-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cregis-earn-product-detail__title-popup {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 4;
+  width: max-content;
+  max-width: 420px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--box-page);
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--eds-base) 12%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--eds-base) 6%, transparent);
+  color: var(--text-base-primary);
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  white-space: normal;
 }
 
 .cregis-earn-product-detail__header-rule {
@@ -549,6 +584,8 @@
   grid-template-columns: 467.5px 467.5px;
   gap: 23.5px;
   box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
   padding: 25px 23.5px 0 25px;
 }
 
@@ -557,8 +594,8 @@
   display: flex;
   flex-direction: column;
   width: 467.5px;
-  height: 295px;
-  overflow: hidden;
+  min-height: 0;
+  overflow: visible;
   border-radius: 8px;
   background: var(--box-page);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eds-base) 6%, transparent);
@@ -621,10 +658,87 @@
   color: var(--text-brand-primary);
 }
 
+.cregis-earn-product-detail__example {
+  margin: 8px 20px 0;
+}
+
+.cregis-earn-product-detail__example-label,
+.cregis-earn-product-detail__reinvest-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  font-weight: var(--eds-body-small-weight);
+  color: var(--text-base-secondary);
+}
+
+.cregis-earn-product-detail__reinvest-label {
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-product-detail__info {
+  display: block;
+  width: 12px;
+  height: 12px;
+  opacity: 0.4;
+}
+
+.cregis-earn-product-detail__timeline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  margin: 12px 16px 16px;
+  padding: 16px 12px;
+  border-radius: 8px;
+  background: var(--box-menu);
+}
+
+.cregis-earn-product-detail__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cregis-earn-product-detail__step-arrow {
+  margin-top: 2px;
+  color: var(--text-base-secondary);
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+}
+
+.cregis-earn-product-detail__step-copy {
+  text-align: center;
+}
+
+.cregis-earn-product-detail__step-date {
+  margin: 0;
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  font-weight: var(--eds-body-small-strong-weight);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-product-detail__step-label {
+  margin: 4px 0 0;
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  font-weight: var(--eds-body-small-weight);
+  color: var(--text-base-secondary);
+}
+
 .cregis-earn-product-detail__form {
   display: flex;
   flex-direction: column;
-  padding: 17px 16px 0;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 16px 16px;
 }
 
 /* Combo/Input Item · Feedback=No · 435.5×60 · gap 4 */
@@ -636,7 +750,7 @@
 }
 
 .cregis-earn-product-detail__combo + .cregis-earn-product-detail__combo {
-  margin-top: 15px;
+  margin-top: 12px;
 }
 
 .cregis-earn-product-detail__combo-label {
@@ -649,44 +763,271 @@
 
 .cregis-earn-product-detail__combo-field {
   position: relative;
+  min-width: 0;
+  flex: 1;
 }
 
-/* Input Size=Md Event=Done · 38 · Material/Card Moderate */
-.cregis-earn-product-detail__combo-input {
+.cregis-earn-product-detail__combo-field--chain {
+  flex: 0 0 84px;
+  width: 84px;
+}
+
+.cregis-earn-product-detail__address {
+  display: flex;
+  gap: 6px;
+}
+
+/* Input Size=Md · 38 · Material/Card Moderate · 15 Regular */
+.cregis-earn-product-detail__select,
+.cregis-earn-product-detail__amount {
+  box-sizing: border-box;
+  width: 100%;
   min-height: 38px;
   height: 38px;
-  padding-right: 90px;
   background: color-mix(in srgb, var(--eds-base) 4%, transparent);
   font-size: var(--body-size-medium);
   line-height: var(--body-line-height-medium);
 }
 
-.cregis-earn-product-detail__combo-input input {
+.cregis-earn-product-detail__select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-base-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.cregis-earn-product-detail__select span {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-family: var(--eds-font-family);
+  font-size: var(--body-size-medium);
+  line-height: var(--body-line-height-medium);
+  font-weight: 400;
+}
+
+.cregis-earn-product-detail__select img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.cregis-earn-product-detail__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  width: max(100%, 220px);
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--box-page);
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--eds-base) 12%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--eds-base) 6%, transparent);
+}
+
+.cregis-earn-product-detail__combo-field--chain .cregis-earn-product-detail__menu {
+  width: 84px;
+}
+
+.cregis-earn-product-detail__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin-bottom: 4px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--eds-base) 4%, transparent);
+}
+
+.cregis-earn-product-detail__search img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  opacity: 0.4;
+}
+
+.cregis-earn-product-detail__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--text-base-primary);
+  font-family: var(--eds-font-family);
+  font-size: var(--body-size-medium);
+  line-height: var(--body-line-height-medium);
+}
+
+.cregis-earn-product-detail__search input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.cregis-earn-product-detail__menu-item {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-base-primary);
+  font-family: var(--eds-font-family);
+  font-size: var(--body-size-medium);
+  line-height: var(--body-line-height-medium);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cregis-earn-product-detail__menu-item:hover {
+  background: color-mix(in srgb, var(--eds-base) 4%, transparent);
+}
+
+.cregis-earn-product-detail__amount-head,
+.cregis-earn-product-detail__yield,
+.cregis-earn-product-detail__reinvest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cregis-earn-product-detail__available,
+.cregis-earn-product-detail__yield-value {
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  font-weight: var(--eds-body-small-weight);
+  color: var(--text-base-secondary);
+}
+
+.cregis-earn-product-detail__available {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cregis-earn-product-detail__available-value {
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-product-detail__amount {
+  padding-right: 12px;
+}
+
+.cregis-earn-product-detail__amount input {
   font-size: var(--body-size-medium);
   line-height: var(--body-line-height-medium);
   color: var(--text-base-primary);
 }
 
-.cregis-earn-product-detail__combo-icon {
-  position: absolute;
-  top: 11px;
-  right: 12px;
-  display: block;
-  width: 16px;
-  height: 16px;
-  pointer-events: none;
+.cregis-earn-product-detail__amount input::placeholder {
+  color: var(--text-tertiary);
 }
 
-/* Decor Size=Md · 269×30 · 申购 */
+.cregis-earn-product-detail__amount span {
+  font-size: var(--body-size-medium);
+  line-height: var(--body-line-height-medium);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-product-detail__yield,
+.cregis-earn-product-detail__reinvest {
+  margin-top: 16px;
+}
+
+/* Switch：开为绿色并显示「开」，关显示「关」 */
+.cregis-earn-product-detail__switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--eds-base) 12%, transparent);
+  color: var(--text-base-secondary);
+  cursor: pointer;
+}
+
+.cregis-earn-product-detail__switch span {
+  margin-left: auto;
+  font-family: var(--eds-font-family);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+}
+
+.cregis-earn-product-detail__switch i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cregis-earn-product-detail__switch--on {
+  background: var(--text-brand-primary);
+  color: #fff;
+}
+
+.cregis-earn-product-detail__switch--on span {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.cregis-earn-product-detail__switch--on i {
+  left: auto;
+  right: 2px;
+}
+
+/* Decor · 全宽 · 确认申购 · 13 Medium */
 .cregis-earn-product-detail__submit {
-  width: 269px;
-  height: 30px;
-  min-height: 30px;
-  margin-top: 51px;
-  margin-left: 4px;
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  margin-top: 16px;
+  border-radius: 999px;
+}
+
+.cregis-earn-product-detail__notes {
+  margin: 12px 0 0;
+  padding: 12px 12px 12px 28px;
+  border-radius: 8px;
+  background: var(--box-menu);
+  color: var(--text-base-secondary);
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  font-weight: var(--eds-body-small-weight);
+}
+
+.cregis-earn-product-detail__notes li + li {
+  margin-top: 4px;
+}
+
+.cregis-earn-product-detail__footer {
+  margin: 0;
+  padding: 8px 48px 10px;
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  font-weight: var(--eds-body-small-weight);
+  color: var(--text-tertiary);
+  text-align: center;
 }
 
 .cregis-module-menu {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/eds/button";
 import { Divider } from "@/components/eds/divider";
 import { Input } from "@/components/eds/input";
@@ -7,14 +8,63 @@ import { Text } from "@/components/eds/typography";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
 import "@/styles/cregis-earn-page.css";
 
-/** Figma EA- Cregis Earn · 理财产品 `437:6026` Page Slot. */
+/** 默认展示内容对齐 HP 完整内容图；样式对齐 Figma `437:6026`。 */
 const DETAIL = {
   title: "USDT Fixed Savings",
   coin: "USDT",
   apy: "13.06%",
+  baseApy: "11.00%",
+  bonusApy: "2.06%",
+  lockDays: "60天",
+  repay: "到期还本付息",
+  minAmount: "10.00 USDT",
+  maxAmount: "50,000.00 USDT",
+  remaining: "100,912.00 USDT",
   wallet: "MetaMask",
-  address: "TRC20-TXHXzH5w7UhYEXSUg1sZoDUuknjwPi9Pic",
+  chain: "TRC20",
+  address: "TXHXzH5w7UhYEXSUg1sZoDUuknjwPi9Pic",
+  available: "10,230.33 USDT",
+  amountPlaceholder: "10.00 - 50000.00",
 } as const;
+
+const WALLETS = ["MetaMask", "WalletConnect", "Coinbase Wallet"] as const;
+const CHAINS = ["TRC20", "ERC20", "BEP20"] as const;
+const ADDRESSES = [
+  "TXHXzH5w7UhYEXSUg1sZoDUuknjwPi9Pic",
+  "THhnteQcMJD6hyX6E8AFqtUckJP5ootpeq",
+  "TXHXzH5w7UhYEXSUg1sZoDUuknjwPi9Pic",
+] as const;
+
+const TIMELINE = [
+  { date: "2027-03-12", label: "申购日" },
+  { date: "2027-03-14", label: "起息日" },
+  { date: "2027-03-21", label: "到期日" },
+  { date: "2027-03-22", label: "回款日" },
+] as const;
+
+const NOTES = [
+  "每日持仓收益 = 申购金额 × APY ÷ 365，数据截取至小数点后 2 位。",
+  "持仓总收益 = 每日持仓收益累加之和。",
+  "申购后不可撤销，到期后本息会发放到回款地址中。",
+  "请使用未被污染的地址接收回款，妥善保管私钥，防止回款资金被冻结/丢失。",
+] as const;
+
+const FOOTER =
+  "本服务由我们在科摩罗联盟昂儒昂岛（\"昂儒昂岛\"）的许可实体Cregis Financial Services Limited提供，服务的提供受昂儒昂岛法律的管辖。";
+
+function InfoIcon() {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      alt=""
+      className="cregis-earn-product-detail__info"
+      src={edsIconUrl("eds-information")}
+      width={12}
+      height={12}
+      data-name="eds-information"
+    />
+  );
+}
 
 function DetailRow({
   label,
@@ -42,40 +92,100 @@ function DetailRow({
   );
 }
 
-function ComboInputItem({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
+function ProductTitle({ title }: { title: string }) {
+  const textRef = useRef<HTMLHeadingElement>(null);
+  const [overflow, setOverflow] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const node = textRef.current;
+    if (!node) return;
+    const measure = () => setOverflow(node.scrollWidth > node.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [title]);
+
   return (
-    <div
-      className="cregis-earn-product-detail__combo"
-      data-name="Combo/Input Item"
-      data-figma-variant="Feedback=No"
-    >
-      <span className="cregis-earn-product-detail__combo-label">{label}</span>
-      <div className="cregis-earn-product-detail__combo-field">
-        <Input
-          size="md"
-          state="done"
-          readOnly
-          value={value}
-          widthMode="full"
-          className="cregis-earn-product-detail__combo-input"
-          aria-label={label}
-          data-figma-variant="Type=Standard, Size=Md, Event=Done, Disable=No"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          alt=""
-          className="cregis-earn-product-detail__combo-icon"
-          src={edsIconUrl("eds-arrow-down-ios")}
-          width={16}
-          height={16}
-          data-name="eds-arrow-down-ios"
-        />
+    <div className="cregis-earn-product-detail__title-wrap">
+      <Text
+        as="h1"
+        variant="body-md-strong"
+        className="cregis-earn-product-detail__title"
+      >
+        <span
+          ref={textRef}
+          className="cregis-earn-product-detail__title-text"
+          onMouseEnter={() => overflow && setOpen(true)}
+          onMouseLeave={() => setOpen(false)}
+        >
+          {title}
+        </span>
+      </Text>
+      {open ? (
+        <div
+          className="cregis-earn-product-detail__title-popup"
+          data-name="Tooltip"
+          role="tooltip"
+        >
+          {title}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function SelectMenu({
+  options,
+  searchable,
+  query,
+  onQuery,
+  onPick,
+}: {
+  options: readonly string[];
+  searchable?: boolean;
+  query: string;
+  onQuery: (value: string) => void;
+  onPick: (value: string) => void;
+}) {
+  const visible = searchable
+    ? options.filter((option) =>
+        option.toLowerCase().includes(query.trim().toLowerCase()),
+      )
+    : options;
+
+  return (
+    <div className="cregis-earn-product-detail__menu" data-name="Flotation Search">
+      {searchable ? (
+        <label className="cregis-earn-product-detail__search">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            alt=""
+            src={edsIconUrl("eds-search")}
+            width={16}
+            height={16}
+            data-name="eds-search"
+          />
+          <input
+            value={query}
+            placeholder="搜索"
+            onChange={(event) => onQuery(event.target.value)}
+            aria-label="搜索"
+          />
+        </label>
+      ) : null}
+      <div className="cregis-earn-product-detail__menu-list">
+        {visible.map((option, index) => (
+          <button
+            key={`${option}-${index}`}
+            type="button"
+            className="cregis-earn-product-detail__menu-item"
+            onClick={() => onPick(option)}
+          >
+            {option}
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -86,8 +196,33 @@ export function EarnProductDetailPageSlot({
 }: {
   onBack: () => void;
 }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [amount, setAmount] = useState("");
+  const [autoReinvest, setAutoReinvest] = useState(true);
+  const [wallet, setWallet] = useState<string>(DETAIL.wallet);
+  const [chain, setChain] = useState<string>(DETAIL.chain);
+  const [address, setAddress] = useState<string>(DETAIL.address);
+  const [openMenu, setOpenMenu] = useState<"wallet" | "chain" | "address" | null>(
+    null,
+  );
+  const [walletQuery, setWalletQuery] = useState("");
+
+  useEffect(() => {
+    const onPointer = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener("mousedown", onPointer);
+    return () => document.removeEventListener("mousedown", onPointer);
+  }, []);
+
+  const toggle = (menu: "wallet" | "chain" | "address") => {
+    setOpenMenu((current) => (current === menu ? null : menu));
+    setWalletQuery("");
+  };
+
   return (
     <div
+      ref={rootRef}
       className="cregis-earn-product-detail"
       data-name="Page Slot"
       data-figma-ref="437:6026"
@@ -108,13 +243,7 @@ export function EarnProductDetailPageSlot({
             data-name="eds-arrow-left-mini-ios"
           />
         </button>
-        <Text
-          as="h1"
-          variant="body-md-strong"
-          className="cregis-earn-product-detail__title"
-        >
-          {DETAIL.title}
-        </Text>
+        <ProductTitle title={DETAIL.title} />
       </div>
       <Divider type="module" className="cregis-earn-product-detail__header-rule" />
 
@@ -133,6 +262,34 @@ export function EarnProductDetailPageSlot({
           <div className="cregis-earn-product-detail__facts">
             <DetailRow label="投资币种" value={DETAIL.coin} />
             <DetailRow label="年化收益率" value={DETAIL.apy} valueTone="brand" />
+            <DetailRow label="基础收益率" value={DETAIL.baseApy} />
+            <DetailRow label="加成收益率" value={DETAIL.bonusApy} />
+            <DetailRow label="锁仓期限" value={DETAIL.lockDays} />
+            <DetailRow label="回款方式" value={DETAIL.repay} />
+            <DetailRow label="单笔起购额度" value={DETAIL.minAmount} />
+            <DetailRow label="单笔申购上限" value={DETAIL.maxAmount} />
+            <DetailRow label="产品剩余总额度" value={DETAIL.remaining} />
+          </div>
+          <div className="cregis-earn-product-detail__example">
+            <span className="cregis-earn-product-detail__example-label">
+              示例
+              <InfoIcon />
+            </span>
+          </div>
+          <div className="cregis-earn-product-detail__timeline" data-name="示例">
+            {TIMELINE.map((step, index) => (
+              <div key={step.label} className="cregis-earn-product-detail__step">
+                {index > 0 ? (
+                  <span className="cregis-earn-product-detail__step-arrow" aria-hidden>
+                    →
+                  </span>
+                ) : null}
+                <div className="cregis-earn-product-detail__step-copy">
+                  <p className="cregis-earn-product-detail__step-date">{step.date}</p>
+                  <p className="cregis-earn-product-detail__step-label">{step.label}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -148,8 +305,159 @@ export function EarnProductDetailPageSlot({
             <Divider type="module" />
           </div>
           <div className="cregis-earn-product-detail__form">
-            <ComboInputItem label="钱包" value={DETAIL.wallet} />
-            <ComboInputItem label="地址" value={DETAIL.address} />
+            <div
+              className="cregis-earn-product-detail__combo"
+              data-name="Combo/Input Item"
+            >
+              <span className="cregis-earn-product-detail__combo-label">钱包</span>
+              <div className="cregis-earn-product-detail__combo-field">
+                <button
+                  type="button"
+                  className="cregis-earn-product-detail__select"
+                  aria-expanded={openMenu === "wallet"}
+                  onClick={() => toggle("wallet")}
+                >
+                  <span>{openMenu === "wallet" ? "请选择" : wallet}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt=""
+                    src={edsIconUrl("eds-arrow-down-ios")}
+                    width={16}
+                    height={16}
+                    data-name="eds-arrow-down-ios"
+                  />
+                </button>
+                {openMenu === "wallet" ? (
+                  <SelectMenu
+                    options={WALLETS}
+                    searchable
+                    query={walletQuery}
+                    onQuery={setWalletQuery}
+                    onPick={(value) => {
+                      setWallet(value);
+                      setOpenMenu(null);
+                    }}
+                  />
+                ) : null}
+              </div>
+            </div>
+
+            <div
+              className="cregis-earn-product-detail__combo"
+              data-name="Combo/Input Item"
+            >
+              <span className="cregis-earn-product-detail__combo-label">地址</span>
+              <div className="cregis-earn-product-detail__address">
+                <div className="cregis-earn-product-detail__combo-field cregis-earn-product-detail__combo-field--chain">
+                  <button
+                    type="button"
+                    className="cregis-earn-product-detail__select"
+                    aria-expanded={openMenu === "chain"}
+                    onClick={() => toggle("chain")}
+                  >
+                    <span>{openMenu === "chain" ? "请选择" : chain}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      alt=""
+                      src={edsIconUrl("eds-arrow-down-ios")}
+                      width={16}
+                      height={16}
+                      data-name="eds-arrow-down-ios"
+                    />
+                  </button>
+                  {openMenu === "chain" ? (
+                    <SelectMenu
+                      options={CHAINS}
+                      query=""
+                      onQuery={() => undefined}
+                      onPick={(value) => {
+                        setChain(value);
+                        setOpenMenu(null);
+                      }}
+                    />
+                  ) : null}
+                </div>
+                <div className="cregis-earn-product-detail__combo-field">
+                  <button
+                    type="button"
+                    className="cregis-earn-product-detail__select"
+                    aria-expanded={openMenu === "address"}
+                    onClick={() => toggle("address")}
+                  >
+                    <span>{openMenu === "address" ? "请选择" : address}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      alt=""
+                      src={edsIconUrl("eds-arrow-down-ios")}
+                      width={16}
+                      height={16}
+                      data-name="eds-arrow-down-ios"
+                    />
+                  </button>
+                  {openMenu === "address" ? (
+                    <SelectMenu
+                      options={ADDRESSES}
+                      query=""
+                      onQuery={() => undefined}
+                      onPick={(value) => {
+                        setAddress(value);
+                        setOpenMenu(null);
+                      }}
+                    />
+                  ) : null}
+                </div>
+              </div>
+            </div>
+
+            <div className="cregis-earn-product-detail__combo">
+              <div className="cregis-earn-product-detail__amount-head">
+                <span className="cregis-earn-product-detail__combo-label">申购金额</span>
+                <span className="cregis-earn-product-detail__available">
+                  账户可用:
+                  <span className="cregis-earn-product-detail__available-value">
+                    {DETAIL.available}
+                  </span>
+                </span>
+              </div>
+              <Input
+                size="md"
+                unit={DETAIL.coin}
+                placeholder={DETAIL.amountPlaceholder}
+                value={amount}
+                onChange={(event) => setAmount(event.target.value)}
+                inputMode="decimal"
+                widthMode="full"
+                className="cregis-earn-product-detail__amount"
+                aria-label="申购金额"
+              />
+            </div>
+
+            <div className="cregis-earn-product-detail__yield">
+              <span className="cregis-earn-product-detail__combo-label">预估收益</span>
+              <span className="cregis-earn-product-detail__yield-value">--</span>
+            </div>
+
+            <div className="cregis-earn-product-detail__reinvest">
+              <span className="cregis-earn-product-detail__reinvest-label">
+                自动复投
+                <InfoIcon />
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={autoReinvest}
+                aria-label="自动复投"
+                className={`cregis-earn-product-detail__switch${
+                  autoReinvest ? " cregis-earn-product-detail__switch--on" : ""
+                }`}
+                data-name="Switch"
+                onClick={() => setAutoReinvest((value) => !value)}
+              >
+                <span>{autoReinvest ? "开" : "关"}</span>
+                <i />
+              </button>
+            </div>
+
             <Button
               tone="decor"
               variant="solid"
@@ -158,11 +466,19 @@ export function EarnProductDetailPageSlot({
               data-name="Decor"
               data-figma-variant="Style=Solid, Event=Default, Size=Md, Disable=No, Loading=No"
             >
-              申购
+              确认申购
             </Button>
+
+            <ul className="cregis-earn-product-detail__notes">
+              {NOTES.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
           </div>
         </section>
       </div>
+
+      <p className="cregis-earn-product-detail__footer">{FOOTER}</p>
     </div>
   );
 }
