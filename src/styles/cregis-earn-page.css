@@ -497,7 +497,8 @@
   flex-direction: column;
   height: 100%;
   width: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--box-page);
   color: var(--text-base-primary);
 }
@@ -556,12 +557,11 @@
 }
 
 .cregis-earn-product-detail__title-popup {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  z-index: 4;
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
   width: max-content;
-  max-width: 420px;
+  max-width: min(420px, calc(100vw - 16px));
   padding: 8px 12px;
   border-radius: 8px;
   background: var(--box-page);
@@ -572,7 +572,7 @@
   font-family: var(--eds-font-family);
   font-size: var(--eds-body-small-size);
   line-height: var(--eds-body-small-line-height);
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .cregis-earn-product-detail__header-rule {
@@ -1020,8 +1020,10 @@
 }
 
 .cregis-earn-product-detail__footer {
+  flex-shrink: 0;
+  box-sizing: border-box;
   margin: 0;
-  padding: 8px 48px 10px;
+  padding: 10px 48px 16px;
   font-family: var(--eds-font-family);
   font-size: var(--eds-body-small-size);
   line-height: var(--eds-body-small-line-height);

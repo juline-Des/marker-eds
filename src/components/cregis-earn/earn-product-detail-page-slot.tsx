@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "@/components/eds/button";
 import { Divider } from "@/components/eds/divider";
 import { Input } from "@/components/eds/input";
@@ -93,9 +94,10 @@ function DetailRow({
 }
 
 function ProductTitle({ title }: { title: string }) {
-  const textRef = useRef<HTMLHeadingElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
   const [overflow, setOverflow] = useState(false);
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 0 });
 
   useEffect(() => {
     const node = textRef.current;
@@ -107,6 +109,22 @@ function ProductTitle({ title }: { title: string }) {
     return () => observer.disconnect();
   }, [title]);
 
+  const showPopup = () => {
+    const node = textRef.current;
+    if (!node || node.scrollWidth <= node.clientWidth + 1) return;
+    const rect = node.getBoundingClientRect();
+    const host = document
+      .querySelector('[data-name="Layout@Cregis"]')
+      ?.getBoundingClientRect();
+    const leftBound = host ? host.left + 8 : 8;
+    const rightBound = host ? host.right - 8 : window.innerWidth - 8;
+    const maxWidth = Math.max(160, rightBound - leftBound);
+    const estimated = Math.min(maxWidth, Math.ceil(node.scrollWidth) + 24);
+    const left = Math.min(Math.max(rect.left, leftBound), rightBound - estimated);
+    setPos({ top: rect.bottom + 4, left });
+    setOpen(true);
+  };
+
   return (
     <div className="cregis-earn-product-detail__title-wrap">
       <Text
@@ -117,21 +135,25 @@ function ProductTitle({ title }: { title: string }) {
         <span
           ref={textRef}
           className="cregis-earn-product-detail__title-text"
-          onMouseEnter={() => overflow && setOpen(true)}
+          onMouseEnter={showPopup}
           onMouseLeave={() => setOpen(false)}
         >
           {title}
         </span>
       </Text>
-      {open ? (
-        <div
-          className="cregis-earn-product-detail__title-popup"
-          data-name="Tooltip"
-          role="tooltip"
-        >
-          {title}
-        </div>
-      ) : null}
+      {open
+        ? createPortal(
+            <div
+              className="cregis-earn-product-detail__title-popup"
+              data-name="Tooltip"
+              role="tooltip"
+              style={{ top: pos.top, left: pos.left }}
+            >
+              {title}
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
