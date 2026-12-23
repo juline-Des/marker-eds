@@ -810,6 +810,13 @@
   gap: 6px;
 }
 
+/* 地址文字距输入框左边 12px。右边显示不下时由 span 的 ellipsis 收住 */
+.cregis-earn-product-detail__address
+  .cregis-earn-product-detail__combo-field:not(.cregis-earn-product-detail__combo-field--chain)
+  .cregis-earn-product-detail__select {
+  padding-left: 12px;
+}
+
 /* Input Size=Md · 38 · Material/Card Moderate · 15 Regular */
 .cregis-earn-product-detail__select,
 .cregis-earn-product-detail__amount {
