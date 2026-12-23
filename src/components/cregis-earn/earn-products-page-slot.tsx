@@ -130,7 +130,13 @@ function ProductRow({
   );
 }
 
-function ProductCard({ product }: { product: EarnProduct }) {
+function ProductCard({
+  product,
+  onSubscribe,
+}: {
+  product: EarnProduct;
+  onSubscribe?: (product: EarnProduct) => void;
+}) {
   const soldOut = Boolean(product.soldOut);
   return (
     <article className="cregis-earn-product" data-name="List">
@@ -197,6 +203,7 @@ function ProductCard({ product }: { product: EarnProduct }) {
         className={`cregis-earn-product__cta${soldOut ? " cregis-earn-product__cta--sold" : ""}`}
         disabled={soldOut}
         data-name="Decor"
+        onClick={soldOut || !onSubscribe ? undefined : () => onSubscribe(product)}
       >
         {soldOut ? "已售罄" : "申购"}
       </button>
@@ -207,9 +214,11 @@ function ProductCard({ product }: { product: EarnProduct }) {
 export function EarnProductsPageSlot({
   page,
   onPageChange,
+  onSubscribe,
 }: {
   page: number;
   onPageChange: (page: number) => void;
+  onSubscribe?: (product: EarnProduct) => void;
 }) {
   const pageCount = Math.max(1, Math.ceil(EARN_PRODUCTS.length / PAGE_SIZE));
   const safePage = Math.min(Math.max(page, 1), pageCount);
@@ -223,7 +232,11 @@ export function EarnProductsPageSlot({
     >
       <div className="cregis-earn-products__grid">
         {visible.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard
+            key={product.id}
+            product={product}
+            onSubscribe={onSubscribe}
+          />
         ))}
       </div>
       <Paginer
