@@ -88,7 +88,6 @@
   background: var(--event-hover);
 }
 
-.earn-tx-detail-popup__field-icon,
 .earn-tx-detail-popup__close-icon {
   display: block;
   flex-shrink: 0;
@@ -98,16 +97,20 @@
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
+  /* Figma Material/Base Tertiary `#02030466` */
+  background: var(--material-base-tertiary);
 }
 
 .earn-tx-detail-popup__field-icon {
-  /* Figma Stroke/Base Secondary `#02030499` */
-  background: var(--stroke-base-secondary);
+  display: block;
+  flex-shrink: 0;
+  /* 与左侧菜单栏未选中图标同一颜色：Stroke/Base Secondary `#020304` @ 60% */
+  color: var(--stroke-base-secondary);
 }
 
-.earn-tx-detail-popup__close-icon {
-  /* Figma Material/Base Tertiary `#02030466` */
-  background: var(--material-base-tertiary);
+.earn-tx-detail-popup__field-icon path {
+  /* 与 EdsNavIcon 同一屏幕线宽 stroke-lg 1.4；16px 字段、12px 分享都按显示尺寸换算 */
+  stroke-width: calc(var(--stroke-lg) * 32 / var(--earn-icon-display-px, 16));
 }
 
 .earn-tx-detail-popup__copy {
@@ -119,14 +122,15 @@
   border-radius: var(--radius-xs);
   background: transparent;
   cursor: pointer;
-  color: var(--text-base-secondary);
+  color: var(--stroke-base-secondary);
 }
 
 .earn-tx-detail-popup__copy-icon {
   display: block;
   width: var(--icon-sm);
   height: var(--icon-sm);
-  color: var(--material-base-secondary);
+  /* 与左侧菜单栏未选中图标同一颜色：Stroke/Base Secondary */
+  color: var(--stroke-base-secondary);
 }
 
 .earn-tx-detail-popup__copy-icon path {
