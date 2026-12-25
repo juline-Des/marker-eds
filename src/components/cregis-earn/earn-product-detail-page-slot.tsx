@@ -70,20 +70,19 @@ function InfoIcon() {
   return (
     <svg
       className="cregis-earn-product-detail__info"
-      viewBox="0 0 12 12"
+      viewBox="0 0 32 32"
       width={12}
       height={12}
       fill="none"
       aria-hidden
-      data-name="eds-information"
+      data-name="eds-information-fill"
     >
       <path
-        d="M6 8.33655V5.61056M6 3.5625V4.125M11.0625 6C11.0625 8.79594 8.79594 11.0625 6 11.0625C3.20406 11.0625 0.9375 8.79594 0.9375 6C0.9375 3.20406 3.20406 0.9375 6 0.9375C8.79594 0.9375 11.0625 3.20406 11.0625 6Z"
-        stroke="#020304"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M16 1.5C24.0081 1.5 30.5 7.99187 30.5 16C30.5 24.0081 24.0081 30.5 16 30.5C7.99187 30.5 1.5 24.0081 1.5 16C1.5 7.99187 7.99187 1.5 16 1.5Z"
+        fill="#020304"
       />
+      <rect x="13.7" y="13.4" width="4.6" height="11.6" rx="2.3" fill="#FFFFFF" />
+      <circle cx="16" cy="9.2" r="2.45" fill="#FFFFFF" />
     </svg>
   );
 }
