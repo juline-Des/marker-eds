@@ -16,6 +16,8 @@ export type ListOperationProps = {
   primaryLabel?: string;
   /** When set, primary (Decor) button is interactive. */
   onPrimaryClick?: () => void;
+  /** When set, secondary (Same White) button is interactive. */
+  onSecondaryClick?: () => void;
   className?: string;
 };
 
@@ -29,6 +31,7 @@ export function ListOperation({
   secondaryLabel = "Button",
   primaryLabel = "Button",
   onPrimaryClick,
+  onSecondaryClick,
   className,
 }: ListOperationProps) {
   return (
@@ -44,7 +47,13 @@ export function ListOperation({
       data-number={number}
     >
       {number === "More" ? (
-        <Button variant="solid" tone="sameWhite" size="md" tabIndex={-1}>
+        <Button
+          variant="solid"
+          tone="sameWhite"
+          size="md"
+          tabIndex={onSecondaryClick ? 0 : -1}
+          onClick={onSecondaryClick}
+        >
           {secondaryLabel}
         </Button>
       ) : null}

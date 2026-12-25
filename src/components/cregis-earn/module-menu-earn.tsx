@@ -4,7 +4,7 @@ import { EdsNavIcon } from "@/components/cregis-earn/eds-nav-icon";
 import { Divider } from "@/components/eds/divider";
 import "@/styles/cregis-earn-page.css";
 
-export type EarnMenuLabel = "理财账户" | "理财产品" | "当前持仓" | "汇款地址";
+export type EarnMenuLabel = "理财账户" | "理财产品" | "当前持仓" | "回款地址";
 
 type MenuLeaf = {
   label: EarnMenuLabel;
@@ -17,7 +17,7 @@ const ITEMS: MenuLeaf[] = [
   { label: "理财产品", icon: "eds-financial" },
   /** Figma layer still named `eds-add`; rendered SVG is `eds-text-logs-policy`. */
   { label: "当前持仓", icon: "eds-text-logs-policy" },
-  { label: "汇款地址", icon: "eds-address-books" },
+  { label: "回款地址", icon: "eds-address-books" },
 ];
 
 function ModuleMenuItem({
