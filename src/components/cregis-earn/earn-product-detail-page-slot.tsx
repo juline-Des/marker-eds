@@ -66,6 +66,33 @@ function parseAmount(raw: string) {
   return Number.isFinite(value) ? value : null;
 }
 
+const APY_RATE = Number(DETAIL.apy.replace("%", "")) / 100;
+const LOCK_DAYS = Number(DETAIL.lockDays.replace("天", ""));
+
+/** 数据截取至小数点后 2 位。 */
+function truncTo2(value: number) {
+  return Math.trunc(value * 100 + 1e-8) / 100;
+}
+
+/**
+ * 预估收益按页内说明：
+ * 每日持仓收益 = 申购金额 × APY ÷ 365，截取至小数点后 2 位；
+ * 持仓总收益 = 每日持仓收益 × 锁仓天数。
+ */
+function estimateYield(amount: number) {
+  const daily = truncTo2((amount * APY_RATE) / 365);
+  return truncTo2(daily * LOCK_DAYS);
+}
+
+function formatYield(amount: number | null) {
+  if (amount === null || amount <= 0) return null;
+  const value = estimateYield(amount);
+  return `${value.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })} ${DETAIL.coin}`;
+}
+
 function InfoIcon() {
   return (
     <svg
@@ -305,6 +332,7 @@ export function EarnProductDetailPageSlot({
 
   const amountValue = parseAmount(amount);
   const belowMin = amountValue !== null && amountValue < MIN_AMOUNT;
+  const yieldText = formatYield(amountValue);
 
   return (
     <div
@@ -538,7 +566,13 @@ export function EarnProductDetailPageSlot({
 
             <div className="cregis-earn-product-detail__yield">
               <span className="cregis-earn-product-detail__combo-label">预估收益</span>
-              <span className="cregis-earn-product-detail__yield-value">--</span>
+              <span
+                className={`cregis-earn-product-detail__yield-value${
+                  yieldText ? " cregis-earn-product-detail__yield-value--brand" : ""
+                }`}
+              >
+                {yieldText ?? "--"}
+              </span>
             </div>
 
             <div className="cregis-earn-product-detail__reinvest">
