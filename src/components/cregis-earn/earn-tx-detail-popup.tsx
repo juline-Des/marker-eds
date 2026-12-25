@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Divider } from "@/components/eds/divider";
 import { EarnCopyIcon } from "@/components/cregis-earn/earn-copy-icon";
+import { EarnStrokeIcon } from "@/components/cregis-earn/earn-stroke-icon";
 import { cn } from "@/lib/cn";
 import "@/styles/eds-overlay.css";
 import "@/styles/eds-popup-detail.css";
@@ -25,26 +26,14 @@ export type EarnTxDetailData = {
 };
 
 /**
- * 库内 SVG 是不透明实色，用 mask 上色。
- * 字段：Stroke/Base Secondary `#020304` @ 60%；关闭：Material/Base Tertiary @ 40%。
+ * 字段 / 分享：描边图标，颜色和屏幕线宽对齐左侧菜单栏。
+ * 关闭：填充图标，仍用 mask 上色，Material/Base Tertiary @ 40%。
  */
-function MaskedIcon({
-  name,
-  size,
-  tone,
-}: {
-  name: string;
-  size: number;
-  tone: "field" | "close";
-}) {
+function CloseIcon({ name, size }: { name: string; size: number }) {
   const src = `/eds/icons/${encodeURIComponent(name)}.svg`;
   return (
     <span
-      className={
-        tone === "close"
-          ? "earn-tx-detail-popup__close-icon"
-          : "earn-tx-detail-popup__field-icon"
-      }
+      className="earn-tx-detail-popup__close-icon"
       style={{
         width: size,
         height: size,
@@ -58,7 +47,13 @@ function MaskedIcon({
 }
 
 function FieldIcon({ name, size }: { name: string; size: number }) {
-  return <MaskedIcon name={name} size={size} tone="field" />;
+  return (
+    <EarnStrokeIcon
+      name={name}
+      size={size}
+      className="earn-tx-detail-popup__field-icon"
+    />
+  );
 }
 
 function CopyButton({ value }: { value: string }) {
@@ -165,7 +160,7 @@ export function EarnTxDetailPopup({
                 aria-label="关闭"
                 onClick={onClose}
               >
-                <MaskedIcon name="eds-close-circle-fill" size={20} tone="close" />
+                <CloseIcon name="eds-close-circle-fill" size={20} />
               </button>
             </div>
           </div>
