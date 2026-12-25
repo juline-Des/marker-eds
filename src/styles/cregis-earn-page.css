@@ -682,7 +682,34 @@
   display: block;
   width: 12px;
   height: 12px;
-  opacity: 0.4;
+  opacity: 1;
+}
+
+.cregis-earn-product-detail__info-note {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cregis-earn-product-detail__note-tip {
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--box-flotation);
+  box-shadow:
+    1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow),
+    -1.25px 0 0 -0.75px var(--effect-vulvar-shadow-glow),
+    0 0 0 0.5px var(--effect-vulvar-shadow-glow),
+    0 var(--scale-2) var(--scale-6) 0 var(--effect-vulvar-shadow);
+  color: var(--text-base-primary);
+  font-family: var(--eds-font-family);
+  font-size: var(--eds-body-small-size);
+  line-height: var(--eds-body-small-line-height);
+  font-weight: var(--eds-body-small-weight);
 }
 
 .cregis-earn-product-detail__timeline {
@@ -772,9 +799,22 @@
   width: 84px;
 }
 
+/* 共用 12px 右边距后，TRC20 仍要完整显示，不挤占地址宽度 */
+.cregis-earn-product-detail__combo-field--chain .cregis-earn-product-detail__select {
+  gap: 4px;
+  padding-left: 4px;
+}
+
 .cregis-earn-product-detail__address {
   display: flex;
   gap: 6px;
+}
+
+/* 地址文字距输入框左边 12px。右边显示不下时由 span 的 ellipsis 收住 */
+.cregis-earn-product-detail__address
+  .cregis-earn-product-detail__combo-field:not(.cregis-earn-product-detail__combo-field--chain)
+  .cregis-earn-product-detail__select {
+  padding-left: 12px;
 }
 
 /* Input Size=Md · 38 · Material/Card Moderate · 15 Regular */
@@ -793,7 +833,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 4px 0 8px;
+  /* Input Size=Md 右内边距 12。钱包、TRC20、地址箭头共用，垂直居中 */
+  padding: 0 12px 0 8px;
   border: 0;
   border-radius: var(--radius-sm);
   color: var(--text-base-primary);
@@ -934,6 +975,32 @@
   color: var(--text-tertiary);
 }
 
+.cregis-earn-product-detail__amount--error {
+  border-style: solid;
+  border-color: var(--status-danger);
+  border-width: 1.4px;
+}
+
+.cregis-earn-product-detail__amount-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-danger);
+  font-family: var(--eds-font-family);
+  font-size: var(--footnote-size);
+  line-height: var(--footnote-line-height);
+  font-weight: var(--eds-body-small-weight);
+}
+
+.cregis-earn-product-detail__amount-error-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background: var(--status-danger);
+  -webkit-mask: url("/eds/icons/eds-warning-fill.svg") center / contain no-repeat;
+  mask: url("/eds/icons/eds-warning-fill.svg") center / contain no-repeat;
+}
+
 .cregis-earn-product-detail__amount span {
   font-size: var(--body-size-medium);
   line-height: var(--body-line-height-medium);
@@ -1010,7 +1077,7 @@
   background: var(--box-menu);
   color: var(--text-base-secondary);
   font-family: var(--eds-font-family);
-  font-size: var(--eds-body-small-size);
+  font-size: var(--footnote-size);
   line-height: var(--eds-body-small-line-height);
   font-weight: var(--eds-body-small-weight);
 }
@@ -1022,8 +1089,9 @@
 .cregis-earn-product-detail__footer {
   flex-shrink: 0;
   box-sizing: border-box;
-  margin: 0;
-  padding: 10px 48px 16px;
+  /* 卡片底边到页脚文字按参考图留空。左右与两张卡片外框对齐：左 25、右 23.5 */
+  margin: 55px 23.5px 16px 25px;
+  padding: 0;
   font-family: var(--eds-font-family);
   font-size: var(--eds-body-small-size);
   line-height: var(--eds-body-small-line-height);
