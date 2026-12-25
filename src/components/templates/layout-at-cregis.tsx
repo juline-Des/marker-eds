@@ -76,12 +76,12 @@ function ToolBarMarket() {
         className="absolute left-[var(--spacing-4)] top-[var(--spacing-4)] flex items-center gap-[var(--spacing-2)]"
         data-name="Raw"
       >
-        <span className="relative size-[28px] shrink-0" data-name="eds-application-Remittance">
+        <span className="relative size-[28px] shrink-0" data-name="eds-application-Earn">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt=""
             className="absolute inset-0 block size-full max-w-none"
-            src={edsIconUrl("eds-application-21")}
+            src={edsIconUrl("eds-application-Earn")}
           />
         </span>
         <p
