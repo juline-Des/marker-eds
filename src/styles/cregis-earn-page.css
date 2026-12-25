@@ -1089,8 +1089,9 @@
 .cregis-earn-product-detail__footer {
   flex-shrink: 0;
   box-sizing: border-box;
-  margin: 0;
-  padding: 10px 48px 16px;
+  /* 线框底到页脚 16px。左右与两张卡片外框对齐：左 25、右 23.5 */
+  margin: 16px 23.5px 16px 25px;
+  padding: 0;
   font-family: var(--eds-font-family);
   font-size: var(--eds-body-small-size);
   line-height: var(--eds-body-small-line-height);
