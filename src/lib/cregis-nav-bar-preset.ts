@@ -36,9 +36,9 @@ export const CREGIS_NAV_BAR_MODULES: readonly CregisNavBarModulePreset[] = [
 export const CREGIS_NAV_BAR_APP_ENTRIES: readonly CregisNavBarModulePreset[] = [
   {
     label: "Cregis Earn",
-    /** Figma layer `eds-application-Remittance`; rendered SVG id `eds-application-21`. */
-    icon: "eds-application-21",
-    focusIcon: "eds-application-21",
+    /** Figma AJ Application `eds-application-Earn` (`328:1201`). */
+    icon: "eds-application-Earn",
+    focusIcon: "eds-application-Earn",
   },
 ];
 
