@@ -75,14 +75,15 @@ function InfoIcon() {
       height={12}
       fill="none"
       aria-hidden
-      data-name="eds-information-fill"
+      data-name="eds-information"
     >
       <path
-        d="M16 1.5C24.0081 1.5 30.5 7.99187 30.5 16C30.5 24.0081 24.0081 30.5 16 30.5C7.99187 30.5 1.5 24.0081 1.5 16C1.5 7.99187 7.99187 1.5 16 1.5Z"
-        fill="#020304"
+        d="M16 22.2308V14.9615M16 9.5V11M29.5 16C29.5 23.4558 23.4558 29.5 16 29.5C8.54416 29.5 2.5 23.4558 2.5 16C2.5 8.54416 8.54416 2.5 16 2.5C23.4558 2.5 29.5 8.54416 29.5 16Z"
+        stroke="#020304"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <rect x="13.7" y="13.4" width="4.6" height="11.6" rx="2.3" fill="#FFFFFF" />
-      <circle cx="16" cy="9.2" r="2.45" fill="#FFFFFF" />
     </svg>
   );
 }
