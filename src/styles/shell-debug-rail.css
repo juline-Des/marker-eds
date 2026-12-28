@@ -1,12 +1,16 @@
-/* ShellDebugRail — work-cregis-desktop GH Pages chrome (Clean + Model/Wnd./Dev/QA) */
+/* ShellDebugRail — EDS-UED/work-cregis-desktop main · Clean / Model / Wnd. / Dev / QA */
 
 .shell-debug-rail {
   --shell-debug-rail-hint-offset: var(--spacing-2);
   --shell-debug-rail-popover-offset: var(--spacing-3);
-  --shell-debug-rail-panel: color-mix(in srgb, var(--eds-popup) 88%, var(--eds-base));
+  --shell-debug-rail-panel: var(--box-popup);
   --shell-debug-rail-shadow:
     0 var(--scale-1) var(--scale-3) 0 var(--shadow-vulvar),
     0 0 0 0.5px var(--shadow-vulvar-glow);
+  --shell-debug-body-size: var(--eds-body-medium-size, var(--body-size-medium));
+  --shell-debug-body-line: var(--eds-body-medium-line-height, var(--body-line-height-medium));
+  --shell-debug-footnote-size: var(--eds-footnote-size, var(--footnote-size));
+  --shell-debug-footnote-line: var(--eds-footnote-line-height, var(--footnote-line-height));
 
   position: relative;
   z-index: 40;
@@ -14,8 +18,8 @@
   flex-shrink: 0;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-2);
-  margin-bottom: var(--spacing-4);
+  gap: var(--spacing-5);
+  margin-bottom: var(--spacing-5);
   pointer-events: auto;
 }
 
@@ -35,34 +39,44 @@
   width: var(--graphic-sm);
   height: var(--graphic-sm);
   margin: 0;
-  padding: 0;
+  padding: var(--spacing-1);
   border: none;
   border-radius: var(--radius-full);
   background: var(--box-popup);
   color: var(--text-base-secondary);
   box-shadow: var(--shell-debug-rail-shadow);
-  cursor: pointer;
+  cursor: default;
 }
 
 .shell-debug-rail__btn:hover,
-.shell-debug-rail__btn.is-active {
+.shell-debug-rail__btn.is-open {
   background-color: var(--event-hover);
-  box-shadow:
-    0 var(--scale-2) var(--scale-6) 0 var(--shadow-vulvar),
-    0 0 0 0.5px var(--shadow-vulvar-glow);
-  color: var(--event-hover-base, var(--text-base-primary));
+  color: var(--text-base-primary);
 }
 
 .shell-debug-rail__btn:hover .shell-debug-rail__icon,
 .shell-debug-rail__btn:hover .shell-debug-rail__label,
-.shell-debug-rail__btn.is-active .shell-debug-rail__icon,
-.shell-debug-rail__btn.is-active .shell-debug-rail__label {
+.shell-debug-rail__btn.is-open .shell-debug-rail__icon,
+.shell-debug-rail__btn.is-open .shell-debug-rail__label {
   color: var(--text-base-primary);
 }
 
+.shell-debug-rail__btn.is-dev-active,
+.shell-debug-rail__btn.is-dev-active:hover {
+  background-color: var(--material-brand-quaternary);
+  color: var(--text-base-secondary);
+}
+
+.shell-debug-rail__btn.is-dev-active .shell-debug-rail__icon,
+.shell-debug-rail__btn.is-dev-active .shell-debug-rail__label,
+.shell-debug-rail__btn.is-dev-active:hover .shell-debug-rail__icon,
+.shell-debug-rail__btn.is-dev-active:hover .shell-debug-rail__label {
+  color: var(--text-base-secondary);
+}
+
+.shell-debug-rail__btn:focus,
 .shell-debug-rail__btn:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--eds-base) 35%, transparent);
-  outline-offset: 2px;
+  outline: none;
 }
 
 .shell-debug-rail__icon {
@@ -70,7 +84,7 @@
   display: block;
   width: 16px;
   height: 16px;
-  color: var(--text-base-secondary);
+  color: var(--stroke-base-secondary);
   line-height: 0;
   flex-shrink: 0;
 }
@@ -87,23 +101,22 @@
   text-align: center;
 }
 
-/* Hover hint (Clean / Dev) — left of button, matches attachment */
+/* Hover hint (Clean / Dev) — left of capsule, matches GH Pages placement=top align=end */
 .shell-debug-rail__hint {
   position: absolute;
   right: calc(100% + var(--shell-debug-rail-hint-offset));
-  top: 50%;
+  bottom: calc(100% - var(--spacing-2));
   z-index: 2;
   display: flex;
-  align-items: center;
-  transform: translateY(-50%);
+  align-items: flex-end;
   pointer-events: none;
 }
 
 .shell-debug-rail__hint-panel {
   min-width: 200px;
-  max-width: 260px;
-  padding: var(--spacing-2) var(--spacing-3);
-  border-radius: var(--radius-md);
+  max-width: 280px;
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-4);
+  border-radius: var(--radius-lg);
   background: var(--shell-debug-rail-panel);
   box-shadow: var(--shell-debug-rail-shadow);
 }
@@ -114,10 +127,11 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: var(--spacing-05);
   color: var(--text-base-primary);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--shell-debug-body-size);
+  font-weight: var(--eds-body-medium-weight);
+  line-height: var(--shell-debug-body-line);
 }
 
 .shell-debug-rail__hint-list li {
@@ -137,13 +151,13 @@
   width: 0;
   height: 0;
   margin-left: -1px;
+  margin-bottom: var(--spacing-3);
   border-top: 6px solid transparent;
   border-bottom: 6px solid transparent;
   border-left: 8px solid var(--shell-debug-rail-panel);
-  filter: drop-shadow(1px 0 0 color-mix(in srgb, var(--eds-base) 4%, transparent));
 }
 
-/* Click popovers (Model / Window / QA) — above button */
+/* Click popovers (Model / Window / QA) — above capsule, align end */
 .shell-debug-rail__popover {
   position: absolute;
   right: 0;
@@ -152,19 +166,31 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  width: max-content;
-  min-width: 220px;
+  width: 240px;
   pointer-events: auto;
 }
 
-.shell-debug-rail__popover--wide {
-  min-width: 280px;
-  max-width: 320px;
+.shell-debug-rail__popover--qa {
+  width: 320px;
+  min-height: 360px;
+}
+
+.shell-debug-rail__popover--dev {
+  width: 360px;
+  max-height: 530px;
+}
+
+.shell-debug-rail__popover--dev .shell-debug-rail__popover-panel {
+  max-height: 530px;
+  overflow: auto;
 }
 
 .shell-debug-rail__popover-panel {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding: var(--spacing-3) var(--spacing-4) var(--spacing-3);
+  min-height: inherit;
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-4);
   border-radius: var(--radius-lg);
   background: var(--box-popup);
   box-shadow:
@@ -172,20 +198,24 @@
     0 0 0 0.5px var(--shadow-vulvar-glow);
 }
 
+.shell-debug-rail__popover--qa .shell-debug-rail__popover-panel {
+  min-height: 360px;
+}
+
 .shell-debug-rail__popover-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-3);
-  margin-bottom: var(--spacing-2);
+  margin-bottom: var(--spacing-1);
 }
 
 .shell-debug-rail__popover-title {
   margin: 0;
   color: var(--text-base-primary);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 20px;
+  font-size: var(--shell-debug-body-size);
+  font-weight: 500;
+  line-height: var(--shell-debug-body-line);
 }
 
 .shell-debug-rail__popover-close {
@@ -199,7 +229,7 @@
   border: 0;
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--eds-base) 6%, var(--eds-popup));
-  cursor: pointer;
+  cursor: default;
 }
 
 .shell-debug-rail__popover-close:hover {
@@ -208,46 +238,48 @@
 
 .shell-debug-rail__popover-body {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 2px;
+  min-height: 0;
 }
 
 .shell-debug-rail__popover-arrow {
-  align-self: center;
+  align-self: flex-end;
+  margin-right: 20px;
   width: 0;
   height: 0;
   margin-top: -1px;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
   border-top: 8px solid var(--box-popup);
-  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--eds-base) 4%, transparent));
 }
 
 .shell-debug-rail__row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-4);
+  gap: var(--spacing-3);
   width: 100%;
   margin: 0;
-  padding: var(--spacing-2) 0;
+  padding: var(--spacing-2) var(--spacing-3);
   border: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-base-primary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
+  font-size: var(--shell-debug-body-size);
+  font-weight: var(--eds-body-medium-weight);
+  line-height: var(--shell-debug-body-line);
   text-align: left;
-  cursor: pointer;
+  cursor: default;
 }
 
 .shell-debug-rail__row:hover {
-  opacity: 0.75;
+  background: var(--event-hover);
 }
 
 .shell-debug-rail__row-value {
   color: var(--text-base-secondary);
-  font-weight: 400;
+  font-weight: var(--eds-body-medium-weight);
   white-space: nowrap;
 }
 
@@ -256,7 +288,7 @@
   display: flex;
   gap: 2px;
   padding: 3px;
-  margin-bottom: var(--spacing-3);
+  margin: 0 0 var(--spacing-3);
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--eds-base) 6%, var(--eds-popup));
 }
@@ -269,10 +301,10 @@
   border-radius: var(--radius-full);
   background: transparent;
   color: var(--text-base-secondary);
-  font-size: 12px;
+  font-size: var(--shell-debug-footnote-size);
   font-weight: 500;
-  line-height: 16px;
-  cursor: pointer;
+  line-height: var(--shell-debug-footnote-line);
+  cursor: default;
 }
 
 .shell-debug-rail__qa-tab.is-active {
@@ -283,15 +315,16 @@
 
 .shell-debug-rail__qa-empty {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  min-height: 160px;
+  min-height: 220px;
   padding: var(--spacing-6) var(--spacing-3);
   color: var(--text-base-secondary);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: var(--shell-debug-body-size);
+  line-height: var(--shell-debug-body-line);
   text-align: center;
 }
 
@@ -307,52 +340,72 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: var(--spacing-025);
 }
 
 .shell-debug-rail__qa-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-3);
-  padding: var(--spacing-2) 0;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+}
+
+.shell-debug-rail__qa-item:hover {
+  background: var(--event-hover);
 }
 
 .shell-debug-rail__qa-item-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
   margin: 0;
   color: var(--text-base-primary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
+  font-size: var(--shell-debug-body-size);
+  font-weight: var(--eds-body-medium-weight);
+  line-height: var(--shell-debug-body-line);
+}
+
+.shell-debug-rail__qa-item-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--status-success);
 }
 
 .shell-debug-rail__qa-item-desc {
-  margin: 2px 0 0;
+  margin: var(--spacing-025) 0 0;
   color: var(--text-base-secondary);
-  font-size: 11px;
-  line-height: 15px;
+  font-size: var(--shell-debug-footnote-size);
+  line-height: var(--shell-debug-footnote-line);
 }
 
 .shell-debug-rail__qa-run {
   flex-shrink: 0;
   margin: 0;
-  padding: 4px 10px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--eds-base) 8%, var(--eds-popup));
+  padding: 2px 10px;
+  min-height: 21px;
+  border: var(--stroke-sm) solid var(--stroke-outline);
+  border-radius: var(--radius-full);
+  background: transparent;
   color: var(--text-base-primary);
-  font-size: 12px;
+  font-size: var(--shell-debug-footnote-size);
   font-weight: 500;
-  cursor: pointer;
+  line-height: var(--shell-debug-footnote-line);
+  cursor: default;
 }
 
 .shell-debug-rail__qa-run:hover {
-  background: color-mix(in srgb, var(--eds-base) 12%, var(--eds-popup));
+  background: var(--event-hover);
 }
 
 .shell-debug-rail__qa-meta {
   margin: var(--spacing-2) 0 0;
   color: var(--text-base-secondary);
-  font-size: 11px;
-  line-height: 15px;
+  font-size: var(--shell-debug-footnote-size);
+  font-weight: var(--eds-footnote-strong-weight);
+  line-height: var(--shell-debug-footnote-line);
+  text-align: center;
 }
