@@ -1100,6 +1100,319 @@
   text-align: center;
 }
 
+/* EA- Cregis Earn · 当前持仓。Figma 暂无画板，结构与数据按 HP 参考图。 */
+.cregis-earn-holdings {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--box-page);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-holdings__summary {
+  position: absolute;
+  left: 24px;
+  top: 23px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 959px;
+}
+
+.cregis-earn-holdings__stat {
+  box-sizing: border-box;
+  min-height: 108px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--eds-base) 4%, transparent);
+}
+
+.cregis-earn-holdings__stat-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font: var(--text-footnote);
+  color: var(--text-base-secondary);
+}
+
+.cregis-earn-holdings__info {
+  color: var(--material-base-tertiary, var(--text-base-secondary));
+  flex-shrink: 0;
+}
+
+.cregis-earn-holdings__stat-value {
+  margin: 8px 0 0;
+  font-family: var(--eds-font-family);
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: var(--eds-display-weight, 700);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-holdings__stat-coin {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 0;
+  font: var(--text-footnote);
+  color: var(--text-base-secondary);
+}
+
+.cregis-earn-holdings__stat-coin img {
+  width: 14px;
+  height: 14px;
+}
+
+.cregis-earn-holdings__section {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 151px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cregis-earn-holdings__section-title {
+  margin: 0;
+  font: var(--text-body-sm-strong);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-holdings__filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cregis-earn-holdings__filter img {
+  width: 16px;
+  height: 16px;
+}
+
+.cregis-earn-holdings__list {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 183px;
+  bottom: 53px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.cregis-earn-holdings__card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--stroke-outline-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--box-page);
+}
+
+.cregis-earn-holdings__card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cregis-earn-holdings__coin {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.cregis-earn-holdings__card-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--text-body-sm-strong);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-holdings__tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cregis-earn-holdings__tag,
+.cregis-earn-holdings__status {
+  border-radius: var(--radius-full);
+}
+
+.cregis-earn-holdings__status {
+  margin-left: auto;
+}
+
+.cregis-earn-holdings__status--pending {
+  background: color-mix(in srgb, #3b82f6 12%, transparent);
+  color: #2563eb;
+}
+
+.cregis-earn-holdings__metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.cregis-earn-holdings__metric-label {
+  margin: 0;
+  font: var(--text-footnote);
+  color: var(--text-tertiary);
+}
+
+.cregis-earn-holdings__metric-value {
+  margin: 4px 0 0;
+  font: var(--text-body-sm-strong);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-holdings__metric-value--brand {
+  color: var(--text-brand-primary);
+}
+
+.cregis-earn-holdings__card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cregis-earn-holdings__order {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font: var(--text-footnote);
+  color: var(--text-base-secondary);
+}
+
+.cregis-earn-holdings__copy {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-base-secondary);
+  cursor: pointer;
+}
+
+.cregis-earn-holdings__copy-icon {
+  display: block;
+}
+
+.cregis-earn-holdings__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 回款地址：标题与新增留在列表上方，表头/行高/悬停/分页复用交易记录。 */
+.cregis-earn-payout__toolbar {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cregis-earn-payout__title {
+  margin: 0;
+  font: var(--text-body-sm-strong);
+  color: var(--text-base-primary);
+}
+
+.cregis-earn-payout__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--text-body-sm);
+  color: var(--text-base-primary);
+  cursor: pointer;
+}
+
+.cregis-earn-payout__add img {
+  width: 16px;
+  height: 16px;
+}
+
+.cregis-earn-payout .cregis-earn-payout__table-rule,
+.cregis-earn-payout .cregis-earn-page__table-rule {
+  top: 56px;
+}
+
+.cregis-earn-payout .cregis-earn-payout__table-head-bg,
+.cregis-earn-payout .cregis-earn-page__table-head-bg {
+  top: 57px;
+}
+
+.cregis-earn-payout .cregis-earn-payout__table-header,
+.cregis-earn-payout .cregis-earn-page__table-header {
+  top: 56px;
+  gap: 16px;
+}
+
+.cregis-earn-payout .cregis-earn-page__rows,
+.cregis-earn-payout__rows {
+  top: 89px;
+}
+
+.cregis-earn-payout__row {
+  gap: 16px;
+}
+
+.cregis-earn-payout__th--coin,
+.cregis-earn-payout__cell--coin {
+  width: 132px;
+}
+
+.cregis-earn-payout__th--chain,
+.cregis-earn-payout__cell--chain {
+  width: 112px;
+}
+
+.cregis-earn-payout__th--wallet,
+.cregis-earn-payout__cell--wallet {
+  width: 148px;
+}
+
+.cregis-earn-payout__th--address,
+.cregis-earn-payout__cell--address {
+  width: 188px;
+}
+
+.cregis-earn-payout__th--remark,
+.cregis-earn-payout__cell--remark {
+  width: 148px;
+}
+
+.cregis-earn-payout__th--op,
+.cregis-earn-payout__cell--op {
+  width: 186px;
+}
+
 .cregis-module-menu {
   pointer-events: auto;
 }
