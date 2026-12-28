@@ -961,6 +961,10 @@
   color: var(--text-base-primary);
 }
 
+.cregis-earn-product-detail__yield-value--brand {
+  color: var(--text-brand-primary);
+}
+
 .cregis-earn-product-detail__amount {
   padding-right: 12px;
 }
