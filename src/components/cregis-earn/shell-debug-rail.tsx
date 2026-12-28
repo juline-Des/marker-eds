@@ -9,7 +9,9 @@ import {
   type Ref,
 } from "react";
 import { DevInspectOverlay } from "@/components/cregis-earn/dev-inspect-overlay";
+import { DevInspectPanel } from "@/components/cregis-earn/dev-inspect-panel";
 import { edsIconUrl } from "@/lib/crypto-icon-url";
+import type { ElementInspectInfo } from "@/lib/dev-inspect/types";
 import "@/styles/shell-debug-rail.css";
 
 type PopoverId = "model" | "wnd" | "qa";
@@ -37,9 +39,22 @@ const WINDOW_OPTIONS: { value: WindowPreset; label: string }[] = [
 ];
 
 const COMMON_QA = [
-  { id: "empty", label: "空页面", description: "展示空态占位" },
-  { id: "init", label: "初始化", description: "模拟首次进入" },
-  { id: "loading", label: "加载中", description: "模拟加载态" },
+  {
+    id: "qa-empty-page",
+    label: "空页面",
+    description:
+      "列表切至无数据空态（ToolBar + Paginer 保留）；WaaS 模块切至「暂无项目」空态。",
+  },
+  {
+    id: "qa-initing",
+    label: "初始化",
+    description: "列表首次加载、尚无数据（DataList initing）。超时时间 60s。",
+  },
+  {
+    id: "qa-loading",
+    label: "加载中",
+    description: "已有数据时重新拉取（DataList loading）。超时时间 60s。",
+  },
 ] as const;
 
 function LauncherIcon({ name }: { name: string }) {
@@ -54,7 +69,8 @@ function LauncherIcon({ name }: { name: string }) {
 function LauncherButton({
   label,
   icon,
-  active,
+  open,
+  devActive,
   ariaLabel,
   ariaExpanded,
   ariaPressed,
@@ -63,7 +79,8 @@ function LauncherButton({
 }: {
   label: string;
   icon: string;
-  active?: boolean;
+  open?: boolean;
+  devActive?: boolean;
   ariaLabel: string;
   ariaExpanded?: boolean;
   ariaPressed?: boolean;
@@ -74,7 +91,7 @@ function LauncherButton({
     <button
       ref={buttonRef}
       type="button"
-      className={`shell-debug-rail__btn motion-ease is-paint${active ? " is-active" : ""}`}
+      className={`shell-debug-rail__btn motion-ease is-paint${open ? " is-open" : ""}${devActive ? " is-dev-active" : ""}`}
       aria-label={ariaLabel}
       aria-expanded={ariaExpanded}
       aria-pressed={ariaPressed}
@@ -109,18 +126,18 @@ function AnchoredPopover({
   title,
   onClose,
   children,
-  wide,
+  qa,
 }: {
   open: boolean;
   title: string;
   onClose: () => void;
   children: ReactNode;
-  wide?: boolean;
+  qa?: boolean;
 }) {
   if (!open) return null;
   return (
     <div
-      className={`shell-debug-rail__popover${wide ? " shell-debug-rail__popover--wide" : ""}`}
+      className={`shell-debug-rail__popover${qa ? " shell-debug-rail__popover--qa" : ""}`}
       role="dialog"
       aria-label={title}
     >
@@ -180,6 +197,13 @@ export function ShellDebugRail() {
   const [windowsChrome, setWindowsChrome] = useState(false);
   const [qaTab, setQaTab] = useState<QaTab>("business");
   const [lastQaId, setLastQaId] = useState<string | null>(null);
+  const [inspectInfo, setInspectInfo] = useState<ElementInspectInfo | null>(null);
+  const [inspectPanelOpen, setInspectPanelOpen] = useState(false);
+
+  const onInspectPinnedChange = useCallback((info: ElementInspectInfo | null) => {
+    setInspectInfo(info);
+    setInspectPanelOpen(Boolean(info));
+  }, []);
 
   const closePopover = useCallback(() => setOpenPopover(null), []);
 
@@ -299,7 +323,7 @@ export function ShellDebugRail() {
         <LauncherButton
           label="Model"
           icon="eds-star"
-          active={openPopover === "model"}
+          open={openPopover === "model"}
           ariaLabel="Open model preferences"
           ariaExpanded={openPopover === "model"}
           onClick={() => togglePopover("model")}
@@ -330,7 +354,7 @@ export function ShellDebugRail() {
         <LauncherButton
           label="Wnd."
           icon="eds-window-flex"
-          active={openPopover === "wnd"}
+          open={openPopover === "wnd"}
           ariaLabel="Open window preferences"
           ariaExpanded={openPopover === "wnd"}
           onClick={() => togglePopover("wnd")}
@@ -345,6 +369,34 @@ export function ShellDebugRail() {
         }}
         onPointerLeave={() => setDevHint(false)}
       >
+        {devActive && inspectPanelOpen && inspectInfo ? (
+          <div
+            className="shell-debug-rail__popover shell-debug-rail__popover--dev"
+            role="dialog"
+            aria-label={inspectInfo.label}
+            data-dev-inspect-panel
+            data-shell-debug-ui
+          >
+            <div className="shell-debug-rail__popover-panel">
+              <div className="shell-debug-rail__popover-head">
+                <p className="shell-debug-rail__popover-title">{inspectInfo.label}</p>
+                <button
+                  type="button"
+                  className="shell-debug-rail__popover-close"
+                  aria-label="Close"
+                  onClick={() => setInspectPanelOpen(false)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img alt="" src={edsIconUrl("eds-close-mini")} width={12} height={12} />
+                </button>
+              </div>
+              <div className="shell-debug-rail__popover-body">
+                <DevInspectPanel info={inspectInfo} />
+              </div>
+            </div>
+            <span className="shell-debug-rail__popover-arrow" aria-hidden />
+          </div>
+        ) : null}
         <HintTooltip open={devHint && !openPopover && !devActive}>
           <li>点击元素查看 Dev 信息</li>
           <li>再次点击退出 Dev 模式</li>
@@ -352,11 +404,17 @@ export function ShellDebugRail() {
         <LauncherButton
           label="Dev"
           icon="eds-sign-hashtag"
-          active={devActive}
+          devActive={devActive}
           ariaLabel="Toggle developer inspect tools"
           ariaPressed={devActive}
           onClick={() => {
-            setDevActive((v) => !v);
+            setDevActive((v) => {
+              if (v) {
+                setInspectInfo(null);
+                setInspectPanelOpen(false);
+              }
+              return !v;
+            });
             setDevHint(false);
             setOpenPopover(null);
           }}
@@ -369,7 +427,7 @@ export function ShellDebugRail() {
           open={openPopover === "qa"}
           title="理财账户 QA"
           onClose={closePopover}
-          wide
+          qa
         >
           <div className="shell-debug-rail__qa-tabs" role="tablist">
             <button
@@ -402,7 +460,10 @@ export function ShellDebugRail() {
               {COMMON_QA.map((item) => (
                 <li key={item.id} className="shell-debug-rail__qa-item">
                   <div>
-                    <p className="shell-debug-rail__qa-item-title">{item.label}</p>
+                    <p className="shell-debug-rail__qa-item-title">
+                      <span className="shell-debug-rail__qa-item-dot" aria-hidden />
+                      {item.label}
+                    </p>
                     <p className="shell-debug-rail__qa-item-desc">{item.description}</p>
                   </div>
                   <button
@@ -424,14 +485,18 @@ export function ShellDebugRail() {
         <LauncherButton
           label="QA"
           icon="eds-coffee"
-          active={openPopover === "qa"}
+          open={openPopover === "qa"}
           ariaLabel="Open QA test tools"
           ariaExpanded={openPopover === "qa"}
           onClick={() => togglePopover("qa")}
         />
       </div>
 
-      <DevInspectOverlay active={devActive} />
+      <DevInspectOverlay
+        active={devActive}
+        pinnedInfo={inspectInfo}
+        onPinnedChange={onInspectPinnedChange}
+      />
     </div>
   );
 }

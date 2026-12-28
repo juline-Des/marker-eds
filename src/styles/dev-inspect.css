@@ -8,6 +8,12 @@
   cursor: inherit;
 }
 
+/* Layout@Cregis 宿主 pointer-events-none；Dev 点选期间允许命中 ModuleMenuItem，不改 Layout 结构。 */
+.cregis-app-preview[data-dev-inspect-active] .eds-layout-host,
+.cregis-app-preview[data-dev-inspect-active] .eds-layout-host * {
+  pointer-events: auto;
+}
+
 .dev-inspect-overlay {
   position: fixed;
   inset: 0;
@@ -102,84 +108,185 @@
   white-space: nowrap;
 }
 
-.dev-inspect-panel {
-  position: fixed;
-  z-index: 9995;
-  width: 280px;
-  max-height: min(420px, calc(100vh - 24px));
-  overflow: auto;
-  pointer-events: auto;
-  border-radius: var(--radius-md, 12px);
-  background: var(--box-popup, #fff);
-  box-shadow:
-    0 0 0 0.5px color-mix(in srgb, #020304 12%, transparent),
-    0 8px 48px color-mix(in srgb, #020304 28%, transparent);
-  color: var(--text-base-primary, #020304);
+/* Dev Inspect 代码语法色 — work-cregis-desktop shellDebugInspectCodeTokens.css */
+.dev-inspect-code-token--prop,
+.dev-inspect-code-token--punct,
+.dev-inspect-code-token--plain,
+.dev-inspect-code-token--variable {
+  color: var(--text-base-primary);
 }
 
-.dev-inspect-panel__head {
+.dev-inspect-code-token--comment {
+  color: var(--text-base-tertiary, var(--text-base-secondary));
+}
+
+.dev-inspect-code-token--keyword,
+.dev-inspect-code-token--value {
+  color: #ec008c;
+}
+
+.dev-inspect-code-token--function,
+.dev-inspect-code-token--string {
+  color: #b45309;
+}
+
+.dev-inspect-detail {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px 8px;
-  border-bottom: 1px solid var(--stroke-divider-page, #0203041a);
+  flex-direction: column;
+  gap: var(--spacing-4);
+  user-select: text;
 }
 
-.dev-inspect-panel__title {
+.dev-inspect-detail__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.dev-inspect-detail__section-title {
   margin: 0;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: var(--eds-footnote-size, var(--footnote-size));
+  font-weight: var(--eds-footnote-weight, 400);
+  line-height: var(--eds-footnote-line-height, var(--footnote-line-height));
+  color: var(--text-base-primary);
 }
 
-.dev-inspect-panel__close {
-  flex-shrink: 0;
+.dev-inspect-detail__prop-rows,
+.dev-inspect-detail__code-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dev-inspect-detail__prop-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--spacing-5);
+  row-gap: var(--spacing-025);
+  box-sizing: border-box;
+  padding: var(--spacing-1);
+  border: var(--stroke-xs) solid var(--stroke-outline-shallow, var(--stroke-outline));
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.dev-inspect-detail__code-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-025);
+}
+
+.dev-inspect-detail__code-frame {
+  box-sizing: border-box;
+  padding: var(--spacing-1);
+  border: var(--stroke-xs) solid var(--stroke-outline-shallow, var(--stroke-outline));
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.dev-inspect-detail__prop-row,
+.dev-inspect-detail__code-row {
+  display: contents;
+  margin: 0;
+}
+
+.dev-inspect-detail__code-row {
+  display: block;
+}
+
+.dev-inspect-detail__prop-button,
+.dev-inspect-detail__code-button {
+  margin: 0;
   border: none;
   background: transparent;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
-  color: var(--text-base-secondary);
+  text-align: left;
+  cursor: default;
 }
 
-.dev-inspect-panel__close:hover {
+.dev-inspect-detail__prop-button {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-xs);
+}
+
+.dev-inspect-detail__code-button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--spacing-6) minmax(0, 1fr) auto;
+  gap: 0;
+  padding: 0;
+  border-radius: var(--radius-xs);
+  align-items: stretch;
+}
+
+.dev-inspect-detail__prop-button:hover,
+.dev-inspect-detail__code-button:hover {
   background: var(--event-hover);
 }
 
-.dev-inspect-panel__body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px 12px;
+.dev-inspect-detail__prop-label {
+  white-space: nowrap;
+  font-size: var(--eds-footnote-size, var(--footnote-size));
+  line-height: var(--eds-footnote-line-height, var(--footnote-line-height));
+  color: var(--text-base-secondary);
 }
 
-.dev-inspect-panel__row {
+.dev-inspect-detail__prop-value-cell {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 12px;
-  line-height: 16px;
+  gap: var(--spacing-2);
+  min-width: 0;
 }
 
-.dev-inspect-panel__row-label {
-  color: var(--text-base-secondary);
-  flex-shrink: 0;
+.dev-inspect-detail__prop-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--eds-family-mono, ui-monospace, monospace);
+  font-size: var(--eds-footnote-size, var(--footnote-size));
+  font-weight: var(--eds-footnote-weight, 400);
+  line-height: var(--eds-footnote-line-height, var(--footnote-line-height));
+  color: var(--text-base-primary);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.dev-inspect-panel__row-value {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+.dev-inspect-detail__line-number {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  min-width: var(--spacing-6);
+  padding: var(--spacing-05) var(--spacing-2);
+  border-right: var(--stroke-xs) solid var(--stroke-outline-shallow, var(--stroke-outline));
+  font-family: var(--eds-family-mono, ui-monospace, monospace);
+  font-size: var(--eds-footnote-size, var(--footnote-size));
+  line-height: var(--eds-footnote-line-height, var(--footnote-line-height));
+  color: var(--text-base-tertiary, var(--text-base-secondary));
   text-align: right;
-  word-break: break-all;
+  user-select: none;
 }
 
-.dev-inspect-panel__hint {
-  margin: 0;
-  font-size: 11px;
-  line-height: 14px;
+.dev-inspect-detail__line-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--spacing-05) var(--spacing-3);
+  font-family: var(--eds-family-mono, ui-monospace, monospace);
+  font-size: var(--eds-footnote-size, var(--footnote-size));
+  line-height: var(--eds-footnote-line-height, var(--footnote-line-height));
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+}
+
+.dev-inspect-detail__copy {
+  padding-right: var(--spacing-1);
+  font-size: var(--eds-footnote-size, var(--footnote-size));
+  line-height: var(--eds-footnote-line-height, var(--footnote-line-height));
   color: var(--text-base-secondary);
+  white-space: nowrap;
 }

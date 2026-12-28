@@ -1,7 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { buildElementInspectInfo } from "@/lib/dev-inspect/build-inspect-info";
+import { resolveInspectPrimaryLabel } from "@/lib/dev-inspect/naming";
+import type { ElementInspectInfo } from "@/lib/dev-inspect/types";
 import "@/styles/dev-inspect.css";
 
 const PREVIEW_SELECTOR = ".cregis-app-preview";
@@ -36,11 +39,7 @@ function px(value: string) {
 }
 
 function resolveLabel(el: Element): string {
-  const name = el.getAttribute("data-name")?.trim();
-  if (name) return name;
-  const figma = el.getAttribute("data-figma-ref")?.trim();
-  if (figma) return figma;
-  return el.tagName.toLowerCase();
+  return resolveInspectPrimaryLabel(el);
 }
 
 function isShellDebug(el: Element) {
@@ -195,24 +194,19 @@ function collectMapItems(preview: Element): MapItem[] {
   return items;
 }
 
-function panelPosition(box: Box): CSSProperties {
-  const width = 280;
-  const margin = 12;
-  let left = box.left + box.width + margin;
-  if (left + width > window.innerWidth - margin) {
-    left = Math.max(margin, box.left - width - margin);
-  }
-  let top = box.top;
-  if (top + 280 > window.innerHeight - margin) {
-    top = Math.max(margin, window.innerHeight - 300);
-  }
-  return { top, left };
-}
-
 /**
- * work-cregis-desktop Dev inspect（精简）：布局结构图 + 悬停/点选尺寸标注 + 详情面板。
+ * work-cregis-desktop Dev inspect：布局结构图 + 悬停/点选尺寸标注。
+ * 属性面板挂在 Dev 胶囊上，由 ShellDebugRail 渲染。
  */
-export function DevInspectOverlay({ active }: { active: boolean }) {
+export function DevInspectOverlay({
+  active,
+  pinnedInfo,
+  onPinnedChange,
+}: {
+  active: boolean;
+  pinnedInfo: ElementInspectInfo | null;
+  onPinnedChange: (info: ElementInspectInfo | null) => void;
+}) {
   const [mapItems, setMapItems] = useState<MapItem[]>([]);
   const [hover, setHover] = useState<Selection | null>(null);
   const [pinned, setPinned] = useState<Selection | null>(null);
@@ -220,7 +214,8 @@ export function DevInspectOverlay({ active }: { active: boolean }) {
   const clear = useCallback(() => {
     setHover(null);
     setPinned(null);
-  }, []);
+    onPinnedChange(null);
+  }, [onPinnedChange]);
 
   const rebuildMap = useCallback(() => {
     const preview = document.querySelector(PREVIEW_SELECTOR);
@@ -261,7 +256,7 @@ export function DevInspectOverlay({ active }: { active: boolean }) {
         setHover(null);
         return;
       }
-      if (pinned && picked === pinned.element) {
+      if (pinnedInfo && picked === pinnedInfo.element) {
         setHover(null);
         return;
       }
@@ -281,20 +276,29 @@ export function DevInspectOverlay({ active }: { active: boolean }) {
       const picked = pickFromPoint(event.clientX, event.clientY, preview);
       if (!picked || picked === preview) {
         setPinned(null);
+        onPinnedChange(null);
         return;
       }
       setPinned(buildSelection(picked));
+      onPinnedChange(buildElementInspectInfo(picked, preview));
       setHover(null);
     };
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPinned(null);
+      if (event.key === "Escape") {
+        setPinned(null);
+        onPinnedChange(null);
+      }
     };
 
     const onScroll = () => {
       rebuildMap();
       setPinned((prev) => (prev ? buildSelection(prev.element) : null));
       setHover((prev) => (prev ? buildSelection(prev.element) : null));
+      if (pinnedInfo) {
+        const preview = document.querySelector(PREVIEW_SELECTOR);
+        if (preview) onPinnedChange(buildElementInspectInfo(pinnedInfo.element, preview));
+      }
     };
 
     document.addEventListener("pointermove", onMove, true);
@@ -309,7 +313,7 @@ export function DevInspectOverlay({ active }: { active: boolean }) {
       window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", onScroll);
     };
-  }, [active, pinned, rebuildMap]);
+  }, [active, pinnedInfo, rebuildMap, onPinnedChange]);
 
   const showMap = active && !hover && !pinned;
   const activeChrome = pinned ?? hover;
@@ -391,35 +395,6 @@ export function DevInspectOverlay({ active }: { active: boolean }) {
         </>
       ) : null}
 
-      {pinned ? (
-        <aside
-          className="dev-inspect-panel"
-          data-dev-inspect-panel
-          data-shell-debug-ui
-          style={panelPosition(pinned.box)}
-        >
-          <div className="dev-inspect-panel__head">
-            <p className="dev-inspect-panel__title">{pinned.label}</p>
-            <button
-              type="button"
-              className="dev-inspect-panel__close"
-              aria-label="关闭详情"
-              onClick={() => setPinned(null)}
-            >
-              ×
-            </button>
-          </div>
-          <div className="dev-inspect-panel__body">
-            {pinned.styleSummary.map((row) => (
-              <div key={row.label} className="dev-inspect-panel__row">
-                <span className="dev-inspect-panel__row-label">{row.label}</span>
-                <span className="dev-inspect-panel__row-value">{row.value}</span>
-              </div>
-            ))}
-            <p className="dev-inspect-panel__hint">悬停其他元素可测间距 · 点击空白取消选中</p>
-          </div>
-        </aside>
-      ) : null}
     </div>,
     portal,
   );
