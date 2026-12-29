@@ -1,0 +1,8 @@
+:HL["/marker-eds/_next/static/chunks/198poajl5dlra.css","style"]
+:HL["/marker-eds/_next/static/chunks/31fkm4dyieob8.css","style"]
+:HL["/marker-eds/_next/static/chunks/0p-tog3ryup27.css","style"]
+:HL["/marker-eds/_next/static/chunks/26bttbfwq42el.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"patterns","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(showcase)","h":96,"c":"$Q2"}]]
+0:{"b":"i3ZKrZU5D9vdlAW7x9IOu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
